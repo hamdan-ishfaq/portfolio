@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import type { ReactNode } from 'react';
 
 type FadeVariant = 'fade' | 'rise' | 'clip' | 'wipe';
@@ -52,12 +52,6 @@ export function FadeIn({
   immediate = false,
   variant = 'rise',
 }: FadeInProps) {
-  const prefersReducedMotion = useReducedMotion();
-
-  if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
   const transition = { duration: variant === 'clip' ? 0.7 : 0.5, delay, ease: EASE };
   const initial = initialFor(variant);
   const animate = animateFor(variant);

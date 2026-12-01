@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import type { ReactNode } from 'react';
 
 type StaggerVariant = 'rise' | 'wipe' | 'fade';
@@ -18,12 +18,6 @@ export function StaggerItem({
   index = 0,
   variant = 'rise',
 }: StaggerItemProps) {
-  const prefersReducedMotion = useReducedMotion();
-
-  if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
   const initial =
     variant === 'wipe'
       ? { opacity: 0, x: -12 }
