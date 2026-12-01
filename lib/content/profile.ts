@@ -79,28 +79,28 @@ const tech = (tag: string, category: TechCategory): TechStackItem => ({ tag, cat
 export const PROFILE = {
   name: 'MUHAMMAD HAMDAN ISHFAQ',
   badge: {
-    en: 'Open to roles: Supply Chain Analytics · Data Analysis · AI Engineering (Remote)',
-    de: 'Offen für Rollen: Supply-Chain-Analytik · Datenanalyse · AI Engineering (remote)', // TODO(review DE)
+    en: 'Open to roles: Data Engineering · AI Engineering · AI Infrastructure (Remote)',
+    de: 'Offen für Rollen: Data Engineering · AI Engineering · KI-Infrastruktur (remote)', // TODO(review DE)
   },
   hero: {
     subline: {
-      en: 'Supply chain analytics and AI engineering · SAP S/4HANA (MM/SD) exposure · AI Engineer @ AI Solutions Lab · Ex-FFC · Ex-MachVis · Ex-NexPred',
-      de: 'Supply-Chain-Analytik und AI Engineering · SAP S/4HANA (MM/SD)-Erfahrung · AI Engineer @ AI Solutions Lab · Ex-FFC · Ex-MachVis · Ex-NexPred', // TODO(review DE)
+      en: 'Data Engineer @ Victreat Health Tech · Agentic AI and LLM systems · On-premise AI · AI infrastructure · BS Data Science, NUST',
+      de: 'Data Engineer @ Victreat Health Tech · Agentische KI und LLM-Systeme · On-Premise-KI · KI-Infrastruktur · BS Data Science, NUST', // TODO(review DE)
     },
     statement: {
-      en: 'I turn operational and sales data into forecasts, dashboards and working systems for supply chains — and I build and test the AI systems that power them.',
-      de: 'Ich verwandle operative und Vertriebsdaten in Prognosen, Dashboards und funktionierende Systeme für Lieferketten — und baue und teste die KI-Systeme, die sie antreiben.', // TODO(review DE)
+      en: 'I build data pipelines and AI systems that run on your own hardware — agentic workflows, on-premise LLM retrieval and GPU-aware infrastructure — and I test them against public benchmarks.',
+      de: 'Ich baue Datenpipelines und KI-Systeme, die auf eigener Hardware laufen — agentische Workflows, On-Premise-LLM-Retrieval und GPU-bewusste Infrastruktur — und teste sie gegen öffentliche Benchmarks.', // TODO(review DE)
     },
     proof: {
       en: [
-        'Analyzed 10 years of fertilizer sales data at FFC and forecast regional demand peaks to support warehouse stocking',
-        'Traced end-to-end Procure-to-Pay and Order-to-Cash document flows in live SAP S/4HANA',
-        'Built and tested AI systems: HaulRank, HERMES, NEXUS',
+        'Built an on-premise legal research assistant on a single 6 GB laptop GPU: 83.5% missing-clause detection across 100 real contracts, vs 62% for a single LLM call',
+        'Designed a VRAM-aware GPU task router and inference gateway at NUST that routes ML workloads by real-time GPU memory',
+        'Founding engineering team at ASCEND Tower: agentic workflows, multi-agent reinforcement learning and digital twins',
       ],
       de: [
-        '10 Jahre Düngemittel-Vertriebsdaten bei FFC analysiert und regionale Nachfragespitzen prognostiziert, um die Lagerbestückung zu unterstützen', // TODO(review DE)
-        'End-to-End-Dokumentenflüsse von Procure-to-Pay und Order-to-Cash in live SAP S/4HANA nachverfolgt', // TODO(review DE)
-        'KI-Systeme gebaut und getestet: HaulRank, HERMES, NEXUS', // TODO(review DE)
+        'Einen On-Premise-Rechtsrechercheassistenten auf einer einzigen 6-GB-Laptop-GPU gebaut: 83,5 % Erkennung fehlender Klauseln über 100 echte Verträge, gegenüber 62 % mit einem einzelnen LLM-Aufruf', // TODO(review DE)
+        'An der NUST einen VRAM-bewussten GPU-Task-Router und ein Inferenz-Gateway entworfen, das ML-Workloads nach dem freien GPU-Speicher in Echtzeit verteilt', // TODO(review DE)
+        'Gründungs-Engineering-Team bei ASCEND Tower: agentische Workflows, Multi-Agent-Reinforcement-Learning und digitale Zwillinge', // TODO(review DE)
       ],
     },
   },
@@ -108,50 +108,77 @@ export const PROFILE = {
     title: { en: 'About', de: 'Über mich' },
     paragraphs: {
       en: [
-        "I'm a final-year Data Science student at NUST SEECS (graduating June 2027) who wants to work on supply chain analytics for manufacturers: demand forecasting, inventory and planning.",
-        'At Fauji Fertilizer Company I worked inside a live SAP S/4HANA environment and traced how physical movements become document flows in Procure-to-Pay and Order-to-Cash. I also analyzed ten years of the company\u2019s sales data to forecast where and when demand would peak, so regional warehouses could be stocked accordingly.',
-        "On the engineering side I build and test AI systems: a hybrid retrieval system evaluated with RAGAS, a freight dispatch optimizer, and an agentic email pipeline. I'm currently an AI Engineer at AI Solutions Lab. I'm available remotely, with flexible hours for US time zones.",
+        "I'm a final-year Data Science student at NUST SEECS (graduating June 2027). I build data pipelines and AI systems that can run on-premise, where the data has to stay on the organisation's own hardware.",
+        "I'm currently a part-time Data Engineer Intern at Victreat Health Tech, working on ETL pipelines, data cleaning and pipeline reliability. Before that I was on the founding engineering team at ASCEND Tower (agentic AI, multi-agent reinforcement learning, digital twins), built a VRAM-aware GPU inference gateway at NUST, and worked on an edge-AI vehicle-inspection system on NVIDIA Jetson at NexPred.",
+        "At Fauji Fertilizer Company I worked inside a live SAP S/4HANA environment and analysed ten years of urea and DAP sales to support demand planning. I'm available remotely, with flexible hours for US time zones.",
       ],
       de: [
-        'Ich bin Data-Science-Student im Abschlussjahr an der NUST SEECS (Abschluss Juni 2027) und möchte an Supply-Chain-Analytik für Hersteller arbeiten: Bedarfsprognose, Bestandsplanung und Planung.', // TODO(review DE)
-        'Bei Fauji Fertilizer Company habe ich in einer live SAP S/4HANA-Umgebung gearbeitet und nachverfolgt, wie physische Bewegungen zu Dokumentenflüssen in Procure-to-Pay und Order-to-Cash werden. Außerdem habe ich zehn Jahre Vertriebsdaten des Unternehmens analysiert, um zu prognostizieren, wo und wann die Nachfrage ihren Höhepunkt erreichen würde, damit regionale Lager entsprechend bestückt werden können.', // TODO(review DE)
-        'Auf der Engineering-Seite baue und teste ich KI-Systeme: ein hybrides Retrieval-System, bewertet mit RAGAS, einen Fracht-Dispatch-Optimierer und eine agentische E-Mail-Pipeline. Derzeit bin ich AI Engineer bei AI Solutions Lab. Ich bin remote verfügbar, mit flexiblen Zeiten für US-Zeitzonen.', // TODO(review DE)
+        'Ich bin Data-Science-Student im Abschlussjahr an der NUST SEECS (Abschluss Juni 2027). Ich baue Datenpipelines und KI-Systeme, die On-Premise laufen können, wenn die Daten auf der eigenen Hardware der Organisation bleiben müssen.', // TODO(review DE)
+        'Derzeit bin ich Data Engineer Intern in Teilzeit bei Victreat Health Tech und arbeite an ETL-Pipelines, Datenbereinigung und Pipeline-Zuverlässigkeit. Davor war ich im Gründungs-Engineering-Team bei ASCEND Tower (agentische KI, Multi-Agent-Reinforcement-Learning, digitale Zwillinge), habe an der NUST ein VRAM-bewusstes GPU-Inferenz-Gateway gebaut und bei NexPred an einem Edge-AI-System zur Fahrzeuginspektion auf NVIDIA Jetson gearbeitet.', // TODO(review DE)
+        'Bei Fauji Fertilizer Company habe ich in einer live SAP S/4HANA-Umgebung gearbeitet und zehn Jahre Harnstoff- und DAP-Absatzdaten analysiert, um die Bedarfsplanung zu unterstützen. Ich bin remote verfügbar, mit flexiblen Zeiten für US-Zeitzonen.', // TODO(review DE)
       ],
     },
   },
   experience: {
     title: { en: 'Experience', de: 'Erfahrung' },
     lead: {
-      en: 'Internships across supply chain analytics, SAP operations and applied AI.',
-      de: 'Praktika in Supply-Chain-Analytik, SAP-Operations und angewandter KI.', // TODO(review DE)
+      en: 'Data engineering, applied AI, AI infrastructure and SAP operations.',
+      de: 'Data Engineering, angewandte KI, KI-Infrastruktur und SAP-Operations.', // TODO(review DE)
     },
     items: [
       {
-        id: 'ai-solutions-lab',
-        title: { en: 'AI Engineer', de: 'AI Engineer' },
-        organization: 'AI Solutions Lab',
-        // TODO(confirm): role location not supplied.
-        location: null,
-        dateRange: { en: 'Sep 2026 – Present', de: 'Sep. 2026 – Heute' },
-        startDate: '2026-09-01',
+        id: 'victreat',
+        title: { en: 'Data Engineer Intern (part-time)', de: 'Data Engineer Intern (Teilzeit)' }, // TODO(review DE)
+        organization: 'Victreat Health Tech',
+        location: { en: 'Islamabad, Pakistan', de: 'Islamabad, Pakistan' },
+        dateRange: { en: 'Dec 2026 – Present', de: 'Dez. 2026 – Heute' },
+        startDate: '2026-12-01',
         endDate: null,
         isPresent: true,
         type: 'corporate',
         bullets: {
           en: [
-            'AI-based Simulation System for Disaster Management: a simulation framework for training personnel to evacuate densely populated workplaces safely (3D simulation, digital twin, reinforcement learning, deep learning).',
+            'Developing ETL pipelines covering data extraction, transformation and loading.',
+            'Building data workflows that process, clean and integrate data from different sources.',
+            'Focusing on data quality, pipeline reliability and efficient data processing.',
           ],
           de: [
-            'KI-basiertes Simulationssystem für Katastrophenmanagement: ein Simulationsframework, um Personal darin zu schulen, stark bevölkerte Arbeitsplätze sicher zu evakuieren (3D-Simulation, Digital Twin, Reinforcement Learning, Deep Learning).', // TODO(review DE)
+            'Entwicklung von ETL-Pipelines für Datenextraktion, -transformation und -laden.', // TODO(review DE)
+            'Aufbau von Daten-Workflows, die Daten aus verschiedenen Quellen verarbeiten, bereinigen und integrieren.', // TODO(review DE)
+            'Schwerpunkt auf Datenqualität, Pipeline-Zuverlässigkeit und effizienter Datenverarbeitung.', // TODO(review DE)
           ],
         },
       },
       {
-        id: 'machvis',
-        title: { en: 'AI Infrastructure Intern', de: 'AI Infrastructure Intern' },
-        organization: 'MachVis',
-        // TODO(confirm): role location not supplied.
-        location: null,
+        id: 'ascend-tower',
+        title: { en: 'AI Engineer Intern', de: 'AI Engineer Intern' },
+        organization: 'ASCEND Tower',
+        location: { en: 'Islamabad, Pakistan', de: 'Islamabad, Pakistan' },
+        dateRange: { en: 'Sep 2026 – Dec 2026', de: 'Sep. 2026 – Dez. 2026' },
+        startDate: '2026-09-01',
+        endDate: '2026-12-31',
+        isPresent: false,
+        type: 'corporate',
+        bullets: {
+          en: [
+            'Founding engineering team member on a proprietary AI engineering platform, contributing to its early technical architecture, system design and engineering direction.',
+            'Agentic AI: designed and developed agentic workflows and intelligent system components.',
+            'Reinforcement learning and multi-agent systems: learning-based decision policies, coordination and decision-making across autonomous agents.',
+            'Digital twin and 3D modelling: digital-twin architecture, 3D environment modelling and simulation-oriented systems, plus system-level hardware integration.',
+          ],
+          de: [
+            'Mitglied des Gründungs-Engineering-Teams einer proprietären KI-Engineering-Plattform; Beiträge zu früher technischer Architektur, Systemdesign und technischer Ausrichtung.', // TODO(review DE)
+            'Agentische KI: Entwurf und Entwicklung agentischer Workflows und intelligenter Systemkomponenten.', // TODO(review DE)
+            'Reinforcement Learning und Multi-Agent-Systeme: lernbasierte Entscheidungsstrategien, Koordination und Entscheidungsfindung autonomer Agenten.', // TODO(review DE)
+            'Digitaler Zwilling und 3D-Modellierung: Digital-Twin-Architektur, 3D-Umgebungsmodellierung und simulationsorientierte Systeme sowie Hardware-Integration auf Systemebene.', // TODO(review DE)
+          ],
+        },
+      },
+      {
+        id: 'nust-ai-infra',
+        title: { en: 'AI Infrastructure Engineer Intern', de: 'AI Infrastructure Engineer Intern' },
+        organization: 'National University of Sciences and Technology (NUST)',
+        location: { en: 'Islamabad, Pakistan', de: 'Islamabad, Pakistan' },
         dateRange: { en: 'Aug 2026 – Sep 2026', de: 'Aug. 2026 – Sep. 2026' },
         startDate: '2026-08-01',
         endDate: '2026-09-30',
@@ -159,11 +186,16 @@ export const PROFILE = {
         type: 'corporate',
         bullets: {
           en: [
-            // TODO(confirm): "Track 1" wording to be verified.
-            'VRAM-aware task router and inference gateway across multiple GPU machines. Only Track 1 of the plan was built.',
+            'Designed and implemented a VRAM-aware GPU task router and inference gateway that allocates ML workloads by real-time GPU memory availability.',
+            'Built an asynchronous FastAPI gateway that routes workloads dynamically instead of relying on static GPU assignment.',
+            'Integrated Redis- and PostgreSQL-backed infrastructure with distributed task execution (Celery, Apache Airflow).',
+            'Owned the system architecture, backend implementation and deployment.',
           ],
           de: [
-            'VRAM-bewusster Task-Router und Inferenz-Gateway über mehrere GPU-Maschinen. Nur Track 1 des Plans wurde umgesetzt.', // TODO(review DE)
+            'Einen VRAM-bewussten GPU-Task-Router und ein Inferenz-Gateway entworfen und umgesetzt, das ML-Workloads nach dem verfügbaren GPU-Speicher in Echtzeit zuweist.', // TODO(review DE)
+            'Ein asynchrones FastAPI-Gateway gebaut, das Workloads dynamisch verteilt statt fester GPU-Zuweisung.', // TODO(review DE)
+            'Redis- und PostgreSQL-gestützte Infrastruktur mit verteilter Task-Ausführung (Celery, Apache Airflow) integriert.', // TODO(review DE)
+            'Verantwortung für Systemarchitektur, Backend-Implementierung und Deployment.', // TODO(review DE)
           ],
         },
       },
@@ -174,8 +206,7 @@ export const PROFILE = {
           de: 'ICT-Praktikant, SAP und Datenanalyse',
         },
         organization: 'Fauji Fertilizer Company Limited (FFC)',
-        // TODO(confirm): Lahore vs Port Qasim vs other.
-        location: null,
+        location: { en: 'Lahore, Pakistan', de: 'Lahore, Pakistan' },
         dateRange: { en: 'Jun 2026 – Jul 2026', de: 'Jun. 2026 – Jul. 2026' },
         startDate: '2026-06-01',
         endDate: '2026-07-31',
@@ -183,27 +214,26 @@ export const PROFILE = {
         type: 'corporate',
         bullets: {
           en: [
-            'Worked in a live SAP S/4HANA environment in ICT/Distribution, tracing Procure-to-Pay and Order-to-Cash flows across MM and SD.',
-            "Provided baseline current-state documentation supporting FFC's \u2018RISE with SAP\u2019 transformation.",
-            'Authored 14+ structured process manuals (shipping, receiving, procurement) that turn undocumented know-how into onboarding material.',
-            'Analyzed 10 years of company urea and DAP sales by period, region and company: seasonality, market-share peaks, and a forecast of which regions and periods would peak, to support regional warehouse stocking decisions (no figures).',
+            'Worked in a live SAP S/4HANA environment across Materials Management, Sales & Distribution and Logistics Execution: delivery-block diagnosis, document-flow analysis and master-data validation across Procure-to-Pay and Order-to-Cash.',
+            "Provided baseline current-state documentation supporting FFC's ‘RISE with SAP’ transformation.",
+            'Wrote a 14-document SAP S/4HANA knowledge base covering procurement, order-to-cash, shipping and receiving, turning undocumented know-how into onboarding material.',
+            'Analysed 10 years of company urea and DAP sales by period, region and company: seasonality, market-share movements and a forecast of which regions and periods would peak, turned into recommendations for demand planning and regional warehouse stocking.',
             'Built a market-intelligence dashboard (Plotly Dash prototype, Power BI final deliverable).',
           ],
           de: [
-            'In einer live SAP S/4HANA-Umgebung in ICT/Distribution gearbeitet und Procure-to-Pay- sowie Order-to-Cash-Flüsse über MM und SD nachverfolgt.', // TODO(review DE)
+            'In einer live SAP S/4HANA-Umgebung über Materials Management, Sales & Distribution und Logistics Execution gearbeitet: Diagnose von Liefersperren, Belegflussanalyse und Stammdatenprüfung in Procure-to-Pay und Order-to-Cash.', // TODO(review DE)
             'Basisdokumentation des Ist-Zustands als Unterstützung für FFCs „RISE with SAP“-Transformation bereitgestellt.', // TODO(review DE)
-            'Über 14 strukturierte Prozesshandbücher (Versand, Wareneingang, Beschaffung) erstellt, die undokumentiertes Wissen in Onboarding-Material überführen.', // TODO(review DE)
-            '10 Jahre Harnstoff- und DAP-Absatzdaten des Unternehmens nach Zeitraum, Region und Gesellschaft analysiert: Saisonalität, Marktanteilsspitzen und eine Prognose, welche Regionen und Zeiträume ihren Höhepunkt erreichen würden, um die regionale Lagerbestückung zu unterstützen (keine Zahlen).', // TODO(review DE)
+            'Eine SAP-S/4HANA-Wissensbasis aus 14 Dokumenten zu Beschaffung, Order-to-Cash, Versand und Wareneingang verfasst, die undokumentiertes Wissen in Onboarding-Material überführt.', // TODO(review DE)
+            '10 Jahre Harnstoff- und DAP-Absatzdaten des Unternehmens nach Zeitraum, Region und Gesellschaft analysiert: Saisonalität, Marktanteilsbewegungen und eine Prognose, welche Regionen und Zeiträume ihren Höhepunkt erreichen, übersetzt in Empfehlungen für Bedarfsplanung und regionale Lagerbestückung.', // TODO(review DE)
             'Ein Marktintelligenz-Dashboard erstellt (Plotly-Dash-Prototyp, Power BI als finales Deliverable).', // TODO(review DE)
           ],
         },
       },
       {
         id: 'nexpred-ai',
-        title: { en: 'Applied AI Engineer', de: 'Applied AI Engineer' },
+        title: { en: 'Applied AI Engineer Intern', de: 'Applied AI Engineer Intern' },
         organization: 'NexPred Solutions',
-        // TODO(confirm): role location not supplied.
-        location: null,
+        location: { en: 'Lahore, Pakistan (remote)', de: 'Lahore, Pakistan (remote)' },
         dateRange: { en: 'Apr 2026 – May 2026', de: 'Apr. 2026 – Mai 2026' },
         startDate: '2026-04-01',
         endDate: '2026-05-31',
@@ -211,19 +241,14 @@ export const PROFILE = {
         type: 'corporate',
         bullets: {
           en: [
-            'Worked on the Truck Checker computer-vision project (truckchecker.ai).',
-            // TODO(confirm): on-premise RAG bullet to be verified.
-            'Engineered locally hosted Retrieval-Augmented Generation (RAG) pipelines to process unstructured enterprise data securely, keeping all processing inside the corporate firewall.',
-            // TODO(confirm): local LLM bullet to be verified.
-            'Evaluated and deployed open-source LLMs on constrained enterprise hardware, eliminating cloud API dependencies and reducing data-leakage risk.',
-            // TODO(confirm): Docker bullet to be verified.
-            'Packaged AI applications and data pipelines with Docker for isolated client servers.',
+            'Contributed to an edge-AI computer vision system for automated vehicle inspection (Truck Checker, truckchecker.ai) on NVIDIA Jetson with YOLOv8 and NVIDIA DeepStream.',
+            'Worked on the vision pipeline from camera ingestion to per-wheel model predictions, including wheel-nut status detection and red-indicator confirmation.',
+            'Contributed NLP components and integrated them into broader AI application workflows.',
           ],
           de: [
-            'Am Computer-Vision-Projekt Truck Checker mitgearbeitet (truckchecker.ai).', // TODO(review DE)
-            'Lokal gehostete Retrieval-Augmented-Generation-(RAG-)Pipelines entwickelt, um unstrukturierte Unternehmensdaten sicher zu verarbeiten und alle Verarbeitung innerhalb der Unternehmens-Firewall zu halten.', // TODO(review DE)
-            'Open-Source-LLMs auf leistungsbeschränkter Unternehmenshardware evaluiert und bereitgestellt, um Cloud-API-Abhängigkeiten zu eliminieren und das Risiko von Datenabflüssen zu verringern.', // TODO(review DE)
-            'KI-Anwendungen und Datenpipeline mit Docker für isolierte Kundenserver verpackt.', // TODO(review DE)
+            'An einem Edge-AI-Computer-Vision-System zur automatisierten Fahrzeuginspektion (Truck Checker, truckchecker.ai) auf NVIDIA Jetson mit YOLOv8 und NVIDIA DeepStream mitgearbeitet.', // TODO(review DE)
+            'An der Vision-Pipeline von der Kameraerfassung bis zu Modellvorhersagen pro Rad gearbeitet, einschließlich Erkennung des Radmutternstatus und Bestätigung roter Indikatoren.', // TODO(review DE)
+            'NLP-Komponenten beigetragen und in übergreifende KI-Anwendungs-Workflows integriert.', // TODO(review DE)
           ],
         },
       },
@@ -232,15 +257,64 @@ export const PROFILE = {
   capabilities: {
     title: { en: 'Capabilities', de: 'Kompetenzen' },
     lead: {
-      en: 'Four areas: SAP operations, supply chain analytics, data engineering and AI systems.',
-      de: 'Vier Bereiche: SAP-Operations, Supply-Chain-Analytik, Data Engineering und KI-Systeme.', // TODO(review DE)
+      en: 'AI systems, data engineering, AI infrastructure, computer vision, and the SAP and supply chain side.',
+      de: 'KI-Systeme, Data Engineering, KI-Infrastruktur, Computer Vision sowie SAP und Supply Chain.', // TODO(review DE)
     },
     aria: { en: 'Capabilities', de: 'Kompetenzen' },
     groups: [
       {
+        id: 'ai',
+        title: { en: 'AI Systems', de: 'KI-Systeme' }, // TODO(review DE)
+        items: [
+          'Agentic workflows (LangGraph)',
+          'RAG and GraphRAG',
+          'MCP servers',
+          'LLM tool-calling',
+          'RAGAS and benchmark evaluation',
+          'Reinforcement learning',
+          'Multi-agent systems',
+        ],
+      },
+      {
+        id: 'data',
+        title: { en: 'Data Engineering', de: 'Data Engineering' },
+        items: [
+          'ETL pipelines',
+          'Data cleaning',
+          'Python',
+          'SQL',
+          'PostgreSQL (pgvector)',
+          'Redis',
+          'Apache Airflow',
+          'Celery',
+        ],
+      },
+      {
+        id: 'infra',
+        title: { en: 'AI Infrastructure and Backend', de: 'KI-Infrastruktur und Backend' }, // TODO(review DE)
+        items: [
+          'On-premise LLM inference',
+          'NVIDIA CUDA',
+          'GPU resource management',
+          'FastAPI',
+          'Django REST',
+          'Docker',
+        ],
+      },
+      {
+        id: 'cv',
+        title: { en: 'Computer Vision and Edge AI', de: 'Computer Vision und Edge AI' }, // TODO(review DE)
+        items: ['YOLOv8', 'NVIDIA Jetson', 'NVIDIA DeepStream', 'NLP'],
+      },
+      {
         id: 'sap',
         title: { en: 'SAP and Enterprise Operations', de: 'SAP und Unternehmensprozesse' }, // TODO(review DE)
-        items: ['S/4HANA navigation', 'MM and SD process flows', 'Procure-to-Pay', 'Order-to-Cash'],
+        items: [
+          'S/4HANA navigation',
+          'MM, SD and Logistics Execution',
+          'Procure-to-Pay',
+          'Order-to-Cash',
+        ],
       },
       {
         id: 'scm',
@@ -248,26 +322,9 @@ export const PROFILE = {
         items: [
           'demand analysis and forecasting',
           'sales and seasonality analysis',
+          'optimisation (OR-Tools)',
           'dashboards (Plotly Dash, Power BI)',
         ],
-      },
-      {
-        id: 'data',
-        title: { en: 'Data and Backend Engineering', de: 'Data- und Backend-Engineering' }, // TODO(review DE)
-        items: [
-          'Python',
-          'SQL',
-          'PostgreSQL (pgvector)',
-          'FastAPI',
-          'Django REST',
-          'OR-Tools',
-          'Docker',
-        ],
-      },
-      {
-        id: 'ai',
-        title: { en: 'AI Systems', de: 'KI-Systeme' }, // TODO(review DE)
-        items: ['RAG and GraphRAG', 'LangGraph', 'MCP', 'LLM tool-calling', 'RAGAS evaluation'],
       },
     ] satisfies CapabilityGroup[],
   },
@@ -430,7 +487,7 @@ export const PROFILE = {
         githubRepo: 'https://github.com/hamdan-ishfaq/HAULRANK',
         liveDemoUrl: 'https://haulrank.vercel.app/',
         tier: 0,
-        order: 0,
+        order: 1,
         featured: true,
         published: true,
         isOngoing: false,
@@ -459,7 +516,7 @@ export const PROFILE = {
         githubRepo: null,
         liveDemoUrl: null,
         tier: 1,
-        order: 1,
+        order: 2,
         featured: true,
         published: true,
         isOngoing: false,
@@ -508,7 +565,7 @@ export const PROFILE = {
         githubRepo: 'https://github.com/hamdan-ishfaq/HERMES',
         liveDemoUrl: null,
         tier: 1,
-        order: 2,
+        order: 3,
         featured: true,
         published: true,
         isOngoing: false,
@@ -542,7 +599,7 @@ export const PROFILE = {
         githubRepo: null,
         liveDemoUrl: null,
         tier: 1,
-        order: 3,
+        order: 4,
         featured: true,
         published: true,
         isOngoing: false,
@@ -555,23 +612,41 @@ export const PROFILE = {
         slug: 'jurisguard-v2',
         title: 'JurisGuard V2',
         short: {
-          en: 'Air-gapped on-premise legal RAG with local inference and role-based access control, designed around GDPR, BDSG and BSI requirements for the DACH market. Tested by 250+ unit, 48 end-to-end and 16 browser tests.',
-          de: 'Air-gapped On-Premise-Legal-RAG mit lokaler Inferenz und rollenbasierter Zugriffskontrolle, konzipiert entlang den Anforderungen von DSGVO, BDSG und BSI für den DACH-Markt. Getestet mit über 250 Unit-, 48 End-to-End- und 16 Browser-Tests.', // TODO(review DE)
+          en: 'A legal research assistant that runs on one 6 GB laptop GPU with no cloud services. It answers questions on GDPR, German data protection law and the EU AI Act with the passages it used, and flags missing standard clauses in uploaded contracts.',
+          de: 'Ein Rechtsrechercheassistent, der auf einer einzigen 6-GB-Laptop-GPU ohne Cloud-Dienste läuft. Er beantwortet Fragen zu DSGVO, deutschem Datenschutzrecht und dem EU AI Act mit den verwendeten Passagen und erkennt fehlende Standardklauseln in hochgeladenen Verträgen.', // TODO(review DE)
         },
         full: {
-          en: 'JurisGuard V2 is an air-gapped, on-premise legal retrieval system with local inference and role-based access control, designed around GDPR, BDSG and BSI requirements for the DACH market. It is not certified compliant; the design is aligned to those requirements. It is tested by 250+ unit, 48 end-to-end and 16 browser tests.',
-          de: 'JurisGuard V2 ist ein air-gapped On-Premise- Rechts-Retrieval-System mit lokaler Inferenz und rollenbasierter Zugriffskontrolle, konzipiert entlang den Anforderungen von DSGVO, BDSG und BSI für den DACH-Markt. Es ist nicht zertifiziert konform; das Design orientiert sich an diesen Anforderungen. Getestet mit über 250 Unit-, 48 End-to-End- und 16 Browser-Tests.', // TODO(review DE)
+          en: "JurisGuard V2 is an on-premise legal research assistant built for documents that should never go into a cloud chatbot. It runs on a single 6 GB laptop GPU with local inference and no cloud services.\n\n- Questions on GDPR, BDSG and the EU AI Act stream back with the passages used.\n- Contract review: upload a contract and it lists missing standard clauses and quotes the ones it found.\n- Per-matter document workspaces with confidentiality levels, role-based access and an audit log.\n- A graph of how laws cite each other.\n- English and German interface, PDF and Markdown export.\n- A read-only, token-authenticated MCP server so other on-premise systems can query it.\n\nThe design is aligned to GDPR, BDSG and BSI requirements; it is not certified compliant. A check for unsupported answers did not work well enough to ship, so the interface states what it checks and what it doesn't.",
+          de: 'JurisGuard V2 ist ein On-Premise-Rechtsrechercheassistent für Dokumente, die nie in einen Cloud-Chatbot gehören. Er läuft auf einer einzigen 6-GB-Laptop-GPU mit lokaler Inferenz und ohne Cloud-Dienste.\n\n- Fragen zu DSGVO, BDSG und EU AI Act werden mit den verwendeten Passagen gestreamt beantwortet.\n- Vertragsprüfung: Ein hochgeladener Vertrag wird auf fehlende Standardklauseln geprüft; gefundene Klauseln werden zitiert.\n- Dokumenten-Workspaces pro Mandat mit Vertraulichkeitsstufen, rollenbasierter Zugriff und Audit-Log.\n- Ein Graph, wie Gesetze aufeinander verweisen.\n- Oberfläche auf Englisch und Deutsch, Export als PDF und Markdown.\n- Ein schreibgeschützter, tokenauthentifizierter MCP-Server, über den andere On-Premise-Systeme Abfragen stellen können.\n\nDas Design orientiert sich an DSGVO, BDSG und BSI; es ist nicht zertifiziert konform. Eine Prüfung auf nicht belegte Antworten funktionierte nicht gut genug für den Einsatz, daher zeigt die Oberfläche an, was sie prüft und was nicht.', // TODO(review DE)
         },
         metrics: {
-          en: ['250+ unit, 48 end-to-end, 16 browser tests', 'On-premise, local inference', 'Role-based access control'],
-          de: ['250+ Unit-, 48 E2E-, 16 Browser-Tests', 'On-Premise, lokale Inferenz', 'Rollenbasierte Zugriffskontrolle'], // TODO(review DE)
+          en: [
+            'Missing-clause detection: 83.5% across 100 real contracts, vs 62% for a single LLM call',
+            'Retrieval: 48.5% Recall@8 on LegalBench-RAG, 13 points above the baseline, when the question names its contract',
+            'Hidden instructions in uploaded documents: followed 0.8% of the time with the security layer, vs 19.2% without',
+            'Latency: 8.5 s typical, 16.8 s at the slow end, over 50 questions',
+            '250+ unit, 48 end-to-end and 16 browser tests',
+          ],
+          de: [
+            'Erkennung fehlender Klauseln: 83,5 % über 100 echte Verträge, gegenüber 62 % mit einem einzelnen LLM-Aufruf', // TODO(review DE)
+            'Retrieval: 48,5 % Recall@8 auf LegalBench-RAG, 13 Punkte über der Baseline, wenn die Frage ihren Vertrag nennt', // TODO(review DE)
+            'Versteckte Anweisungen in hochgeladenen Dokumenten: mit Sicherheitsschicht in 0,8 % der Fälle befolgt, ohne in 19,2 %', // TODO(review DE)
+            'Latenz: typisch 8,5 s, 16,8 s im langsamen Bereich, über 50 Fragen', // TODO(review DE)
+            '250+ Unit-, 48 End-to-End- und 16 Browser-Tests', // TODO(review DE)
+          ],
         },
         credit: null,
-        tech: [tech('Python', 'language'), tech('PostgreSQL', 'database'), tech('Docker', 'tool')],
+        tech: [
+          tech('Python', 'language'),
+          tech('PostgreSQL', 'database'),
+          tech('Docker', 'tool'),
+          tech('MCP', 'tool'),
+        ],
+        // TODO(link): GitHub repo linked from the LinkedIn post's first comment.
         githubRepo: null,
         liveDemoUrl: null,
-        tier: 1,
-        order: 4,
+        tier: 0,
+        order: 0,
         featured: true,
         published: true,
         isOngoing: false,
