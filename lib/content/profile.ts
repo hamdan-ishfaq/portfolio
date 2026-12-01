@@ -503,6 +503,65 @@ export const PROFILE = {
       },
     ] satisfies CredentialItem[],
   },
+  /**
+   * Honest notes: limits and failures stated in the LinkedIn posts and case studies.
+   * Every line must trace to a real source; nothing here is invented for tone.
+   */
+  notes: {
+    title: {
+      en: "What didn't work, and what I'm still learning.",
+      de: 'Was nicht funktioniert hat und was ich noch lerne.', // TODO(review DE)
+    },
+    lead: {
+      en: 'Every system has limits. These are the ones I would want a reviewer to hear from me first.',
+      de: 'Jedes System hat Grenzen. Diese sollten Prüfende zuerst von mir hören.', // TODO(review DE)
+    },
+    items: [
+      {
+        id: 'jurisguard-check',
+        source: 'JurisGuard V2',
+        slug: 'jurisguard-v2',
+        text: {
+          en: "I built a check for unsupported answers. It didn't work well enough to ship, so the interface says what it checks and what it doesn't.",
+          de: 'Ich habe eine Prüfung auf nicht belegte Antworten gebaut. Sie war nicht gut genug für den Einsatz, daher sagt die Oberfläche, was sie prüft und was nicht.', // TODO(review DE)
+        },
+      },
+      {
+        id: 'jurisguard-retrieval',
+        source: 'JurisGuard V2',
+        slug: 'jurisguard-v2',
+        text: {
+          en: 'The 48.5% Recall@8 on LegalBench-RAG only holds when the question names its contract. I publish the failed runs next to the good ones.',
+          de: 'Die 48,5 % Recall@8 auf LegalBench-RAG gelten nur, wenn die Frage ihren Vertrag nennt. Die fehlgeschlagenen Läufe veröffentliche ich neben den guten.', // TODO(review DE)
+        },
+      },
+      {
+        id: 'hermes-gold-set',
+        source: 'HERMES',
+        slug: 'hermes',
+        text: {
+          en: 'The RAGAS scores come from a 20-question gold set I wrote myself. It is small and self-authored, so read them as direction, not as a benchmark.',
+          de: 'Die RAGAS-Werte stammen aus einem selbst geschriebenen Gold-Set mit 20 Fragen. Es ist klein und selbst erstellt, daher sind die Werte eine Richtung, keine Benchmark.', // TODO(review DE)
+        },
+      },
+      {
+        id: 'sap-depth',
+        source: 'SAP Learning',
+        slug: null,
+        text: {
+          en: 'My SAP badges cover process and configuration logic, not full mastery. I am going breadth-first on purpose: MM, then SD, then BTP.',
+          de: 'Meine SAP-Badges decken Prozess- und Konfigurationslogik ab, keine vollständige Beherrschung. Ich gehe bewusst in die Breite: MM, dann SD, dann BTP.', // TODO(review DE)
+        },
+      },
+    ],
+  },
+  now: {
+    label: { en: 'Now', de: 'Aktuell' },
+    text: {
+      en: 'ETL pipelines at Victreat Health Tech, my final year at NUST, and a breadth-first SAP roadmap on the side.',
+      de: 'ETL-Pipelines bei Victreat Health Tech, mein letztes Jahr an der NUST und nebenbei eine SAP-Roadmap in die Breite.', // TODO(review DE)
+    },
+  },
   caseStudies: {
     titleBefore: { en: 'Case studies with', de: 'Fallstudien mit' }, // TODO(review DE)
     titleAccent: { en: 'evidence', de: 'Nachweis' }, // TODO(review DE)

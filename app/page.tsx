@@ -5,6 +5,8 @@ import { Skills } from '@/components/public/Skills';
 import { Certifications } from '@/components/public/Certifications';
 import { ProjectSections } from '@/components/public/ProjectSections';
 import { Experience } from '@/components/public/Experience';
+import { HonestNotes } from '@/components/public/HonestNotes';
+import { SmoothScroll } from '@/components/motion/SmoothScroll';
 import { ContactForm } from '@/components/public/ContactForm';
 import { Navbar } from '@/components/public/Navbar';
 import { Footer } from '@/components/public/Footer';
@@ -21,11 +23,13 @@ export default async function Home() {
 
   return (
     <>
+      <SmoothScroll />
       <Navbar settings={settings} />
       <main id="main-content" className="flex-1">
         <Hero settings={settings} />
         <About />
         <ProjectSections />
+        <HonestNotes />
         <Experience />
         <Skills />
         <Certifications />
