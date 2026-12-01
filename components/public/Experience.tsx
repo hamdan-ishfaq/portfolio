@@ -29,12 +29,15 @@ export function Experience() {
   const [labOpen, setLabOpen] = useState(false);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const panelRef = useRef<HTMLDivElement>(null);
+  // Keyboard navigation is repeated quickly, so it switches instantly (no transition).
+  const [viaKeyboard, setViaKeyboard] = useState(false);
 
   if (roles.length === 0) return null;
   const role = roles[selected];
 
   /** On small screens the panel sits below the list, so bring it into view on tap. */
   function select(index: number) {
+    setViaKeyboard(false);
     setSelected(index);
     if (window.matchMedia('(max-width: 1023px)').matches) {
       panelRef.current?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
@@ -53,6 +56,7 @@ export function Experience() {
     if (!(event.key in keys)) return;
     event.preventDefault();
     const next = (keys[event.key] + roles.length) % roles.length;
+    setViaKeyboard(true);
     setSelected(next);
     tabRefs.current[next]?.focus();
   }
@@ -114,7 +118,7 @@ export function Experience() {
         </div>
 
         <div ref={panelRef} className="scroll-mt-20 lg:col-span-7">
-          <AnimatePresence mode="wait" initial={false}>
+          <AnimatePresence mode={viaKeyboard ? 'sync' : 'wait'} initial={false}>
             <motion.div
               key={role.id}
               id={`role-panel-${role.id}`}
@@ -122,10 +126,10 @@ export function Experience() {
               aria-labelledby={`role-tab-${role.id}`}
               tabIndex={0}
               className="panel p-6 sm:p-8 focus-visible:outline-offset-4"
-              initial={reduced ? false : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reduced ? undefined : { opacity: 0, y: -6 }}
-              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+              initial={viaKeyboard ? false : { opacity: 0, transform: 'translateY(6px)' }}
+              animate={{ opacity: 1, transform: 'translateY(0px)' }}
+              exit={viaKeyboard ? undefined : { opacity: 0, transition: { duration: 0.1 } }}
+              transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
             >
               <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                 <h3 className="type-card-title">{role.title}</h3>

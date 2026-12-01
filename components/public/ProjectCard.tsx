@@ -1,5 +1,6 @@
 'use client';
 
+import type { PointerEvent } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRightIcon, GithubLogoIcon } from '@phosphor-icons/react';
@@ -24,9 +25,19 @@ export function ProjectCard({ project, variant }: ProjectCardProps) {
   const metrics = isFeature ? project.metrics.slice(0, 4) : [];
   const techCount = isFeature ? 6 : 4;
 
+  // Position the spotlight on the card itself; only mouse pointers get it.
+  function onPointerMove(event: PointerEvent<HTMLElement>) {
+    if (event.pointerType !== 'mouse') return;
+    const el = event.currentTarget;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+    el.style.setProperty('--my', `${event.clientY - rect.top}px`);
+  }
+
   return (
     <article
-      className={`group relative flex h-full flex-col overflow-hidden rounded-xl border border-[var(--ds-border)] transition-colors duration-300 hover:border-[var(--ds-border-strong)] ${
+      onPointerMove={onPointerMove}
+      className={`spotlight group relative flex h-full flex-col overflow-hidden rounded-xl border border-[var(--ds-border)] transition-colors duration-300 hover:border-[var(--ds-border-strong)] ${
         isFeature
           ? 'bg-[linear-gradient(160deg,color-mix(in_srgb,var(--color-primary)_9%,var(--color-surface))_0%,var(--color-surface)_55%)]'
           : 'bg-surface'
@@ -83,7 +94,7 @@ export function ProjectCard({ project, variant }: ProjectCardProps) {
           </ul>
         ) : null}
 
-        {project.credit ? (
+        {project.credit && !project.short_description.includes(project.credit) ? (
           <p className="mt-4 text-sm text-on-surface-variant">{project.credit}</p>
         ) : null}
 
