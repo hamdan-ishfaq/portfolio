@@ -14,6 +14,7 @@ const eslintConfig = defineConfig([
     'next-env.d.ts',
     // Vendored agent skill scripts — not part of the app source.
     '.agents/**',
+    '.claude/**',
   ]),
 ]);
 
