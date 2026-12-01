@@ -40,22 +40,22 @@ const plexMono = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Muhammad Hamdan Ishfaq | Supply Chain Analytics & AI Engineering',
+    default: 'Muhammad Hamdan Ishfaq | Data Engineering & AI Systems',
     template: '%s | Muhammad Hamdan Ishfaq',
   },
   description:
-    'Supply chain analytics and AI engineering — demand forecasting, SAP S/4HANA (MM/SD) exposure, and applied AI systems. Ex-FFC · AI Engineer @ AI Solutions Lab · BS Data Science NUST.',
+    'Data engineer building agentic AI, on-premise LLM systems and AI infrastructure. Data Engineer @ Victreat Health Tech · Ex-ASCEND Tower · Ex-FFC · BS Data Science, NUST.',
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
   openGraph: {
     type: 'website',
     locale: 'en_US',
     alternateLocale: 'de_DE',
-    siteName: 'Muhammad Hamdan Ishfaq — Supply Chain Analytics & AI Engineering',
+    siteName: 'Muhammad Hamdan Ishfaq — Data Engineering & AI Systems',
   },
   twitter: {
     card: 'summary_large_image',
     description:
-      'Supply chain analytics and AI engineering — demand forecasting, SAP S/4HANA (MM/SD) exposure, and applied AI systems. Ex-FFC · AI Engineer @ AI Solutions Lab.',
+      'Data engineer building agentic AI, on-premise LLM systems and AI infrastructure. Data Engineer @ Victreat Health Tech · Ex-ASCEND Tower · Ex-FFC · BS Data Science, NUST.',
   },
   robots: {
     index: true,

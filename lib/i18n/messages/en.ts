@@ -53,7 +53,7 @@ export const en = {
     erpGloss: 'purchase request to order to receipt to invoice',
     agentGloss: 'sales order to delivery to goods issue to billing',
     aiAside:
-      'Supporting evidence for the ERP side — the supply chain analytics and AI builds are detailed in the sections below.',
+      'From the SAP side of my work at FFC — the data engineering and AI builds are detailed in the sections below.',
     openLab: 'Open the P2P process lab',
   },
   certifications: {

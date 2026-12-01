@@ -55,7 +55,7 @@ export const de: Messages = {
     erpGloss: 'Bestellanforderung zu Bestellung zu Wareneingang zu Rechnung',
     agentGloss: 'Kundenauftrag zu Lieferung zu Warenausgang zu Fakturierung',
     aiAside:
-      'Beleg für die ERP-Seite — die Supply-Chain-Analytik und KI-Builds sind in den Abschnitten darunter ausgeführt.',
+      'Aus der SAP-Seite meiner Arbeit bei FFC — die Data-Engineering- und KI-Builds sind in den Abschnitten darunter ausgeführt.',
     openLab: 'P2P-Prozesslabor öffnen',
   },
   certifications: {

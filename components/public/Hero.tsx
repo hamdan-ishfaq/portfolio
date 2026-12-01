@@ -20,7 +20,7 @@ type HeroProps = {
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
- * Two-lane hero: supply chain analytics + AI engineering, with SAP S/4HANA exposure.
+ * Hero: data engineering and on-premise AI systems, with SAP S/4HANA exposure.
  * Badge states availability; subline states the two lanes; statement is the thesis;
  * proof bullets carry the evidence; BridgeGraph stays as the supporting process figure.
  */

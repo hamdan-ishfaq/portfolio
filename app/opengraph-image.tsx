@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og';
 
 export const runtime = 'edge';
-export const alt = 'Muhammad Hamdan Ishfaq — Supply Chain Analytics & AI Engineering';
+export const alt = 'Muhammad Hamdan Ishfaq — Data Engineering & AI Systems';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -29,7 +29,7 @@ export default function Image() {
           marginBottom: '20px',
         }}
       >
-        SAP S/4HANA MM · Supply Chain
+        Data Engineering · Agentic AI · On-premise LLMs
       </div>
       <div
         style={{
@@ -51,7 +51,7 @@ export default function Image() {
           maxWidth: '860px',
         }}
       >
-        Ex-SAP Intern @ FFC · AI Intern @ Nexpred · BS Data Science NUST
+        Data Engineer @ Victreat Health Tech · BS Data Science, NUST
       </div>
       <div
         style={{
@@ -67,15 +67,15 @@ export default function Image() {
           fontFamily: 'ui-monospace, monospace',
         }}
       >
-        <span>PR</span>
+        <span>EXTRACT</span>
         <span style={{ color: '#3b82a8' }}>—</span>
-        <span>PO</span>
+        <span>CLEAN</span>
         <span style={{ color: '#3b82a8' }}>—</span>
-        <span>GR</span>
+        <span>LOAD</span>
         <span style={{ color: '#3b82a8' }}>—</span>
-        <span>IV</span>
+        <span>RETRIEVE</span>
         <span style={{ color: '#3b82a8' }}>—</span>
-        <span>PAY</span>
+        <span>ANSWER</span>
       </div>
     </div>,
     { ...size }
