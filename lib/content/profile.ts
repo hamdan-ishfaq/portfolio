@@ -64,6 +64,8 @@ export type CaseStudyData = {
   tech: TechStackItem[];
   githubRepo: string | null;
   liveDemoUrl: string | null;
+  /** Path under /public, e.g. a real screenshot of the running project. */
+  coverImage: string | null;
   tier: 0 | 1 | 2 | 3;
   order: number;
   featured: boolean;
@@ -77,19 +79,15 @@ export type CaseStudyData = {
 const tech = (tag: string, category: TechCategory): TechStackItem => ({ tag, category });
 
 export const PROFILE = {
-  name: 'MUHAMMAD HAMDAN ISHFAQ',
-  badge: {
-    en: 'Open to roles: Data Engineering · AI Engineering · AI Infrastructure (Remote)',
-    de: 'Offen für Rollen: Data Engineering · AI Engineering · KI-Infrastruktur (remote)', // TODO(review DE)
-  },
+  name: 'Muhammad Hamdan Ishfaq',
   hero: {
-    subline: {
-      en: 'Data Engineer @ Victreat Health Tech · Agentic AI and LLM systems · On-premise AI · AI infrastructure · BS Data Science, NUST',
-      de: 'Data Engineer @ Victreat Health Tech · Agentische KI und LLM-Systeme · On-Premise-KI · KI-Infrastruktur · BS Data Science, NUST', // TODO(review DE)
+    eyebrow: {
+      en: 'Data Engineer at Victreat Health Tech · Open to remote roles',
+      de: 'Data Engineer bei Victreat Health Tech · Offen für Remote-Rollen', // TODO(review DE)
     },
     statement: {
-      en: 'I build data pipelines and AI systems that run on your own hardware — agentic workflows, on-premise LLM retrieval and GPU-aware infrastructure — and I test them against public benchmarks.',
-      de: 'Ich baue Datenpipelines und KI-Systeme, die auf eigener Hardware laufen — agentische Workflows, On-Premise-LLM-Retrieval und GPU-bewusste Infrastruktur — und teste sie gegen öffentliche Benchmarks.', // TODO(review DE)
+      en: 'I build data pipelines and AI systems that run on your own hardware, and I test them against public benchmarks.',
+      de: 'Ich baue Datenpipelines und KI-Systeme, die auf eigener Hardware laufen, und teste sie gegen öffentliche Benchmarks.', // TODO(review DE)
     },
     proof: {
       en: [
@@ -101,6 +99,46 @@ export const PROFILE = {
         'Einen On-Premise-Rechtsrechercheassistenten auf einer einzigen 6-GB-Laptop-GPU gebaut: 83,5 % Erkennung fehlender Klauseln über 100 echte Verträge, gegenüber 62 % mit einem einzelnen LLM-Aufruf', // TODO(review DE)
         'An der NUST einen VRAM-bewussten GPU-Task-Router und ein Inferenz-Gateway entworfen, das ML-Workloads nach dem freien GPU-Speicher in Echtzeit verteilt', // TODO(review DE)
         'Gründungs-Engineering-Team bei ASCEND Tower: agentische Workflows, Multi-Agent-Reinforcement-Learning und digitale Zwillinge', // TODO(review DE)
+      ],
+    },
+    /** Benchmark figures from the JurisGuard V2 LinkedIn write-up; shown as the hero visual. */
+    evidence: {
+      slug: 'jurisguard-v2',
+      title: 'JurisGuard V2',
+      caption: {
+        en: 'On-premise legal research assistant. One 6 GB laptop GPU, no cloud services.',
+        de: 'On-Premise-Rechtsrechercheassistent. Eine 6-GB-Laptop-GPU, keine Cloud-Dienste.', // TODO(review DE)
+      },
+      figures: [
+        {
+          value: { en: '83.5%', de: '83,5 %' },
+          label: {
+            en: 'missing-clause detection across 100 real contracts',
+            de: 'Erkennung fehlender Klauseln über 100 echte Verträge', // TODO(review DE)
+          },
+          compare: { en: 'vs 62% for one LLM call', de: 'gegenüber 62 % mit einem LLM-Aufruf' }, // TODO(review DE)
+        },
+        {
+          value: { en: '48.5%', de: '48,5 %' },
+          label: { en: 'Recall@8 on LegalBench-RAG', de: 'Recall@8 auf LegalBench-RAG' },
+          compare: { en: '13 points above baseline', de: '13 Punkte über der Baseline' }, // TODO(review DE)
+        },
+        {
+          value: { en: '0.8%', de: '0,8 %' },
+          label: {
+            en: 'hidden instructions followed',
+            de: 'versteckte Anweisungen befolgt', // TODO(review DE)
+          },
+          compare: {
+            en: 'vs 19.2% without the security layer',
+            de: 'gegenüber 19,2 % ohne Sicherheitsschicht',
+          }, // TODO(review DE)
+        },
+        {
+          value: { en: '8.5 s', de: '8,5 s' },
+          label: { en: 'typical answer time, 50 questions', de: 'typische Antwortzeit, 50 Fragen' }, // TODO(review DE)
+          compare: { en: '16.8 s at the slow end', de: '16,8 s im langsamen Bereich' }, // TODO(review DE)
+        },
       ],
     },
   },
@@ -118,6 +156,28 @@ export const PROFILE = {
         'Bei Fauji Fertilizer Company habe ich in einer live SAP S/4HANA-Umgebung gearbeitet und zehn Jahre Harnstoff- und DAP-Absatzdaten analysiert, um die Bedarfsplanung zu unterstützen. Ich bin remote verfügbar, mit flexiblen Zeiten für US-Zeitzonen.', // TODO(review DE)
       ],
     },
+    highlightsTitle: { en: 'Selected proof', de: 'Ausgewählte Nachweise' }, // TODO(review DE)
+    facts: [
+      {
+        label: { en: 'Education', de: 'Studium' },
+        value: { en: 'BS Data Science, NUST SEECS', de: 'BS Data Science, NUST SEECS' },
+      },
+      {
+        label: { en: 'Graduating', de: 'Abschluss' },
+        value: { en: 'June 2027', de: 'Juni 2027' },
+      },
+      {
+        label: { en: 'Based in', de: 'Standort' },
+        value: { en: 'Islamabad, Pakistan', de: 'Islamabad, Pakistan' },
+      },
+      {
+        label: { en: 'Availability', de: 'Verfügbarkeit' },
+        value: {
+          en: 'Remote, flexible hours for US time zones',
+          de: 'Remote, flexible Zeiten für US-Zeitzonen', // TODO(review DE)
+        },
+      },
+    ],
   },
   experience: {
     title: { en: 'Experience', de: 'Erfahrung' },
@@ -131,7 +191,7 @@ export const PROFILE = {
         title: { en: 'Data Engineer Intern (part-time)', de: 'Data Engineer Intern (Teilzeit)' }, // TODO(review DE)
         organization: 'Victreat Health Tech',
         location: { en: 'Islamabad, Pakistan', de: 'Islamabad, Pakistan' },
-        dateRange: { en: 'Dec 2026 – Present', de: 'Dez. 2026 – Heute' },
+        dateRange: { en: 'Dec 2026 - Present', de: 'Dez. 2026 - Heute' },
         startDate: '2026-12-01',
         endDate: null,
         isPresent: true,
@@ -154,7 +214,7 @@ export const PROFILE = {
         title: { en: 'AI Engineer Intern', de: 'AI Engineer Intern' },
         organization: 'ASCEND Tower',
         location: { en: 'Islamabad, Pakistan', de: 'Islamabad, Pakistan' },
-        dateRange: { en: 'Sep 2026 – Dec 2026', de: 'Sep. 2026 – Dez. 2026' },
+        dateRange: { en: 'Sep 2026 - Dec 2026', de: 'Sep. 2026 - Dez. 2026' },
         startDate: '2026-09-01',
         endDate: '2026-12-31',
         isPresent: false,
@@ -179,7 +239,7 @@ export const PROFILE = {
         title: { en: 'AI Infrastructure Engineer Intern', de: 'AI Infrastructure Engineer Intern' },
         organization: 'National University of Sciences and Technology (NUST)',
         location: { en: 'Islamabad, Pakistan', de: 'Islamabad, Pakistan' },
-        dateRange: { en: 'Aug 2026 – Sep 2026', de: 'Aug. 2026 – Sep. 2026' },
+        dateRange: { en: 'Aug 2026 - Sep 2026', de: 'Aug. 2026 - Sep. 2026' },
         startDate: '2026-08-01',
         endDate: '2026-09-30',
         isPresent: false,
@@ -207,7 +267,7 @@ export const PROFILE = {
         },
         organization: 'Fauji Fertilizer Company Limited (FFC)',
         location: { en: 'Lahore, Pakistan', de: 'Lahore, Pakistan' },
-        dateRange: { en: 'Jun 2026 – Jul 2026', de: 'Jun. 2026 – Jul. 2026' },
+        dateRange: { en: 'Jun 2026 - Jul 2026', de: 'Jun. 2026 - Jul. 2026' },
         startDate: '2026-06-01',
         endDate: '2026-07-31',
         isPresent: false,
@@ -234,7 +294,7 @@ export const PROFILE = {
         title: { en: 'Applied AI Engineer Intern', de: 'Applied AI Engineer Intern' },
         organization: 'NexPred Solutions',
         location: { en: 'Lahore, Pakistan (remote)', de: 'Lahore, Pakistan (remote)' },
-        dateRange: { en: 'Apr 2026 – May 2026', de: 'Apr. 2026 – Mai 2026' },
+        dateRange: { en: 'Apr 2026 - May 2026', de: 'Apr. 2026 - Mai 2026' },
         startDate: '2026-04-01',
         endDate: '2026-05-31',
         isPresent: false,
@@ -462,8 +522,8 @@ export const PROFILE = {
           de: 'Ein deterministisches Lastbewertungs- und Dispatch-Ranking-System für kleine Frachtführer. Es löst Routing- und Frachtaudit-Engpässe mit OR-Tools (CP-SAT MIP) und Hungarian-Algorithmen zur Flottenoptimierung; ein LLM dient ausschließlich dem Parsen von Absichten und Tool-Calling.', // TODO(review DE)
         },
         full: {
-          en: 'HaulRank applies freight discipline to load ranking: every score is reproducible, every assignment has a state, and AI never invents the number. Scoring is deterministic pure Python — no LLM in the score path. The LLM only parses intent, calls tools, or narrates stored numbers.',
-          de: 'HaulRank wendet Frachtdisziplin auf das Last-Ranking an: jede Bewertung ist reproduzierbar, jede Zuweisung hat einen Status und die KI erfindet niemals die Zahl. Die Bewertung ist deterministisches reines Python – kein LLM im Score-Pfad. Das LLM parst nur Absichten, ruft Tools auf oder erzählt gespeicherte Zahlen.', // TODO(review DE)
+          en: 'HaulRank applies freight discipline to load ranking: every score is reproducible, every assignment has a state, and AI never invents the number. Scoring is deterministic pure Python, with no LLM in the score path. The LLM only parses intent, calls tools, or narrates stored numbers.',
+          de: 'HaulRank wendet Frachtdisziplin auf das Last-Ranking an: jede Bewertung ist reproduzierbar, jede Zuweisung hat einen Status und die KI erfindet niemals die Zahl. Die Bewertung ist deterministisches reines Python ohne LLM im Score-Pfad. Das LLM parst nur Absichten, ruft Tools auf oder erzählt gespeicherte Zahlen.', // TODO(review DE)
         },
         metrics: {
           en: [
@@ -486,6 +546,7 @@ export const PROFILE = {
         ],
         githubRepo: 'https://github.com/hamdan-ishfaq/HAULRANK',
         liveDemoUrl: 'https://haulrank.vercel.app/',
+        coverImage: '/projects/haulrank.png',
         tier: 0,
         order: 1,
         featured: true,
@@ -515,6 +576,7 @@ export const PROFILE = {
         tech: [tech('Python', 'language'), tech('Plotly Dash', 'tool'), tech('Power BI', 'tool')],
         githubRepo: null,
         liveDemoUrl: null,
+        coverImage: null,
         tier: 1,
         order: 2,
         featured: true,
@@ -564,6 +626,7 @@ export const PROFILE = {
         ],
         githubRepo: 'https://github.com/hamdan-ishfaq/HERMES',
         liveDemoUrl: null,
+        coverImage: null,
         tier: 1,
         order: 3,
         featured: true,
@@ -598,6 +661,7 @@ export const PROFILE = {
         ],
         githubRepo: null,
         liveDemoUrl: null,
+        coverImage: null,
         tier: 1,
         order: 4,
         featured: true,
@@ -645,6 +709,7 @@ export const PROFILE = {
         // TODO(link): GitHub repo linked from the LinkedIn post's first comment.
         githubRepo: null,
         liveDemoUrl: null,
+        coverImage: null,
         tier: 0,
         order: 0,
         featured: true,
@@ -683,6 +748,7 @@ export const PROFILE = {
         ],
         githubRepo: null,
         liveDemoUrl: null,
+        coverImage: null,
         tier: 1,
         order: 5,
         featured: true,
@@ -697,8 +763,8 @@ export const PROFILE = {
         slug: 'final-year-project',
         title: 'Final Year Project',
         short: {
-          en: 'Secure, Offline AI System for Legal Research and Workflow Support in Judicial Environments — a three-person team where I lead the GraphRAG and retriever work. In progress.',
-          de: 'Sicheres, Offline-KI-System für juristische Recherche und Workflow-Unterstützung in Justizumgebungen – ein Drei-Personen-Team, in dem ich die GraphRAG- und Retriever-Arbeit leite. In Arbeit.', // TODO(review DE)
+          en: 'Secure, Offline AI System for Legal Research and Workflow Support in Judicial Environments. A three-person team where I lead the GraphRAG and retriever work. In progress.',
+          de: 'Sicheres, Offline-KI-System für juristische Recherche und Workflow-Unterstützung in Justizumgebungen. Ein Drei-Personen-Team, in dem ich die GraphRAG- und Retriever-Arbeit leite. In Arbeit.', // TODO(review DE)
         },
         full: {
           en: 'An in-progress final-year project: a secure, offline AI system for legal research and workflow support in judicial environments. It is a three-person team, and I lead the GraphRAG and retriever work, focused on grounded legal retrieval. No outcome claims yet.',
@@ -713,6 +779,7 @@ export const PROFILE = {
         ],
         githubRepo: null,
         liveDemoUrl: null,
+        coverImage: null,
         tier: 1,
         order: 6,
         featured: true,
@@ -741,7 +808,7 @@ export function resolveCaseStudy(study: CaseStudyData, locale: Locale): Resolved
     slug: study.slug,
     short_description: study.short[locale],
     full_description: study.full[locale],
-    cover_image_url: null,
+    cover_image_url: study.coverImage,
     tech_stack: study.tech,
     github_repo: study.githubRepo,
     loom_video_id_demo: null,
@@ -788,4 +855,16 @@ export function getExperience(locale: Locale): TimelineEvent[] {
     logo_url: null,
     order: index,
   }));
+}
+
+/**
+ * Name to show in the UI. The admin setting wins, but an all-caps value is shown in
+ * title case so the hero headline does not shout.
+ */
+export function getDisplayName(settingsName?: string | null): string {
+  const name = settingsName?.trim() || PROFILE.name;
+  if (name !== name.toUpperCase()) return name;
+  return name
+    .toLowerCase()
+    .replace(/(^|[\s-])(\p{L})/gu, (_, sep: string, ch: string) => sep + ch.toUpperCase());
 }

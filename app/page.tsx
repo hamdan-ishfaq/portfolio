@@ -4,7 +4,7 @@ import { About } from '@/components/public/About';
 import { Skills } from '@/components/public/Skills';
 import { Certifications } from '@/components/public/Certifications';
 import { ProjectSections } from '@/components/public/ProjectSections';
-import { Timeline } from '@/components/public/Timeline';
+import { Experience } from '@/components/public/Experience';
 import { ContactForm } from '@/components/public/ContactForm';
 import { Navbar } from '@/components/public/Navbar';
 import { Footer } from '@/components/public/Footer';
@@ -22,14 +22,14 @@ export default async function Home() {
   return (
     <>
       <Navbar settings={settings} />
-      <main id="main-content" className="pt-20 sm:pt-24 pb-16 sm:pb-32">
+      <main id="main-content" className="flex-1">
         <Hero settings={settings} />
         <About />
-        <Timeline />
+        <ProjectSections />
+        <Experience />
         <Skills />
         <Certifications />
-        <ProjectSections />
-        <ContactForm />
+        <ContactForm settings={settings} />
       </main>
       <Footer settings={settings} />
     </>

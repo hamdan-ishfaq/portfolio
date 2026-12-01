@@ -46,16 +46,12 @@ export const de: Messages = {
     contact: 'Kontakt',
   },
   hero: {
-    seeWork: 'Fallstudien ansehen',
-    bridgeTitle: 'Dokumentenfluss: MM und SD',
-    bridgeAria:
-      'Diagramm des SAP-Dokumentenflusses: Procure-to-Pay auf der Materials-Management-Spur und Order-to-Cash auf der Sales-and-Distribution-Spur, verbunden über BTP.',
-    erpLane: 'MM · P2P',
-    agentLane: 'SD · O2C',
-    erpGloss: 'Bestellanforderung zu Bestellung zu Wareneingang zu Rechnung',
-    agentGloss: 'Kundenauftrag zu Lieferung zu Warenausgang zu Fakturierung',
-    aiAside:
-      'Aus der SAP-Seite meiner Arbeit bei FFC — die Data-Engineering- und KI-Builds sind in den Abschnitten darunter ausgeführt.',
+    seeWork: 'Projekte ansehen',
+    evidenceAria: 'Benchmark-Ergebnisse für JurisGuard V2', // TODO(review DE)
+  },
+  experience: {
+    rolesAria: 'Stationen',
+    current: 'Aktuell',
     openLab: 'P2P-Prozesslabor öffnen',
   },
   certifications: {
@@ -66,22 +62,20 @@ export const de: Messages = {
     caseStudy: 'Fallstudie',
     caseStudies: 'Fallstudien',
     viewCaseStudy: 'Fallstudie ansehen',
+    inProgress: 'In Arbeit',
   },
   contact: {
-    label: 'Kontakt',
-    titleBefore: 'Erzählen Sie mir vom',
-    titleAccent: 'Prozess',
-    titleAfter: '.',
-    lead: 'Eine kurze Notiz zu ERP-Landschaft, Modul-Scope und Zeitplan reicht. Ich antworte auf jede Nachricht, die kein Spam ist.',
-    replyTime: 'In der Regel innerhalb von 48 Stunden.',
+    title: 'Sie suchen Verstärkung für Data oder AI Engineering?', // TODO(review DE)
+    lead: 'Schreiben Sie kurz zur Rolle, zum Team und zum Zeitplan. Ich antworte auf jede Nachricht, die kein Spam ist, meist innerhalb von 48 Stunden.', // TODO(review DE)
+    direct: 'Oder direkt erreichen',
     name: 'Name',
-    namePlaceholder: 'Max Mustermann',
+    namePlaceholder: 'Ihr Name',
     email: 'E-Mail',
-    emailPlaceholder: 'max@unternehmen.de',
+    emailPlaceholder: 'sie@unternehmen.de',
     company: 'Unternehmen (optional)',
-    companyPlaceholder: 'Muster GmbH',
+    companyPlaceholder: 'Wo Sie arbeiten',
     message: 'Nachricht',
-    messagePlaceholder: 'Prozessbereich, SAP-Module oder Problemstellung…',
+    messagePlaceholder: 'Rolle, Team und Zeitplan',
     send: 'Nachricht senden',
     success: 'Nachricht gesendet. Ich melde mich bald bei Ihnen.',
     rateLimited: 'Sie senden Nachrichten zu schnell. Bitte versuchen Sie es später erneut.',
@@ -109,17 +103,12 @@ export const de: Messages = {
     back: 'Zur Startseite',
     requestDemo: 'Live-Demo anfragen',
     liveDemo: 'Live-Demo',
-    demoSoon: 'Demo-Video folgt in Kürze.',
-    requestWalkthrough: 'Live-Walkthrough anfragen',
     overview: 'Überblick',
     devlog: 'Devlog',
     discussion: 'Diskussion',
     status: 'Status',
     timeline: 'Zeitraum',
-    noDevlog: 'Noch keine Updates.',
     noComments: 'Noch keine Kommentare.',
-    readOnly:
-      'Diese Fallstudie ist eine statische Ausarbeitung; Live-Demo-Anfragen und Kommentare sind daher nicht verfügbar.',
   },
   comments: {
     nameLabel: 'Ihr Name',

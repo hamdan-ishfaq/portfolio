@@ -1,13 +1,22 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
+import {
+  ArrowLeftIcon,
+  ArrowUpRightIcon,
+  GithubLogoIcon,
+  LinkedinLogoIcon,
+  PlayCircleIcon,
+} from '@phosphor-icons/react';
 import { MarkdownRenderer } from '@/components/ui/MarkdownRenderer';
-import { DevlogBadge, StatusBadge, TechBadge, TierBadge } from '@/components/ui/Badge';
+import { DevlogBadge } from '@/components/ui/Badge';
 import { Tabs } from '@/components/ui/Tabs';
 import { DemoRequestModal } from '@/components/public/DemoRequestModal';
 import { ProjectCommentForm } from '@/components/public/ProjectCommentForm';
 import { LoomVideo } from '@/components/public/LoomVideo';
+import { FadeIn } from '@/components/ui/FadeIn';
 import { ensureExternalUrl } from '@/lib/format-url';
 import { parseLoomVideoId } from '@/lib/loom';
 import { formatDate } from '@/lib/format-date';
@@ -23,6 +32,12 @@ type ProjectClientWrapperProps = {
   canInteract?: boolean;
 };
 
+/** Static case studies carry benchmark lines; CMS projects do not. */
+function getMetrics(project: Project): string[] {
+  const metrics = (project as Project & { metrics?: unknown }).metrics;
+  return Array.isArray(metrics) ? metrics.filter((m): m is string => typeof m === 'string') : [];
+}
+
 export function ProjectClientWrapper({
   project,
   comments,
@@ -33,267 +48,234 @@ export function ProjectClientWrapper({
   const [demoModalOpen, setDemoModalOpen] = useState(false);
   const loomVideoId =
     parseLoomVideoId(project.loom_video_id_demo) ?? parseLoomVideoId(project.loom_video_id_arch);
+  const metrics = getMetrics(project);
+
+  const links = [
+    project.live_demo_url
+      ? { label: t('projectPage.liveDemo'), href: project.live_demo_url, icon: ArrowUpRightIcon }
+      : null,
+    project.github_repo
+      ? { label: t('common.github'), href: project.github_repo, icon: GithubLogoIcon }
+      : null,
+    project.linkedin_url
+      ? { label: t('common.linkedin'), href: project.linkedin_url, icon: LinkedinLogoIcon }
+      : null,
+  ].filter((link): link is NonNullable<typeof link> => link !== null);
+
+  const timeline = [
+    project.project_start_date ? formatDate(project.project_start_date) : null,
+    project.is_ongoing
+      ? t('common.present')
+      : project.project_end_date
+        ? formatDate(project.project_end_date)
+        : null,
+  ]
+    .filter(Boolean)
+    .join(' - ');
+
+  const overview = (
+    <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
+      <div className="min-w-0 lg:col-span-8">
+        <MarkdownRenderer content={project.full_description} className="max-w-[68ch]" />
+      </div>
+      <aside className="lg:col-span-4">
+        <dl className="space-y-6 border-t border-[var(--ds-border-strong)] pt-5">
+          <div>
+            <dt className="type-label">{t('projectPage.status')}</dt>
+            <dd className="mt-1.5 text-[0.9375rem] capitalize text-on-surface">
+              {project.is_ongoing ? t('projects.inProgress') : project.project_status}
+            </dd>
+          </div>
+          {timeline ? (
+            <div>
+              <dt className="type-label">{t('projectPage.timeline')}</dt>
+              <dd className="mt-1.5 text-[0.9375rem] text-on-surface">{timeline}</dd>
+            </div>
+          ) : null}
+          {(project.tech_stack || []).length > 0 ? (
+            <div>
+              <dt className="type-label">Stack</dt>
+              <dd className="mt-2.5">
+                <ul className="flex flex-wrap gap-1.5">
+                  {(project.tech_stack || []).map((tech) => (
+                    <li key={tech.tag} className="badge-pill">
+                      {tech.tag}
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          ) : null}
+        </dl>
+      </aside>
+    </div>
+  );
+
+  const devlog = (
+    <ol className="max-w-3xl space-y-8">
+      {devlogs.map((update) => (
+        <li key={update.id} className="border-l-2 border-[var(--ds-border-strong)] pl-6">
+          <div className="flex flex-wrap items-center gap-3">
+            <DevlogBadge type={update.type} />
+            <span className="font-mono text-xs text-on-surface-variant">
+              {formatDate(update.entry_date || update.created_at)}
+            </span>
+          </div>
+          <h3 className="mt-3 text-base font-semibold text-on-surface">{update.title}</h3>
+          <MarkdownRenderer content={update.content} className="mt-2 text-on-surface-variant" />
+        </li>
+      ))}
+    </ol>
+  );
+
+  const discussion = (
+    <div className="max-w-3xl space-y-8">
+      <ProjectCommentForm projectId={project.id} />
+      {comments.length === 0 ? (
+        <p className="text-on-surface-variant">{t('projectPage.noComments')}</p>
+      ) : (
+        <ul className="divide-y divide-[var(--ds-border)] border-y border-[var(--ds-border)]">
+          {comments.map((comment) => (
+            <li key={comment.id} className="py-5">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <span className="text-sm font-medium text-on-surface">{comment.author_name}</span>
+                <span className="font-mono text-xs text-on-surface-variant">
+                  {formatDate(comment.created_at)}
+                </span>
+              </div>
+              <p className="mt-2 break-words text-[0.9375rem] text-on-surface-variant">
+                {comment.content}
+              </p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+
+  // Tabs only earn their place when there is more than the write-up to show.
+  const tabs = [
+    { id: 'overview', label: t('projectPage.overview'), content: overview },
+    ...(devlogs.length > 0
+      ? [{ id: 'devlog', label: t('projectPage.devlog'), content: devlog }]
+      : []),
+    ...(canInteract
+      ? [{ id: 'discussion', label: t('projectPage.discussion'), content: discussion }]
+      : []),
+  ];
 
   return (
-    <div className="public-page selection:bg-primary-container/30 selection:text-primary-fixed antialiased flex flex-col font-body-base">
+    <div className="public-page">
       <nav className="public-page-nav">
-        <div className="page-container py-3 sm:py-md flex justify-between items-center gap-3">
+        <div className="page-container flex h-16 items-center justify-between gap-3">
           <Link
-            className="inline-flex items-center gap-xs text-on-surface-variant hover:text-primary transition-colors duration-200 group font-label-caps text-label-caps min-w-0"
-            href="/"
+            href="/#projects"
+            className="group inline-flex items-center gap-2 text-sm text-on-surface-variant transition-colors hover:text-on-surface"
           >
-            <span className="material-symbols-outlined text-[18px] shrink-0 group-hover:-translate-x-1 transition-transform">
-              arrow_back
-            </span>
-            <span className="truncate">{t('projectPage.back')}</span>
+            <ArrowLeftIcon
+              size={16}
+              className="transition-transform group-hover:-translate-x-0.5"
+            />
+            {t('projectPage.back')}
           </Link>
-          <div className="flex items-center gap-2 shrink-0">
-            <LanguageToggle className="hidden sm:inline-flex" />
-            <div className="hidden sm:block font-code-base text-code-base text-on-surface-variant/50 truncate">
-              /projects/{project.slug}
-            </div>
-          </div>
+          <LanguageToggle />
         </div>
       </nav>
 
-      <main id="main-content" className="flex-grow pt-6 sm:pt-xl pb-12 sm:pb-2xl w-full">
-        <header className="page-container mb-10 sm:mb-2xl space-y-4 sm:space-y-lg relative">
-          <div className="flex flex-wrap items-center gap-2 text-sm">
-            <StatusBadge status={project.project_status} />
-            <TierBadge tier={project.tier} />
-          </div>
+      <main id="main-content" className="flex-1 pb-24">
+        <header className="page-container pt-14 sm:pt-20">
+          <FadeIn immediate>
+            {project.is_ongoing ? (
+              <p className="mb-4 flex items-center gap-2 font-mono text-xs text-secondary">
+                <span className="size-1.5 rounded-full bg-secondary" aria-hidden="true" />
+                {t('projects.inProgress')}
+              </p>
+            ) : null}
+            <h1 className="type-hero max-w-[18ch] text-[clamp(2.25rem,5vw,3.75rem)]">
+              {project.title}
+            </h1>
+            <p className="type-lead mt-6 max-w-[64ch]">{project.short_description}</p>
 
-          <div className="space-y-3 sm:space-y-md">
-            <h1 className="type-section max-w-[20ch] text-on-surface">{project.title}</h1>
-            <p className="font-body-base text-body-base text-on-surface-variant max-w-2xl">
-              {project.short_description}
-            </p>
-          </div>
-
-          <div className="flex flex-wrap gap-2">
-            {(project.tech_stack || []).map((tech) => (
-              <TechBadge key={tech.tag} tag={tech.tag} category={tech.category} />
-            ))}
-          </div>
-
-          <div className="flex flex-col sm:flex-row flex-wrap gap-2 sm:gap-sm">
-            {canInteract ? (
-              <button
-                type="button"
-                onClick={() => setDemoModalOpen(true)}
-                className="inline-flex w-full sm:w-auto items-center justify-center gap-sm px-lg py-3 sm:py-sm rounded-lg btn-primary font-label-caps text-label-caps"
-              >
-                <span className="material-symbols-outlined text-[18px]">play_circle</span>
-                {t('projectPage.requestDemo')}
-              </button>
-            ) : (
-              <span className="inline-flex w-full sm:w-auto items-center justify-center gap-sm px-md py-3 sm:py-sm rounded-lg bg-surface-container-low border border-dashed border-outline-variant text-on-surface-variant font-label-caps text-label-caps">
-                <span className="material-symbols-outlined text-[18px]">visibility</span>
-                {t('projectPage.readOnly')}
-              </span>
-            )}
-            {project.github_repo && (
-              <a
-                href={ensureExternalUrl(project.github_repo)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex w-full sm:w-auto items-center justify-center gap-xs px-md py-3 sm:py-sm rounded-lg bg-transparent border border-outline-variant text-on-surface-variant hover:text-on-surface hover:bg-surface-container hover:border-outline transition-[color,background-color,border-color] duration-200 font-label-caps text-label-caps"
-              >
-                <span className="material-symbols-outlined text-[18px]">code</span>
-                {t('common.github')}
-              </a>
-            )}
-            {project.live_demo_url && (
-              <a
-                href={ensureExternalUrl(project.live_demo_url)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex w-full sm:w-auto items-center justify-center gap-xs px-md py-3 sm:py-sm rounded-lg bg-transparent border border-outline-variant text-on-surface-variant hover:text-on-surface hover:bg-surface-container hover:border-outline transition-[color,background-color,border-color] duration-200 font-label-caps text-label-caps"
-              >
-                <span className="material-symbols-outlined text-[18px]">open_in_new</span>
-                {t('projectPage.liveDemo')}
-              </a>
-            )}
-            {project.linkedin_url && (
-              <a
-                href={ensureExternalUrl(project.linkedin_url)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex w-full sm:w-auto items-center justify-center gap-xs px-md py-3 sm:py-sm rounded-lg bg-transparent border border-outline-variant text-on-surface-variant hover:text-on-surface hover:bg-surface-container hover:border-outline transition-[color,background-color,border-color] duration-200 font-label-caps text-label-caps"
-              >
-                <span className="material-symbols-outlined text-[18px]">link</span>
-                LinkedIn
-              </a>
-            )}
-          </div>
-        </header>
-
-        <section className="page-container mb-10 sm:mb-2xl">
-          {loomVideoId ? (
-            <LoomVideo videoId={loomVideoId} title={`${project.title} demo`} />
-          ) : (
-            <div className="aspect-video glass-panel rounded-xl relative overflow-hidden flex items-center justify-center bg-surface-container-low">
-              <div className="text-center px-6 space-y-3">
-                <span className="material-symbols-outlined text-4xl text-on-surface-variant">
-                  videocam_off
-                </span>
-                <p className="text-sm text-on-surface-variant">{t('projectPage.demoSoon')}</p>
+            {links.length > 0 || canInteract ? (
+              <div className="mt-8 flex flex-wrap gap-3">
                 {canInteract ? (
                   <button
                     type="button"
                     onClick={() => setDemoModalOpen(true)}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container text-on-primary-container text-sm font-semibold hover:opacity-90 transition-opacity"
+                    className="btn-primary inline-flex h-11 items-center gap-2 rounded-md px-5 text-sm font-medium"
                   >
-                    {t('projectPage.requestWalkthrough')}
+                    <PlayCircleIcon size={18} />
+                    {t('projectPage.requestDemo')}
                   </button>
-                ) : (
-                  <p className="text-sm text-on-surface-variant/70">{t('projectPage.readOnly')}</p>
-                )}
+                ) : null}
+                {links.map(({ label, href, icon: Icon }, i) => (
+                  <a
+                    key={href}
+                    href={ensureExternalUrl(href)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${
+                      i === 0 && !canInteract ? 'btn-primary' : 'btn-secondary'
+                    } inline-flex h-11 items-center gap-2 rounded-md px-5 text-sm font-medium`}
+                  >
+                    <Icon size={17} />
+                    {label}
+                  </a>
+                ))}
               </div>
-            </div>
-          )}
-        </section>
+            ) : null}
+          </FadeIn>
+        </header>
 
-        <section className="page-container">
-          <Tabs
-            defaultTab="overview"
-            tabs={[
-              {
-                id: 'overview',
-                label: t('projectPage.overview'),
-                content: (
-                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-xl">
-                    <div className="lg:col-span-2 min-w-0">
-                      <MarkdownRenderer content={project.full_description} className="max-w-none" />
-                    </div>
-                    <div className="space-y-4 sm:space-y-md">
-                      <div className="glass-card p-4 sm:p-lg rounded-xl flex flex-col gap-sm">
-                        <h3 className="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">
-                          {t('projectPage.status')}
-                        </h3>
-                        <p className="font-body-base text-body-base text-on-surface capitalize">
-                          {project.project_status}
-                        </p>
-                      </div>
-                      <div className="glass-card p-4 sm:p-lg rounded-xl flex flex-col gap-sm">
-                        <h3 className="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">
-                          {t('projectPage.timeline')}
-                        </h3>
-                        <p className="font-body-base text-body-base text-on-surface">
-                          {project.project_start_date
-                            ? formatDate(project.project_start_date)
-                            : t('common.started')}
-                          {project.is_ongoing
-                            ? ` - ${t('common.present')}`
-                            : project.project_end_date
-                              ? ` - ${formatDate(project.project_end_date)}`
-                              : ''}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                ),
-              },
-              {
-                id: 'devlog',
-                label: t('projectPage.devlog'),
-                content: (
-                  <div className="max-w-3xl space-y-8 sm:space-y-xl relative">
-                    <div className="absolute left-[15px] md:left-[23px] top-4 bottom-0 w-[2px] bg-outline-variant/30" />
-                    {devlogs.length === 0 ? (
-                      <div className="pl-10 sm:pl-xl md:pl-2xl text-on-surface-variant">
-                        {t('projectPage.noDevlog')}
-                      </div>
-                    ) : (
-                      devlogs.map((update, index) => (
-                        <div
-                          key={update.id}
-                          className="relative pl-10 sm:pl-xl md:pl-2xl flex gap-3 sm:gap-md"
-                        >
-                          <div
-                            className={`absolute left-[9px] md:left-[17px] top-1 w-[14px] h-[14px] rounded-full bg-surface border-2 z-10 ${index === 0 ? 'border-primary shadow-[0_0_8px_var(--ds-accent-glow)]' : 'border-outline-variant'}`}
-                          />
-                          <div className="flex-grow space-y-sm min-w-0">
-                            <div className="flex flex-wrap items-center gap-sm">
-                              <DevlogBadge type={update.type} />
-                              <span className="font-label-caps text-[10px] text-on-surface-variant">
-                                {formatDate(update.entry_date || update.created_at)}
-                              </span>
-                            </div>
-                            <div className="glass-card p-4 sm:p-md rounded-xl">
-                              <h3 className="font-headline-md text-body-base font-semibold text-on-surface mb-xs">
-                                {update.title}
-                              </h3>
-                              <MarkdownRenderer
-                                content={update.content}
-                                className="text-on-surface-variant"
-                              />
-                            </div>
-                          </div>
-                        </div>
-                      ))
-                    )}
-                  </div>
-                ),
-              },
-              ...(canInteract
-                ? [
-                    {
-                      id: 'discussion',
-                      label: t('projectPage.discussion'),
-                      content: (
-                        <div className="max-w-3xl space-y-6 sm:space-y-xl">
-                          <ProjectCommentForm projectId={project.id} />
-                          <div className="space-y-4 sm:space-y-md">
-                            {comments.length === 0 ? (
-                              <div className="text-on-surface-variant">
-                                {t('projectPage.noComments')}
-                              </div>
-                            ) : (
-                              comments.map((comment) => (
-                                <div key={comment.id} className="flex gap-3 sm:gap-md">
-                                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-surface-container-highest flex-shrink-0 border border-white/10 flex items-center justify-center text-on-surface-variant">
-                                    <span className="material-symbols-outlined text-[20px]">
-                                      account_circle
-                                    </span>
-                                  </div>
-                                  <div className="flex-grow min-w-0">
-                                    <div className="glass-card p-4 sm:p-md rounded-xl rounded-tl-none">
-                                      <div className="flex flex-wrap justify-between items-center gap-2 mb-xs">
-                                        <span className="font-headline-md text-[14px] text-on-surface">
-                                          {comment.author_name}
-                                        </span>
-                                        <span className="font-label-caps text-[10px] text-on-surface-variant">
-                                          {formatDate(comment.created_at)}
-                                        </span>
-                                      </div>
-                                      <p className="font-body-sm text-body-sm text-on-surface-variant break-words">
-                                        {comment.content}
-                                      </p>
-                                    </div>
-                                  </div>
-                                </div>
-                              ))
-                            )}
-                          </div>
-                        </div>
-                      ),
-                    },
-                  ]
-                : []),
-            ]}
-          />
+        {metrics.length > 0 ? (
+          <section className="page-container mt-14" aria-label="Results">
+            <FadeIn>
+              <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {metrics.map((metric) => (
+                  <li
+                    key={metric}
+                    className="rounded-lg border border-[var(--ds-border)] bg-surface px-5 py-5 font-mono text-[0.8125rem] leading-relaxed text-on-surface"
+                  >
+                    {metric}
+                  </li>
+                ))}
+              </ul>
+            </FadeIn>
+          </section>
+        ) : null}
+
+        {loomVideoId ? (
+          <section className="page-container mt-14">
+            <LoomVideo videoId={loomVideoId} title={`${project.title} demo`} />
+          </section>
+        ) : project.cover_image_url ? (
+          <section className="page-container mt-14">
+            <div className="relative aspect-[12/5] overflow-hidden rounded-xl border border-[var(--ds-border)] bg-surface-container">
+              <Image
+                src={project.cover_image_url}
+                alt={`${project.title} screenshot`}
+                fill
+                sizes="(min-width: 1216px) 1152px, 100vw"
+                className="object-cover object-left-top"
+                preload
+              />
+            </div>
+          </section>
+        ) : null}
+
+        <section className="page-container mt-16">
+          {tabs.length > 1 ? <Tabs defaultTab="overview" tabs={tabs} /> : overview}
         </section>
       </main>
 
-      {canInteract && (
+      {canInteract ? (
         <DemoRequestModal
           isOpen={demoModalOpen}
           onClose={() => setDemoModalOpen(false)}
           projectId={project.id}
           projectTitle={project.title}
         />
-      )}
+      ) : null}
     </div>
   );
 }

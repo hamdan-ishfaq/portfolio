@@ -1,14 +1,26 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { DownloadSimpleIcon, ListIcon, MoonIcon, SunIcon, XIcon } from '@phosphor-icons/react';
 import type { GlobalSettings } from '@/types';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { LanguageToggle } from '@/components/ui/LanguageToggle';
 import { persistTheme, type ThemePreference } from '@/lib/preferences';
+import { getDisplayName } from '@/lib/content/profile';
 
 type NavbarProps = {
   settings: GlobalSettings | null;
 };
+
+const SECTION_IDS = [
+  'home',
+  'about',
+  'projects',
+  'experience',
+  'skills',
+  'certifications',
+  'contact',
+];
 
 export function Navbar({ settings }: NavbarProps) {
   const { t } = useLocale();
@@ -17,9 +29,7 @@ export function Navbar({ settings }: NavbarProps) {
   const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
-    const syncTheme = () => {
-      setIsDark(document.documentElement.classList.contains('dark'));
-    };
+    const syncTheme = () => setIsDark(document.documentElement.classList.contains('dark'));
     syncTheme();
     const observer = new MutationObserver(syncTheme);
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
@@ -27,43 +37,30 @@ export function Navbar({ settings }: NavbarProps) {
   }, []);
 
   useEffect(() => {
-    const ids = ['home', 'about', 'experience', 'skills', 'certifications', 'projects', 'contact'];
-    const els = ids
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
+    const els = SECTION_IDS.map((id) => document.getElementById(id)).filter(
+      (el): el is HTMLElement => el !== null
+    );
     if (els.length === 0) return;
 
-    const visible = new Map<string, number>();
     const observer = new IntersectionObserver(
       (entries) => {
-        for (const entry of entries) {
-          visible.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
-        }
-        let topId = activeSection;
-        let topRatio = 0;
-        for (const [id, ratio] of visible) {
-          if (ratio > topRatio) {
-            topRatio = ratio;
-            topId = id;
-          }
-        }
-        if (topRatio > 0) setActiveSection(topId);
+        const hit = entries.find((entry) => entry.isIntersecting);
+        if (hit) setActiveSection(hit.target.id);
       },
-      { rootMargin: '-20% 0px -70% 0px', threshold: [0, 0.1, 0.5, 1] }
+      { rootMargin: '-45% 0px -50% 0px' }
     );
-
     els.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
-    const handler = () => {
-      if (window.innerWidth >= 768) setMobileOpen(false);
+    if (!mobileOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMobileOpen(false);
     };
-    window.addEventListener('resize', handler);
-    return () => window.removeEventListener('resize', handler);
-  }, []);
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [mobileOpen]);
 
   function toggleTheme() {
     const nextDark = !document.documentElement.classList.contains('dark');
@@ -73,134 +70,132 @@ export function Navbar({ settings }: NavbarProps) {
   }
 
   const navLinks = [
-    { label: t('nav.about'), href: '#about', id: 'about' },
-    { label: t('nav.experience'), href: '#experience', id: 'experience' },
-    { label: t('nav.skills'), href: '#skills', id: 'skills' },
-    { label: t('nav.certifications'), href: '#certifications', id: 'certifications' },
-    { label: t('nav.work'), href: '#projects', id: 'projects' },
-    { label: t('nav.contact'), href: '#contact', id: 'contact' },
+    { label: t('nav.about'), id: 'about' },
+    { label: t('nav.work'), id: 'projects' },
+    { label: t('nav.experience'), id: 'experience' },
+    { label: t('nav.skills'), id: 'skills' },
+    { label: t('nav.certifications'), id: 'certifications' },
+    { label: t('nav.contact'), id: 'contact' },
   ];
 
-  const brandName = settings?.display_name?.trim() || 'Muhammad Hamdan Ishfaq';
+  const brandName = getDisplayName(settings?.display_name);
   const cvUrl = settings?.cv_file_url?.trim();
 
   return (
-    <>
-      <header className="fixed top-0 w-full z-50 border-b border-white/8 backdrop-blur-xl supports-[padding:max(0px)]:pt-[env(safe-area-inset-top)] bg-[var(--ds-nav-bg)]">
-        <nav
-          className="page-container flex justify-between items-center gap-3 py-3 sm:py-4"
-          aria-label={t('a11y.mainNav')}
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-[var(--ds-border)] bg-[var(--ds-nav-bg)] backdrop-blur-xl supports-[padding:max(0px)]:pt-[env(safe-area-inset-top)]">
+      <nav
+        className="page-container flex h-16 items-center justify-between gap-4"
+        aria-label={t('a11y.mainNav')}
+      >
+        <a
+          href="#home"
+          className="min-w-0 truncate text-[0.9375rem] font-semibold tracking-tight text-on-surface"
         >
-          <a
-            href="#home"
-            className="font-sans text-sm sm:text-base font-semibold text-on-surface hover:text-primary transition-colors truncate min-w-0 max-w-[55vw] sm:max-w-none tracking-tight"
-          >
-            {brandName}
-          </a>
+          {brandName}
+        </a>
 
-          <div className="hidden md:flex items-center gap-5 lg:gap-7 font-body-sm text-body-sm">
-            {navLinks.map((link) => {
-              const isActive = activeSection === link.id;
-              return (
+        <ul className="hidden lg:flex items-center gap-1 text-sm">
+          {navLinks.map((link) => {
+            const isActive = activeSection === link.id;
+            return (
+              <li key={link.id}>
                 <a
-                  key={link.href}
-                  href={link.href}
-                  className={
+                  href={`#${link.id}`}
+                  aria-current={isActive ? 'true' : undefined}
+                  className={`rounded-md px-3 py-2 transition-colors ${
                     isActive
-                      ? 'relative text-on-surface font-medium'
-                      : 'relative text-on-surface-variant hover:text-on-surface transition-colors'
-                  }
+                      ? 'text-on-surface bg-[var(--ds-chip-bg)]'
+                      : 'text-on-surface-variant hover:text-on-surface'
+                  }`}
                 >
                   {link.label}
-                  <span
-                    aria-hidden="true"
-                    className={`absolute -bottom-1 left-0 h-px bg-primary transition-[width,opacity] duration-300 ${
-                      isActive ? 'w-full opacity-100' : 'w-0 opacity-0'
-                    }`}
-                  />
                 </a>
-              );
-            })}
+              </li>
+            );
+          })}
+        </ul>
+
+        <div className="flex shrink-0 items-center gap-1.5">
+          <div className="hidden sm:block">
+            <LanguageToggle />
           </div>
 
-          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
-            <LanguageToggle className="hidden sm:inline-flex" />
-
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label={isDark ? t('common.switchToLight') : t('common.switchToDark')}
-              className="min-h-11 min-w-11 flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors rounded-lg"
-            >
-              <span className="material-symbols-outlined text-[20px]">
-                {isDark ? 'light_mode' : 'dark_mode'}
-              </span>
-            </button>
-
-            {cvUrl ? (
-              <a
-                href={cvUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                id="navbar-cv-download"
-                className="hidden md:inline-flex btn-primary min-h-11 px-4 py-2 rounded-lg font-body-sm text-body-sm font-semibold"
-              >
-                {t('common.cv')}
-              </a>
-            ) : null}
-
-            <button
-              type="button"
-              onClick={() => setMobileOpen((o) => !o)}
-              aria-label={mobileOpen ? t('common.closeMenu') : t('common.openMenu')}
-              aria-expanded={mobileOpen}
-              className="md:hidden min-h-11 min-w-11 flex items-center justify-center text-on-surface-variant rounded-lg"
-            >
-              <span className="material-symbols-outlined">{mobileOpen ? 'close' : 'menu'}</span>
-            </button>
-          </div>
-        </nav>
-        <div className="nav-scroll-progress" aria-hidden="true" />
-      </header>
-
-      {mobileOpen && (
-        <div className="fixed inset-0 z-[60] md:hidden" onClick={() => setMobileOpen(false)}>
-          <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" aria-hidden="true" />
-          <nav
-            className="absolute top-0 right-0 w-[min(100vw,18rem)] h-full glass-panel flex flex-col pt-20 px-6 gap-1 border-l border-white/10"
-            onClick={(e) => e.stopPropagation()}
-            aria-label={t('a11y.mobileNav')}
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isDark ? t('common.switchToLight') : t('common.switchToDark')}
+            className="flex size-10 items-center justify-center rounded-md text-on-surface-variant transition-colors hover:bg-[var(--ds-chip-bg)] hover:text-on-surface"
           >
-            <div className="mb-4 sm:hidden">
+            {isDark ? <SunIcon size={18} /> : <MoonIcon size={18} />}
+          </button>
+
+          {cvUrl ? (
+            <a
+              href={cvUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              id="navbar-cv-download"
+              className="btn-primary hidden md:inline-flex h-9 items-center gap-2 rounded-md px-3.5 text-sm font-medium"
+            >
+              <DownloadSimpleIcon size={16} weight="bold" />
+              {t('common.downloadCv')}
+            </a>
+          ) : null}
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((open) => !open)}
+            aria-label={mobileOpen ? t('common.closeMenu') : t('common.openMenu')}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav"
+            className="lg:hidden flex size-10 items-center justify-center rounded-md text-on-surface hover:bg-[var(--ds-chip-bg)]"
+          >
+            {mobileOpen ? <XIcon size={20} /> : <ListIcon size={20} />}
+          </button>
+        </div>
+      </nav>
+
+      {mobileOpen ? (
+        <nav
+          id="mobile-nav"
+          className="lg:hidden border-t border-[var(--ds-border)] bg-background"
+          aria-label={t('a11y.mobileNav')}
+        >
+          <ul className="page-container flex flex-col py-3">
+            {navLinks.map((link) => (
+              <li key={link.id}>
+                <a
+                  href={`#${link.id}`}
+                  onClick={() => setMobileOpen(false)}
+                  className={`flex min-h-12 items-center text-base ${
+                    activeSection === link.id
+                      ? 'text-on-surface font-medium'
+                      : 'text-on-surface-variant'
+                  }`}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div className="page-container flex items-center gap-3 border-t border-[var(--ds-border)] py-4">
+            <div className="sm:hidden">
               <LanguageToggle />
             </div>
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className={`min-h-11 flex items-center font-body-base text-body-base border-b border-white/5 ${
-                  activeSection === link.id
-                    ? 'text-on-surface font-medium'
-                    : 'text-on-surface-variant hover:text-on-surface transition-colors'
-                }`}
-              >
-                {link.label}
-              </a>
-            ))}
             {cvUrl ? (
               <a
                 href={cvUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-primary min-h-11 px-4 py-2.5 rounded-lg font-body-sm text-body-sm font-semibold text-center mt-4"
+                className="btn-primary inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-md px-4 text-sm font-medium"
               >
+                <DownloadSimpleIcon size={16} weight="bold" />
                 {t('common.downloadCv')}
               </a>
             ) : null}
-          </nav>
-        </div>
-      )}
-    </>
+          </div>
+        </nav>
+      ) : null}
+    </header>
   );
 }

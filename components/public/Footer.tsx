@@ -2,6 +2,7 @@
 
 import type { GlobalSettings } from '@/types';
 import { useLocale } from '@/components/providers/LocaleProvider';
+import { getDisplayName } from '@/lib/content/profile';
 
 type FooterProps = {
   settings: GlobalSettings | null;
@@ -10,50 +11,39 @@ type FooterProps = {
 export function Footer({ settings }: FooterProps) {
   const { t } = useLocale();
   const year = new Date().getFullYear();
-  const brandName = settings?.display_name?.trim() || 'Muhammad Hamdan Ishfaq';
+  const brandName = getDisplayName(settings?.display_name);
+
+  const links = [
+    settings?.github ? { label: t('common.github'), href: settings.github, external: true } : null,
+    settings?.linkedin
+      ? { label: t('common.linkedin'), href: settings.linkedin, external: true }
+      : null,
+    settings?.email
+      ? { label: t('common.email'), href: `mailto:${settings.email}`, external: false }
+      : null,
+  ].filter((link): link is NonNullable<typeof link> => link !== null);
 
   return (
-    <footer className="border-t border-white/8 mt-16 sm:mt-24 py-10 sm:py-12">
-      <div className="page-container flex flex-col gap-6 md:flex-row md:justify-between md:items-end">
-        <div>
-          <p className="font-mono text-xs text-on-surface-variant uppercase tracking-widest mb-2">
-            {brandName}
-          </p>
-          <p className="font-body-sm text-body-sm text-on-surface-variant">
-            © {year}. {t('footer.builtWith')}
-          </p>
-        </div>
-
-        <div className="flex items-center flex-wrap gap-5 sm:gap-6">
-          {settings?.github && (
-            <a
-              className="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors min-h-11 inline-flex items-center"
-              href={settings.github}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {t('common.github')}
-            </a>
-          )}
-          {settings?.linkedin && (
-            <a
-              className="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors min-h-11 inline-flex items-center"
-              href={settings.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {t('common.linkedin')}
-            </a>
-          )}
-          {settings?.email && (
-            <a
-              className="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors min-h-11 inline-flex items-center"
-              href={`mailto:${settings.email}`}
-            >
-              {t('common.email')}
-            </a>
-          )}
-        </div>
+    <footer className="border-t border-[var(--ds-border)] py-8">
+      <div className="page-container flex flex-col gap-4 text-sm text-on-surface-variant sm:flex-row sm:items-center sm:justify-between">
+        <p>
+          © {year} {brandName}. {t('footer.builtWith')}
+        </p>
+        {links.length > 0 ? (
+          <ul className="flex items-center gap-6">
+            {links.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  className="link-underline transition-colors hover:text-on-surface"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : null}
       </div>
     </footer>
   );

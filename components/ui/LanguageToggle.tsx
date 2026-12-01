@@ -13,7 +13,7 @@ export function LanguageToggle({ className = '' }: { className?: string }) {
 
   return (
     <div
-      className={`inline-flex items-center rounded-lg border border-white/10 p-0.5 bg-black/10 ${className}`}
+      className={`inline-flex items-center rounded-md border border-[var(--ds-border)] p-0.5 ${className}`}
       role="group"
       aria-label={t('common.language')}
     >
@@ -24,9 +24,9 @@ export function LanguageToggle({ className = '' }: { className?: string }) {
           onClick={() => setLocale(opt.id)}
           aria-pressed={locale === opt.id}
           aria-label={`${opt.id === 'en' ? t('common.switchToEn') : t('common.switchToDe')} (${opt.label})`}
-          className={`min-h-9 min-w-9 px-2.5 rounded-md text-xs font-semibold tracking-wide transition-colors ${
+          className={`h-8 min-w-9 rounded-[5px] px-2 font-mono text-xs font-medium transition-colors ${
             locale === opt.id
-              ? 'bg-primary/20 text-primary border border-primary/30'
+              ? 'bg-[var(--ds-chip-bg)] text-on-surface'
               : 'text-on-surface-variant hover:text-on-surface'
           }`}
         >

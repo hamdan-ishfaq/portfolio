@@ -1,199 +1,104 @@
 'use client';
 
+import { ArrowUpRightIcon } from '@phosphor-icons/react';
 import { SectionHeader } from '@/components/public/SectionHeader';
-import { FadeIn } from '@/components/ui/FadeIn';
 import { StaggerItem } from '@/components/ui/StaggerItem';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { pick, PROFILE, type CredentialItem } from '@/lib/content/profile';
 
-function FeaturedCard({ cred, index }: { cred: CredentialItem; index: number }) {
+function CredentialRow({ item }: { item: CredentialItem }) {
   const { locale, t } = useLocale();
-  const isPrimary = index === 0;
-  const cardClasses = `group relative flex flex-col gap-4 rounded-md border p-5 sm:p-6 transition-[border-color,background-color,transform] duration-300 ${
-    isPrimary
-      ? 'md:col-span-2 border-primary/40 bg-primary/[0.05]'
-      : 'border-white/10 bg-transparent hover:bg-white/[0.02]'
-  }`;
-
-  const issued = cred.issued ? cred.issued[locale] : null;
-
-  const body = (
-    <>
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex items-center gap-3 min-w-0">
-          <span
-            className={`material-symbols-outlined text-[22px] ${
-              isPrimary ? 'text-primary' : 'text-on-surface-variant'
-            }`}
-          >
-            {cred.icon}
-          </span>
-          <div className="min-w-0">
-            <p className="type-process">{cred.credentialType[locale]}</p>
-            <p className="mt-1 text-sm text-on-surface-variant">{cred.issuer}</p>
-          </div>
-        </div>
-        {issued ? (
-          <span className="font-mono text-[11px] text-on-surface-variant tabular-nums shrink-0">
-            {issued}
-          </span>
-        ) : null}
-      </div>
-
-      <h3 className="font-display text-[1rem] sm:text-[1.05rem] font-semibold tracking-tight text-on-surface text-balance leading-snug">
-        {cred.title}
-      </h3>
-
-      {cred.skills.length > 0 ? (
-        <ul className="flex flex-wrap gap-x-3 gap-y-1 mt-auto">
-          {cred.skills.map((skill) => (
-            <li
-              key={skill}
-              className="font-mono text-[10px] uppercase tracking-[0.12em] text-on-surface-variant"
-            >
-              {skill}
-            </li>
-          ))}
-        </ul>
-      ) : null}
-    </>
+  const issued = item.issued ? pick(item.issued, locale) : null;
+  const meta = (
+    <span className="mt-1 block font-mono text-xs text-on-surface-variant">
+      {item.issuer}
+      {issued ? `, ${issued}` : ''}
+    </span>
   );
 
-  if (!cred.verifyUrl) {
+  if (!item.verifyUrl) {
     return (
-      <div className={`${cardClasses} border-dashed`} aria-label={cred.title}>
-        {body}
+      <div className="py-4">
+        <span className="block text-[0.9375rem] leading-snug text-on-surface">{item.title}</span>
+        {meta}
       </div>
     );
   }
 
   return (
     <a
-      href={cred.verifyUrl}
+      href={item.verifyUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className={`${cardClasses} hover:border-primary/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 active:scale-[0.995]`}
-      aria-label={`${cred.title}. ${t('certifications.verify')}`}
+      aria-label={`${item.title}. ${t('certifications.verify')}`}
+      className="group flex items-start justify-between gap-4 py-4"
     >
-      {body}
-
-      <span className="inline-flex items-center gap-1.5 text-sm font-medium text-primary">
-        {t('certifications.verify')}
-        <span className="material-symbols-outlined text-[16px] transition-transform duration-300 group-hover:translate-x-0.5">
-          open_in_new
+      <span>
+        <span className="block text-[0.9375rem] leading-snug text-on-surface transition-colors group-hover:text-primary">
+          {item.title}
         </span>
+        {meta}
       </span>
+      <ArrowUpRightIcon
+        size={16}
+        className="mt-0.5 shrink-0 text-on-surface-variant transition-[color,transform] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary"
+      />
     </a>
   );
 }
 
-function CredentialLedger({
-  items,
-  label,
-  hint,
-}: {
-  items: CredentialItem[];
-  label: string;
-  hint?: string;
-}) {
-  if (items.length === 0) return null;
-
-  return (
-    <div className="space-y-3">
-      <div className="flex items-center justify-between gap-3">
-        <p className="type-label">{label}</p>
-        {hint ? (
-          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-on-surface-variant">
-            {hint}
-          </p>
-        ) : null}
-      </div>
-
-      <ul className="border-y border-white/10 divide-y divide-white/8">
-        {items.map((item, index) => (
-          <StaggerItem key={item.id} index={index} variant="wipe">
-            <li>
-              {item.verifyUrl ? (
-                <a
-                  href={item.verifyUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 py-3.5 px-1 transition-colors hover:bg-white/[0.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
-                >
-                  <span className="inline-flex items-center gap-3 min-w-0">
-                    <span className="material-symbols-outlined text-[18px] text-on-surface-variant">
-                      {item.icon}
-                    </span>
-                    <span className="text-sm font-medium text-on-surface truncate">
-                      {item.title}
-                    </span>
-                  </span>
-                  <span className="inline-flex items-center gap-2 text-xs text-on-surface-variant sm:pl-0 pl-9">
-                    {item.issuer}
-                    <span className="material-symbols-outlined text-[14px] text-primary">
-                      open_in_new
-                    </span>
-                  </span>
-                </a>
-              ) : (
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 py-3.5 px-1">
-                  <span className="inline-flex items-center gap-3 min-w-0">
-                    <span className="material-symbols-outlined text-[18px] text-on-surface-variant">
-                      {item.icon}
-                    </span>
-                    <span className="text-sm font-medium text-on-surface truncate">
-                      {item.title}
-                    </span>
-                  </span>
-                  <span className="text-xs text-on-surface-variant sm:pl-0 pl-9">
-                    {item.issuer}
-                  </span>
-                </div>
-              )}
-            </li>
-          </StaggerItem>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
+/** Three tiers as uneven columns: SAP badges get the widest, the two smaller tiers share the rest. */
 export function Certifications() {
   const { locale } = useLocale();
   const credentials = PROFILE.credentials;
-  const title = pick(credentials.title, locale);
-  const lead = pick(credentials.lead, locale);
-  const aria = pick(credentials.aria, locale);
-  const official = credentials.items.filter((c) => c.tier === 'official');
-  const development = credentials.items.filter(
-    (c) => c.tier === 'specialization' || c.tier === 'certificate'
-  );
-  const coursework = credentials.items.filter((c) => c.tier === 'coursework');
+  const groups = [
+    {
+      label: pick(credentials.tier1, locale),
+      items: credentials.items.filter((c) => c.tier === 'official'),
+    },
+    {
+      label: pick(credentials.tier2, locale),
+      items: credentials.items.filter(
+        (c) => c.tier === 'specialization' || c.tier === 'certificate'
+      ),
+    },
+    {
+      label: pick(credentials.tier3, locale),
+      items: credentials.items.filter((c) => c.tier === 'coursework'),
+    },
+  ].filter((group) => group.items.length > 0);
 
   return (
-    <section className="page-container section-block" id="certifications" aria-label={aria}>
-      <SectionHeader title={title} lead={lead} />
+    <section
+      className="page-container section-block"
+      id="certifications"
+      aria-label={pick(credentials.aria, locale)}
+    >
+      <SectionHeader
+        title={pick(credentials.title, locale)}
+        lead={pick(credentials.lead, locale)}
+      />
 
-      <FadeIn variant="fade">
-        <div className="space-y-10">
-          <div>
-            <p className="type-label mb-4">{pick(credentials.tier1, locale)}</p>
-            <div className="grid gap-3 sm:gap-4 md:grid-cols-2">
-              {official.map((item, index) => (
-                <FeaturedCard key={item.id} cred={item} index={index} />
+      <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1fr]">
+        {groups.map((group, i) => (
+          <StaggerItem
+            key={group.label}
+            index={i}
+            className={i === 0 ? 'md:col-span-2 lg:col-span-1' : ''}
+          >
+            <h3 className="border-b border-[var(--ds-border-strong)] pb-3 text-sm font-medium text-on-surface">
+              {group.label}
+            </h3>
+            <ul className="divide-y divide-[var(--ds-border)]">
+              {group.items.map((item) => (
+                <li key={item.id}>
+                  <CredentialRow item={item} />
+                </li>
               ))}
-            </div>
-          </div>
-
-          <CredentialLedger
-            items={development}
-            label={pick(credentials.tier2, locale)}
-            hint={pick(credentials.tier2Hint, locale)}
-          />
-
-          <CredentialLedger items={coursework} label={pick(credentials.tier3, locale)} />
-        </div>
-      </FadeIn>
+            </ul>
+          </StaggerItem>
+        ))}
+      </div>
     </section>
   );
 }

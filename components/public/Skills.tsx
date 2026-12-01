@@ -1,49 +1,47 @@
 'use client';
 
 import { SectionHeader } from '@/components/public/SectionHeader';
-import { FadeIn } from '@/components/ui/FadeIn';
+import { StaggerItem } from '@/components/ui/StaggerItem';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { pick, PROFILE } from '@/lib/content/profile';
 
-/** Capability matrix — hairline definition rows, not chip clouds. */
+/** Capability groups as a 3x2 grid of columns: group name over its tags, no card boxes. */
 export function Skills() {
   const { locale } = useLocale();
-  const title = pick(PROFILE.capabilities.title, locale);
-  const lead = pick(PROFILE.capabilities.lead, locale);
-  const aria = pick(PROFILE.capabilities.aria, locale);
-  const groups = PROFILE.capabilities.groups;
+  const { capabilities } = PROFILE;
 
   return (
-    <section className="page-container section-block section-band" id="skills" aria-label={aria}>
-      <SectionHeader title={title} lead={lead} />
+    <section
+      className="page-container section-block border-t border-[var(--ds-border)]"
+      id="skills"
+      aria-label={pick(capabilities.aria, locale)}
+    >
+      <SectionHeader
+        title={pick(capabilities.title, locale)}
+        lead={pick(capabilities.lead, locale)}
+      />
 
-      <FadeIn variant="fade">
-        <div className="overflow-hidden border-y border-white/10">
-          {groups.map((group) => (
-            <div
-              key={group.id}
-              className="group grid gap-4 md:grid-cols-[minmax(0,17rem)_1fr] md:gap-12 px-1 py-5 sm:py-6 border-t border-white/8 first:border-t-0 transition-colors hover:bg-white/[0.02]"
-            >
-              <div>
-                <h3 className="text-[0.95rem] font-semibold tracking-tight text-on-surface font-display">
-                  {group.title[locale]}
-                </h3>
-              </div>
-
-              <ul className="grid gap-x-8 gap-y-2 sm:grid-cols-2 content-start">
+      <ul className="grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        {capabilities.groups.map((group, i) => (
+          <li key={group.id}>
+            <StaggerItem index={i % 3} className="border-t border-[var(--ds-border-strong)] pt-5">
+              <h3 className="text-[0.9375rem] font-medium text-on-surface">
+                {pick(group.title, locale)}
+              </h3>
+              <ul className="mt-4 flex flex-wrap gap-1.5">
                 {group.items.map((item) => (
                   <li
                     key={item}
-                    className="flex items-baseline gap-2 border-b border-white/6 pb-2 last:border-0 sm:last:border-b"
+                    className="rounded-full border border-[var(--ds-border)] px-3 py-1 text-[0.8125rem] text-on-surface-variant"
                   >
-                    <span className="text-[0.875rem] text-on-surface leading-snug">{item}</span>
+                    {item}
                   </li>
                 ))}
               </ul>
-            </div>
-          ))}
-        </div>
-      </FadeIn>
+            </StaggerItem>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

@@ -1,153 +1,167 @@
 'use client';
 
-import { useState } from 'react';
-import dynamic from 'next/dynamic';
+import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
+import {
+  ArrowRightIcon,
+  ArrowUpRightIcon,
+  DownloadSimpleIcon,
+  EnvelopeSimpleIcon,
+} from '@phosphor-icons/react';
 import type { GlobalSettings } from '@/types';
-import { BridgeGraph } from '@/components/public/BridgeGraph';
 import { useLocale } from '@/components/providers/LocaleProvider';
-import { pick, PROFILE } from '@/lib/content/profile';
-
-const P2PSimulator = dynamic(
-  () => import('@/components/public/P2PSimulator').then((m) => m.P2PSimulator),
-  { ssr: false }
-);
+import { getDisplayName, pick, PROFILE } from '@/lib/content/profile';
 
 type HeroProps = {
   settings: GlobalSettings | null;
 };
 
-const EASE = [0.22, 1, 0.36, 1] as const;
+const EASE = [0.16, 1, 0.3, 1] as const;
 
 /**
- * Hero: data engineering and on-premise AI systems, with SAP S/4HANA exposure.
- * Badge states availability; subline states the two lanes; statement is the thesis;
- * proof bullets carry the evidence; BridgeGraph stays as the supporting process figure.
+ * Split hero: identity and thesis on the left, real benchmark evidence on the right.
+ * Text elements are capped at four (eyebrow, name, statement, CTAs).
  */
 export function Hero({ settings }: HeroProps) {
   const { locale, t } = useLocale();
-  const prefersReducedMotion = useReducedMotion();
-  const reduced = Boolean(prefersReducedMotion);
-  const [simulatorOpen, setSimulatorOpen] = useState(false);
+  const reduced = Boolean(useReducedMotion());
 
-  const displayName = settings?.display_name?.trim() || PROFILE.name;
+  const displayName = getDisplayName(settings?.display_name);
   const cvUrl = settings?.cv_file_url?.trim();
   const contactEmail = settings?.email?.trim();
-  const parts = displayName.split(/\s+/);
-  const first = parts[0] ?? displayName;
-  const rest = parts.slice(1).join(' ');
+  const { eyebrow, statement, evidence } = PROFILE.hero;
 
-  const badge = pick(PROFILE.badge, locale);
-  const subline = pick(PROFILE.hero.subline, locale);
-  const statement = pick(PROFILE.hero.statement, locale);
-  const proof = PROFILE.hero.proof[locale];
-
-  const enter = (delay: number, y = 18) =>
+  const enter = (delay: number) =>
     reduced
       ? { initial: false as const }
       : {
-          initial: { opacity: 0, y },
+          initial: { opacity: 0, y: 14 },
           animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.55, delay, ease: EASE },
+          transition: { duration: 0.7, delay, ease: EASE },
         };
 
   return (
     <section
-      className="page-container relative flex flex-col justify-center min-h-[100dvh] py-10 sm:py-14"
       id="home"
+      className="page-container scroll-mt-16 pt-[calc(var(--ds-nav-h)+3rem)] pb-12 sm:pt-[calc(var(--ds-nav-h)+4.5rem)] lg:pb-20"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] gap-12 lg:gap-16 items-center">
-        <div className="space-y-8">
-          <motion.div {...enter(0.02, 10)}>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-on-surface-variant">
-              <span className="inline-flex items-center gap-2 font-medium text-secondary">
-                <span className="h-2 w-2 rounded-full bg-secondary" aria-hidden="true" />
-                {badge}
-              </span>
-            </div>
-          </motion.div>
+      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-7">
+          <motion.p
+            className="flex items-center gap-2.5 font-mono text-xs text-on-surface-variant sm:text-[0.8125rem]"
+            {...enter(0)}
+          >
+            <span className="relative flex size-2" aria-hidden="true">
+              {!reduced ? (
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-secondary opacity-60" />
+              ) : null}
+              <span className="relative inline-flex size-2 rounded-full bg-secondary" />
+            </span>
+            {pick(eyebrow, locale)}
+          </motion.p>
 
-          <motion.h1 className="type-hero max-w-[12ch]" {...enter(0.08)}>
-            <span className="block">{first}</span>
-            {rest ? <span className="block text-on-surface/90">{rest}</span> : null}
+          <motion.h1 className="type-hero mt-6 max-w-[14ch]" {...enter(0.06)}>
+            {displayName}
           </motion.h1>
 
           <motion.p
-            className="text-[1.2rem] sm:text-[1.45rem] md:text-[1.6rem] font-semibold tracking-tight leading-snug text-primary max-w-[30ch]"
-            {...enter(0.16, 14)}
+            className="mt-6 max-w-[46ch] text-lg leading-relaxed text-on-surface-variant sm:text-xl"
+            {...enter(0.12)}
           >
-            {subline}
+            {pick(statement, locale)}
           </motion.p>
 
-          <motion.p
-            className="text-[1.05rem] sm:text-[1.15rem] leading-relaxed text-on-surface max-w-[40ch] font-medium"
-            {...enter(0.22, 12)}
-          >
-            {statement}
-          </motion.p>
-
-          <motion.ul
-            className="grid gap-2 max-w-md"
-            {...enter(0.28, 10)}
-            aria-label={t('a11y.experienceHighlights')}
-          >
-            {proof.map((item) => (
-              <li
-                key={item}
-                className="flex gap-3 text-[0.9rem] sm:text-[0.95rem] text-on-surface border-l-2 border-primary/50 pl-3"
-              >
-                {item}
-              </li>
-            ))}
-          </motion.ul>
-
-          <motion.div
-            className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-2"
-            {...enter(0.34, 10)}
-          >
+          <motion.div className="mt-10 flex flex-col gap-3 sm:flex-row" {...enter(0.18)}>
             {cvUrl ? (
               <a
-                className="btn-primary min-h-12 px-7 py-3.5 rounded-md text-base font-semibold inline-flex items-center justify-center gap-2 w-full sm:w-auto transition-transform duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+                className="btn-primary inline-flex h-12 items-center justify-center gap-2 rounded-md px-6 text-[0.9375rem] font-medium"
                 href={cvUrl}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <span className="material-symbols-outlined text-[20px]">download</span>
+                <DownloadSimpleIcon size={18} weight="bold" />
                 {t('common.downloadCv')}
               </a>
             ) : contactEmail ? (
               <a
-                className="btn-primary min-h-12 px-7 py-3.5 rounded-md text-base font-semibold inline-flex items-center justify-center gap-2 w-full sm:w-auto transition-transform duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+                className="btn-primary inline-flex h-12 items-center justify-center gap-2 rounded-md px-6 text-[0.9375rem] font-medium"
                 href={`mailto:${contactEmail}`}
               >
+                <EnvelopeSimpleIcon size={18} weight="bold" />
                 {t('common.emailMe')}
               </a>
             ) : null}
-
             <a
-              className="btn-secondary min-h-12 px-6 py-3.5 rounded-md text-base font-semibold inline-flex items-center justify-center gap-2 w-full sm:w-auto transition-transform duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+              className="btn-secondary group inline-flex h-12 items-center justify-center gap-2 rounded-md px-6 text-[0.9375rem] font-medium"
               href="#projects"
             >
               {t('hero.seeWork')}
-              <span className="material-symbols-outlined text-[20px]">arrow_forward</span>
+              <ArrowRightIcon
+                size={18}
+                className="transition-transform duration-300 group-hover:translate-x-0.5"
+              />
             </a>
           </motion.div>
         </div>
 
-        <motion.div className="space-y-3 lg:pt-4" {...enter(0.18, 22)}>
-          <BridgeGraph />
-          <button
-            type="button"
-            onClick={() => setSimulatorOpen(true)}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-md border border-white/12 px-4 py-3 text-sm font-medium text-on-surface transition-colors hover:border-primary/50 hover:bg-primary/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
-          >
-            <span className="material-symbols-outlined text-[18px] text-primary">open_in_full</span>
-            {t('hero.openLab')}
-          </button>
-        </motion.div>
-      </div>
+        <motion.aside
+          className="lg:col-span-5"
+          aria-label={t('hero.evidenceAria')}
+          {...(reduced
+            ? { initial: false as const }
+            : {
+                initial: { opacity: 0, y: 24 },
+                animate: { opacity: 1, y: 0 },
+                transition: { duration: 0.9, delay: 0.2, ease: EASE },
+              })}
+        >
+          <div className="panel overflow-hidden shadow-[var(--ds-shadow-md)]">
+            <div className="dot-field border-b border-[var(--ds-border)] px-5 py-5 sm:px-6">
+              <p className="font-mono text-xs text-primary">{evidence.title}</p>
+              <p className="mt-2 text-[0.9375rem] leading-snug text-on-surface">
+                {pick(evidence.caption, locale)}
+              </p>
+            </div>
 
-      {simulatorOpen ? <P2PSimulator isOpen onClose={() => setSimulatorOpen(false)} /> : null}
+            <dl className="grid grid-cols-2 gap-px bg-[var(--ds-border)]">
+              {evidence.figures.map((figure, i) => (
+                <motion.div
+                  key={figure.label.en}
+                  className="flex flex-col bg-surface px-5 py-5 sm:px-6 sm:py-6"
+                  {...(reduced
+                    ? { initial: false as const }
+                    : {
+                        initial: { opacity: 0 },
+                        animate: { opacity: 1 },
+                        transition: { duration: 0.6, delay: 0.45 + i * 0.08, ease: EASE },
+                      })}
+                >
+                  <dd className="order-first font-mono text-[1.75rem] font-medium leading-none tracking-tight text-on-surface tabular-nums sm:text-[2rem]">
+                    {pick(figure.value, locale)}
+                  </dd>
+                  <dt className="mt-3 text-[0.8125rem] leading-snug text-on-surface">
+                    {pick(figure.label, locale)}
+                  </dt>
+                  <dd className="mt-1 text-xs leading-snug text-on-surface-variant">
+                    {pick(figure.compare, locale)}
+                  </dd>
+                </motion.div>
+              ))}
+            </dl>
+
+            <Link
+              href={`/projects/${evidence.slug}`}
+              className="group flex items-center justify-between border-t border-[var(--ds-border)] px-5 py-4 text-sm font-medium text-on-surface transition-colors hover:bg-[var(--ds-chip-bg)] sm:px-6"
+            >
+              {t('projects.viewCaseStudy')}
+              <ArrowUpRightIcon
+                size={16}
+                className="text-primary transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              />
+            </Link>
+          </div>
+        </motion.aside>
+      </div>
     </section>
   );
 }
