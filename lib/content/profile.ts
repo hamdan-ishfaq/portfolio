@@ -154,12 +154,12 @@ export const PROFILE = {
       en: [
         "I'm a final-year Data Science student at NUST SEECS (graduating June 2027). I build data pipelines and AI systems that can run on-premise, where the data has to stay on the organisation's own hardware.",
         "I'm currently a part-time Data Engineer Intern at Victreat Health Tech, working on ETL pipelines, data cleaning and pipeline reliability. Before that I was on the founding engineering team at ASCEND Tower (agentic AI, multi-agent reinforcement learning, digital twins), built a VRAM-aware GPU inference gateway at NUST, and worked on an edge-AI vehicle-inspection system on NVIDIA Jetson at NexPred.",
-        "At Fauji Fertilizer Company I worked inside a live SAP S/4HANA environment and analysed ten years of urea and DAP sales to support demand planning. I'm available remotely, with flexible hours for US time zones.",
+        "At Fauji Fertilizer Company I analysed ten years of urea and DAP sales to support demand planning. I'm available remotely, with flexible hours for US time zones.",
       ],
       de: [
         'Ich bin Data-Science-Student im Abschlussjahr an der NUST SEECS (Abschluss Juni 2027). Ich baue Datenpipelines und KI-Systeme, die On-Premise laufen können, wenn die Daten auf der eigenen Hardware der Organisation bleiben müssen.', // TODO(review DE)
         'Derzeit bin ich Data Engineer Intern in Teilzeit bei Victreat Health Tech und arbeite an ETL-Pipelines, Datenbereinigung und Pipeline-Zuverlässigkeit. Davor war ich im Gründungs-Engineering-Team bei ASCEND Tower (agentische KI, Multi-Agent-Reinforcement-Learning, digitale Zwillinge), habe an der NUST ein VRAM-bewusstes GPU-Inferenz-Gateway gebaut und bei NexPred an einem Edge-AI-System zur Fahrzeuginspektion auf NVIDIA Jetson gearbeitet.', // TODO(review DE)
-        'Bei Fauji Fertilizer Company habe ich in einer live SAP S/4HANA-Umgebung gearbeitet und zehn Jahre Harnstoff- und DAP-Absatzdaten analysiert, um die Bedarfsplanung zu unterstützen. Ich bin remote verfügbar, mit flexiblen Zeiten für US-Zeitzonen.', // TODO(review DE)
+        'Bei Fauji Fertilizer Company habe ich zehn Jahre Harnstoff- und DAP-Absatzdaten analysiert, um die Bedarfsplanung zu unterstützen. Ich bin remote verfügbar, mit flexiblen Zeiten für US-Zeitzonen.', // TODO(review DE)
       ],
     },
     highlightsTitle: { en: 'Selected proof', de: 'Ausgewählte Nachweise' }, // TODO(review DE)
@@ -188,8 +188,8 @@ export const PROFILE = {
   experience: {
     title: { en: 'Experience', de: 'Erfahrung' },
     lead: {
-      en: 'Data engineering, applied AI, AI infrastructure and SAP operations.',
-      de: 'Data Engineering, angewandte KI, KI-Infrastruktur und SAP-Operations.', // TODO(review DE)
+      en: 'Data engineering, applied AI and AI infrastructure.',
+      de: 'Data Engineering, angewandte KI und KI-Infrastruktur.', // TODO(review DE)
     },
     items: [
       {
@@ -323,8 +323,8 @@ export const PROFILE = {
   capabilities: {
     title: { en: 'Capabilities', de: 'Kompetenzen' },
     lead: {
-      en: 'AI systems, data engineering, AI infrastructure, computer vision, and the SAP and supply chain side.',
-      de: 'KI-Systeme, Data Engineering, KI-Infrastruktur, Computer Vision sowie SAP und Supply Chain.', // TODO(review DE)
+      en: 'AI systems, data engineering, AI infrastructure, computer vision and supply chain analytics.',
+      de: 'KI-Systeme, Data Engineering, KI-Infrastruktur, Computer Vision und Supply-Chain-Analytik.', // TODO(review DE)
     },
     aria: { en: 'Capabilities', de: 'Kompetenzen' },
     groups: [
@@ -371,16 +371,6 @@ export const PROFILE = {
         id: 'cv',
         title: { en: 'Computer Vision and Edge AI', de: 'Computer Vision und Edge AI' }, // TODO(review DE)
         items: ['YOLOv8', 'NVIDIA Jetson', 'NVIDIA DeepStream', 'NLP'],
-      },
-      {
-        id: 'sap',
-        title: { en: 'SAP and Enterprise Operations', de: 'SAP und Unternehmensprozesse' }, // TODO(review DE)
-        items: [
-          'S/4HANA navigation',
-          'MM, SD and Logistics Execution',
-          'Procure-to-Pay',
-          'Order-to-Cash',
-        ],
       },
       {
         id: 'scm',
@@ -550,22 +540,13 @@ export const PROFILE = {
           de: 'Die RAGAS-Werte stammen aus einem selbst geschriebenen Gold-Set mit 20 Fragen. Es ist klein und selbst erstellt, daher sind die Werte eine Richtung, keine Benchmark.', // TODO(review DE)
         },
       },
-      {
-        id: 'sap-depth',
-        source: 'SAP Learning',
-        slug: null,
-        text: {
-          en: 'My SAP badges cover process and configuration logic, not full mastery. I am going breadth-first on purpose: MM, then SD, then BTP.',
-          de: 'Meine SAP-Badges decken Prozess- und Konfigurationslogik ab, keine vollständige Beherrschung. Ich gehe bewusst in die Breite: MM, dann SD, dann BTP.', // TODO(review DE)
-        },
-      },
     ],
   },
   now: {
     label: { en: 'Now', de: 'Aktuell' },
     text: {
-      en: 'ETL pipelines at Victreat Health Tech, my final year at NUST, and a breadth-first SAP roadmap on the side.',
-      de: 'ETL-Pipelines bei Victreat Health Tech, mein letztes Jahr an der NUST und nebenbei eine SAP-Roadmap in die Breite.', // TODO(review DE)
+      en: 'Building ETL pipelines at Victreat Health Tech.',
+      de: 'Ich baue ETL-Pipelines bei Victreat Health Tech.', // TODO(review DE)
     },
   },
   caseStudies: {
