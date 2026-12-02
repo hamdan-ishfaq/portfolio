@@ -48,10 +48,24 @@ export const de: Messages = {
   hero: {
     seeWork: 'Projekte ansehen',
     evidenceAria: 'Benchmark-Ergebnisse für JurisGuard V2', // TODO(review DE)
+    measured: 'Gemessen', // TODO(review DE)
+    reference: 'Referenz', // TODO(review DE)
+    readoutNote: 'Jeder Balken hat seine eigene Skala, daneben angegeben.', // TODO(review DE)
+  },
+  video: {
+    play: 'Aufnahme abspielen', // TODO(review DE)
+    pause: 'Aufnahme pausieren', // TODO(review DE)
+    fullscreen: 'Im Vollbild mit Ton ansehen', // TODO(review DE)
+  },
+  field: {
+    caption:
+      'Embedding-Raum des Rechtskorpus. Die 8 Abschnitte, die Ihrem Cursor am nächsten sind, leuchten auf, so wie die Suche ihre Top 8 wählt.', // TODO(review DE)
+    aria: 'Interaktive Punktwolke aus Dokumentabschnitten', // TODO(review DE)
   },
   experience: {
     rolesAria: 'Stationen',
     current: 'Aktuell',
+    months: '{n} Mon.',
     openLab: 'P2P-Prozesslabor öffnen',
   },
   certifications: {

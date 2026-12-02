@@ -1,31 +1,24 @@
 'use client';
 
-import { ProjectCard, type ProjectCardVariant } from './ProjectCard';
+import type { CSSProperties } from 'react';
+import { FeatureStudy, MediaStudy, StudyRow } from './ProjectCard';
 import { SectionHeader } from '@/components/public/SectionHeader';
-import { StaggerItem } from '@/components/ui/StaggerItem';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { PROFILE, getCaseStudies } from '@/lib/content/profile';
 
 /**
- * Bento slots by position. Seven studies fill the grid exactly:
- * lg (3 cols): flagship 2 + media 1, three singles, one single + one wide = 9 slots.
- * md (2 cols): flagship 2, media 2, four singles, one wide = 10 slots.
- * Any study past the plan falls back to a single cell.
+ * Work reads like a report's contents: the flagship study first with its results,
+ * any study with a real screenshot given a plate, the rest as an index of rows.
  */
-const SLOTS: { variant: ProjectCardVariant; className: string }[] = [
-  { variant: 'feature', className: 'md:col-span-2' },
-  { variant: 'media', className: 'md:col-span-2 lg:col-span-1' },
-  { variant: 'default', className: '' },
-  { variant: 'default', className: '' },
-  { variant: 'default', className: '' },
-  { variant: 'default', className: '' },
-  { variant: 'wide', className: 'md:col-span-2' },
-];
-
 export function ProjectSections() {
   const { locale } = useLocale();
   const studies = getCaseStudies(locale);
   const section = PROFILE.caseStudies;
+  if (studies.length === 0) return null;
+
+  const [flagship, ...others] = studies;
+  const withMedia = others.filter((study) => study.cover_image_url);
+  const indexed = others.filter((study) => !study.cover_image_url);
 
   return (
     <section className="page-container section-block" id="projects">
@@ -40,18 +33,26 @@ export function ProjectSections() {
         lead={section.lead[locale]}
       />
 
-      <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {studies.map((study, i) => {
-          const slot = SLOTS[i] ?? SLOTS[2];
-          return (
-            <li key={study.id} className={slot.className}>
-              <StaggerItem index={i % 3} className="h-full">
-                <ProjectCard project={study} variant={slot.variant} />
-              </StaggerItem>
+      <div className="space-y-20 sm:space-y-28">
+        <FeatureStudy project={flagship} />
+        {withMedia.map((study) => (
+          <MediaStudy key={study.id} project={study} />
+        ))}
+      </div>
+
+      {indexed.length > 0 ? (
+        <ul className="mt-20 divide-y divide-[var(--ds-border)] border-y border-[var(--ds-border)] sm:mt-28">
+          {indexed.map((study) => (
+            <li
+              key={study.id}
+              data-reveal="rise"
+              style={{ '--reveal-shift': '12px', '--reveal-end': '45%' } as CSSProperties}
+            >
+              <StudyRow project={study} />
             </li>
-          );
-        })}
-      </ul>
+          ))}
+        </ul>
+      ) : null}
     </section>
   );
 }

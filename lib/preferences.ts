@@ -10,7 +10,7 @@ export function parseLocale(value: string | undefined | null): Locale {
 }
 
 export function parseTheme(value: string | undefined | null): ThemePreference {
-  return value === 'light' ? 'light' : 'dark';
+  return value === 'dark' ? 'dark' : 'light';
 }
 
 /** Client-only — persist locale for SSR + hydration. */

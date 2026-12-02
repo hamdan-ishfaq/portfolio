@@ -1,97 +1,54 @@
 'use client';
 
-import { useRef } from 'react';
+import type { CSSProperties } from 'react';
 import Link from 'next/link';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useGSAP } from '@gsap/react';
 import { ArrowUpRightIcon } from '@phosphor-icons/react';
 import { RevealText } from '@/components/motion/RevealText';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { pick, PROFILE } from '@/lib/content/profile';
 
-gsap.registerPlugin(useGSAP, ScrollTrigger);
-
 /**
- * The limits and failures, said first. On large screens with motion allowed the
- * section pins and the notes pan sideways with the scroll; everywhere else the
- * row is a native, swipeable scroll-snap strip.
+ * The limits and failures, said first. Printed on the graphite instrument stock so
+ * the section reads as a different sheet of the report: an errata page in a grid.
  */
 export function HonestNotes() {
   const { locale, t } = useLocale();
-  const section = useRef<HTMLElement>(null);
-  const pin = useRef<HTMLDivElement>(null);
-  const track = useRef<HTMLUListElement>(null);
   const { notes } = PROFILE;
 
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
-        const rail = track.current;
-        if (!rail || !pin.current) return;
-        rail.dataset.pan = 'on';
-        const distance = () => rail.scrollWidth - window.innerWidth;
-
-        gsap.to(rail, {
-          x: () => -distance(),
-          ease: 'none',
-          scrollTrigger: {
-            trigger: pin.current,
-            start: 'top top',
-            end: () => `+=${distance()}`,
-            pin: true,
-            scrub: 1,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-          },
-        });
-
-        return () => {
-          delete rail.dataset.pan;
-        };
-      });
-      return () => mm.revert();
-    },
-    { scope: section }
-  );
-
   return (
-    <section
-      ref={section}
-      id="notes"
-      className="border-y border-[var(--ds-border)] bg-surface-container-low"
-    >
-      <div ref={pin} className="flex min-h-[100dvh] flex-col justify-center py-20 lg:py-0">
-        <div className="page-container">
-          <RevealText className="type-section max-w-[22ch]">{pick(notes.title, locale)}</RevealText>
-          <p className="type-lead mt-4">{pick(notes.lead, locale)}</p>
+    <section id="notes" className="instrument rounded-none shadow-none">
+      <div className="page-container section-block">
+        <div className="grid grid-cols-1 gap-x-10 gap-y-5 lg:grid-cols-12 lg:items-end">
+          <RevealText className="type-section max-w-[18ch] lg:col-span-7">
+            {pick(notes.title, locale)}
+          </RevealText>
+          <p className="type-lead lg:col-span-5 lg:pb-1.5">{pick(notes.lead, locale)}</p>
         </div>
 
-        <ul ref={track} className="notes-rail mt-12 flex gap-4 sm:gap-5">
-          {notes.items.map((note) => (
+        <ul className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-lg bg-[var(--ds-panel-rule)] sm:mt-20 md:grid-cols-2 lg:grid-cols-3">
+          {notes.items.map((note, i) => (
             <li
               key={note.id}
-              className="flex w-[min(84vw,27rem)] shrink-0 lg:w-[31rem] snap-start flex-col justify-between rounded-xl border border-[var(--ds-border)] bg-surface p-6 sm:p-8 lg:min-h-[22rem]"
+              data-reveal="fade"
+              style={{ '--reveal-end': `${45 + (i % 2) * 15}%` } as CSSProperties}
+              className="flex flex-col bg-[var(--ds-panel)] p-6 sm:p-9"
             >
-              <p className="font-mono text-xs text-primary">{note.source}</p>
-              <p className="mt-6 text-[1.3125rem] font-medium leading-[1.4] tracking-[-0.015em] text-on-surface text-pretty sm:text-[1.4375rem]">
+              <p className="type-label text-[var(--ds-signal)]">{note.source}</p>
+              <p className="mt-5 max-w-[40ch] text-[1.1875rem] font-medium leading-[1.45] tracking-[-0.01em] text-[var(--ds-panel-ink)] text-pretty sm:text-[1.3125rem]">
                 {pick(note.text, locale)}
               </p>
               {note.slug ? (
                 <Link
                   href={`/projects/${note.slug}`}
-                  className="group mt-8 inline-flex items-center gap-1.5 self-start text-sm text-on-surface-variant transition-colors hover:text-on-surface"
+                  className="group mt-auto inline-flex items-center gap-1.5 self-start pt-8 text-sm font-semibold text-[var(--ds-panel-ink-2)] transition-colors hover:text-[var(--ds-panel-ink)]"
                 >
                   {t('projects.viewCaseStudy')}
                   <ArrowUpRightIcon
                     size={15}
-                    className="text-primary transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    className="text-[var(--ds-signal)] transition-transform duration-300 ease-[var(--ds-ease-out)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                   />
                 </Link>
-              ) : (
-                <span className="mt-8" aria-hidden="true" />
-              )}
+              ) : null}
             </li>
           ))}
         </ul>

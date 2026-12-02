@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useState, ViewTransition } from 'react';
 import {
   ArrowLeftIcon,
   ArrowUpRightIcon,
@@ -22,6 +22,9 @@ import { parseLoomVideoId } from '@/lib/loom';
 import { formatDate } from '@/lib/format-date';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { LanguageToggle } from '@/components/ui/LanguageToggle';
+import { splitMetric } from '@/components/public/ProjectCard';
+import { StudyVideo } from '@/components/public/StudyVideo';
+import type { StudyVideo as StudyVideoData } from '@/lib/content/profile';
 import type { Project, ProjectComment, DevlogEntry } from '@/types';
 
 type ProjectClientWrapperProps = {
@@ -49,6 +52,7 @@ export function ProjectClientWrapper({
   const loomVideoId =
     parseLoomVideoId(project.loom_video_id_demo) ?? parseLoomVideoId(project.loom_video_id_arch);
   const metrics = getMetrics(project);
+  const video = (project as Project & { video?: StudyVideoData }).video;
 
   const links = [
     project.live_demo_url
@@ -114,12 +118,10 @@ export function ProjectClientWrapper({
   const devlog = (
     <ol className="max-w-3xl space-y-8">
       {devlogs.map((update) => (
-        <li key={update.id} className="border-l-2 border-[var(--ds-border-strong)] pl-6">
+        <li key={update.id} className="border-l border-[var(--ds-border-strong)] pl-6">
           <div className="flex flex-wrap items-center gap-3">
             <DevlogBadge type={update.type} />
-            <span className="font-mono text-xs text-on-surface-variant">
-              {formatDate(update.entry_date || update.created_at)}
-            </span>
+            <span className="type-label">{formatDate(update.entry_date || update.created_at)}</span>
           </div>
           <h3 className="mt-3 text-base font-semibold text-on-surface">{update.title}</h3>
           <MarkdownRenderer content={update.content} className="mt-2 text-on-surface-variant" />
@@ -139,9 +141,7 @@ export function ProjectClientWrapper({
             <li key={comment.id} className="py-5">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <span className="text-sm font-medium text-on-surface">{comment.author_name}</span>
-                <span className="font-mono text-xs text-on-surface-variant">
-                  {formatDate(comment.created_at)}
-                </span>
+                <span className="type-label">{formatDate(comment.created_at)}</span>
               </div>
               <p className="mt-2 break-words text-[0.9375rem] text-on-surface-variant">
                 {comment.content}
@@ -186,13 +186,15 @@ export function ProjectClientWrapper({
         <header className="page-container pt-14 sm:pt-20">
           <FadeIn immediate>
             {project.is_ongoing ? (
-              <p className="mb-4 flex items-center gap-2 font-mono text-xs text-secondary">
+              <p className="type-label mb-4 flex items-center gap-2 text-secondary">
                 <span className="size-1.5 rounded-full bg-secondary" aria-hidden="true" />
                 {t('projects.inProgress')}
               </p>
             ) : null}
             <h1 className="type-hero max-w-[18ch] text-[clamp(2.25rem,5vw,3.75rem)]">
-              {project.title}
+              <ViewTransition name={`study-title-${project.slug}`} share="morph">
+                <span className="inline-block">{project.title}</span>
+              </ViewTransition>
             </h1>
             <p className="type-lead mt-6 max-w-[64ch]">{project.short_description}</p>
 
@@ -230,17 +232,31 @@ export function ProjectClientWrapper({
         {metrics.length > 0 ? (
           <section className="page-container mt-14" aria-label="Results">
             <FadeIn>
-              <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {metrics.map((metric) => (
-                  <li
-                    key={metric}
-                    className="rounded-lg border border-[var(--ds-border)] bg-surface px-5 py-5 font-mono text-[0.8125rem] leading-relaxed text-on-surface"
-                  >
-                    {metric}
-                  </li>
-                ))}
+              <ul className="instrument grid grid-cols-1 gap-px overflow-hidden bg-[var(--ds-panel-rule)] md:grid-cols-2">
+                {metrics.map((metric) => {
+                  const { label, text } = splitMetric(metric);
+                  return (
+                    <li
+                      key={metric}
+                      className="bg-[var(--ds-panel)] px-6 py-5 sm:px-7 sm:py-6 md:[&:last-child:nth-child(odd)]:col-span-2"
+                    >
+                      {label ? (
+                        <span className="type-label block text-[var(--ds-signal)]">{label}</span>
+                      ) : null}
+                      <span className="mt-1.5 block text-[1rem] leading-snug text-[var(--ds-panel-ink)] text-pretty">
+                        {text}
+                      </span>
+                    </li>
+                  );
+                })}
               </ul>
             </FadeIn>
+          </section>
+        ) : null}
+
+        {video ? (
+          <section className="page-container mt-14">
+            <StudyVideo video={video} title={project.title} />
           </section>
         ) : null}
 

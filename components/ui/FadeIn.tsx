@@ -1,50 +1,21 @@
-'use client';
+import type { CSSProperties, ReactNode } from 'react';
 
-import { motion } from 'framer-motion';
-import type { ReactNode } from 'react';
-
-type FadeVariant = 'fade' | 'rise' | 'clip' | 'wipe';
+type FadeVariant = 'fade' | 'rise' | 'wipe';
 
 type FadeInProps = {
   children: ReactNode;
   className?: string;
+  /** Kept for call sites that stagger siblings; shifts where in the entry range the reveal ends. */
   delay?: number;
-  /** Use for above-the-fold content (hero) instead of scroll-triggered animation */
+  /** Above-the-fold content renders static: there is no scroll entry to tie it to. */
   immediate?: boolean;
-  /** Domain-specific motion — avoid cloning the same Y-lift everywhere. */
   variant?: FadeVariant;
 };
 
-const EASE = [0.22, 1, 0.36, 1] as const;
-
-function initialFor(variant: FadeVariant) {
-  switch (variant) {
-    case 'fade':
-      return { opacity: 0 };
-    case 'clip':
-      return { opacity: 0, clipPath: 'inset(0 0 100% 0)' };
-    case 'wipe':
-      return { opacity: 0, x: -10 };
-    case 'rise':
-    default:
-      return { opacity: 0, y: 16 };
-  }
-}
-
-function animateFor(variant: FadeVariant) {
-  switch (variant) {
-    case 'fade':
-      return { opacity: 1 };
-    case 'clip':
-      return { opacity: 1, clipPath: 'inset(0 0 0% 0)' };
-    case 'wipe':
-      return { opacity: 1, x: 0 };
-    case 'rise':
-    default:
-      return { opacity: 1, y: 0 };
-  }
-}
-
+/**
+ * Scroll-linked reveal driven by CSS view timelines (see `[data-reveal]` in the
+ * design system). The element is visible by default; motion is an enhancement.
+ */
 export function FadeIn({
   children,
   className,
@@ -52,27 +23,15 @@ export function FadeIn({
   immediate = false,
   variant = 'rise',
 }: FadeInProps) {
-  const transition = { duration: variant === 'clip' ? 0.7 : 0.5, delay, ease: EASE };
-  const initial = initialFor(variant);
-  const animate = animateFor(variant);
+  if (immediate) return <div className={className}>{children}</div>;
 
-  if (immediate) {
-    return (
-      <motion.div className={className} initial={initial} animate={animate} transition={transition}>
-        {children}
-      </motion.div>
-    );
-  }
+  const style = delay
+    ? ({ '--reveal-end': `${Math.min(55 + delay * 120, 90)}%` } as CSSProperties)
+    : undefined;
 
   return (
-    <motion.div
-      className={className}
-      initial={initial}
-      whileInView={animate}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={transition}
-    >
+    <div className={className} data-reveal={variant} style={style}>
       {children}
-    </motion.div>
+    </div>
   );
 }

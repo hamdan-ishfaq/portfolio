@@ -66,6 +66,8 @@ export type CaseStudyData = {
   liveDemoUrl: string | null;
   /** Path under /public, e.g. a real screenshot of the running project. */
   coverImage: string | null;
+  /** A real screen recording under /public, with a still from it as the poster. */
+  video?: { src: string; poster: string; caption: L10n };
   tier: 0 | 1 | 2 | 3;
   order: number;
   featured: boolean;
@@ -82,8 +84,16 @@ export const PROFILE = {
   name: 'Muhammad Hamdan Ishfaq',
   hero: {
     eyebrow: {
-      en: 'Data Engineer at Victreat Health Tech · Open to remote roles',
-      de: 'Data Engineer bei Victreat Health Tech · Offen für Remote-Rollen', // TODO(review DE)
+      en: 'Data Engineer Intern at Victreat Health Tech · Open to remote roles',
+      de: 'Data Engineer Intern bei Victreat Health Tech · Offen für Remote-Rollen', // TODO(review DE)
+    },
+    /** Leads the hero facts strip; the rest of the strip is about.facts. */
+    current: {
+      label: { en: 'Currently', de: 'Aktuell' },
+      value: {
+        en: 'Data Engineer Intern (part-time), Victreat Health Tech',
+        de: 'Data Engineer Intern (Teilzeit), Victreat Health Tech', // TODO(review DE)
+      },
     },
     statement: {
       en: 'I build data pipelines and AI systems that run on your own hardware, and I test them against public benchmarks.',
@@ -113,31 +123,50 @@ export const PROFILE = {
         {
           value: { en: '83.5%', de: '83,5 %' },
           label: {
-            en: 'missing-clause detection across 100 real contracts',
-            de: 'Erkennung fehlender Klauseln über 100 echte Verträge', // TODO(review DE)
+            en: 'of missing contract clauses caught, across 100 real contracts',
+            de: 'der fehlenden Vertragsklauseln erkannt, über 100 echte Verträge', // TODO(review DE)
           },
-          compare: { en: 'vs 62% for one LLM call', de: 'gegenüber 62 % mit einem LLM-Aufruf' }, // TODO(review DE)
+          compare: {
+            en: 'A single AI call catches 62%. Higher is better.',
+            de: 'Ein einzelner KI-Aufruf erkennt 62 %. Höher ist besser.', // TODO(review DE)
+          },
+          meter: { value: 83.5, reference: 62, max: 100, better: 'higher' },
         },
         {
           value: { en: '48.5%', de: '48,5 %' },
-          label: { en: 'Recall@8 on LegalBench-RAG', de: 'Recall@8 auf LegalBench-RAG' },
-          compare: { en: '13 points above baseline', de: '13 Punkte über der Baseline' }, // TODO(review DE)
+          label: {
+            en: 'of the correct passages found in the top 8 search results',
+            de: 'der richtigen Passagen unter den Top-8-Suchergebnissen gefunden', // TODO(review DE)
+          },
+          compare: {
+            en: 'Recall@8 on the public LegalBench-RAG benchmark, 13 points above its baseline.',
+            de: 'Recall@8 auf dem öffentlichen LegalBench-RAG-Benchmark, 13 Punkte über der Baseline.', // TODO(review DE)
+          },
+          meter: { value: 48.5, reference: 35.5, max: 100, better: 'higher' },
         },
         {
           value: { en: '0.8%', de: '0,8 %' },
           label: {
-            en: 'hidden instructions followed',
-            de: 'versteckte Anweisungen befolgt', // TODO(review DE)
+            en: 'of malicious instructions hidden in documents were obeyed',
+            de: 'der in Dokumenten versteckten bösartigen Anweisungen wurden befolgt', // TODO(review DE)
           },
           compare: {
-            en: 'vs 19.2% without the security layer',
-            de: 'gegenüber 19,2 % ohne Sicherheitsschicht',
-          }, // TODO(review DE)
+            en: '19.2% without the security layer. Lower is better.',
+            de: '19,2 % ohne Sicherheitsschicht. Niedriger ist besser.', // TODO(review DE)
+          },
+          meter: { value: 0.8, reference: 19.2, max: 25, better: 'lower' },
         },
         {
           value: { en: '8.5 s', de: '8,5 s' },
-          label: { en: 'typical answer time, 50 questions', de: 'typische Antwortzeit, 50 Fragen' }, // TODO(review DE)
-          compare: { en: '16.8 s at the slow end', de: '16,8 s im langsamen Bereich' }, // TODO(review DE)
+          label: {
+            en: 'typical time to a sourced answer, on a laptop GPU',
+            de: 'typische Zeit bis zur belegten Antwort, auf einer Laptop-GPU', // TODO(review DE)
+          },
+          compare: {
+            en: '16.8 s at the slowest, over 50 questions.',
+            de: '16,8 s im langsamsten Fall, über 50 Fragen.', // TODO(review DE)
+          },
+          meter: { value: 8.5, reference: 16.8, max: 20, better: 'range' },
         },
       ],
     },
@@ -148,12 +177,12 @@ export const PROFILE = {
       en: [
         "I'm a final-year Data Science student at NUST SEECS (graduating June 2027). I build data pipelines and AI systems that can run on-premise, where the data has to stay on the organisation's own hardware.",
         "I'm currently a part-time Data Engineer Intern at Victreat Health Tech, working on ETL pipelines, data cleaning and pipeline reliability. Before that I was on the founding engineering team at ASCEND Tower (agentic AI, multi-agent reinforcement learning, digital twins), built a VRAM-aware GPU inference gateway at NUST, and worked on an edge-AI vehicle-inspection system on NVIDIA Jetson at NexPred.",
-        "At Fauji Fertilizer Company I worked inside a live SAP S/4HANA environment and analysed ten years of urea and DAP sales to support demand planning. I'm available remotely, with flexible hours for US time zones.",
+        "At Fauji Fertilizer Company I analysed ten years of urea and DAP sales to support demand planning. I'm available remotely, with flexible hours for US time zones.",
       ],
       de: [
         'Ich bin Data-Science-Student im Abschlussjahr an der NUST SEECS (Abschluss Juni 2027). Ich baue Datenpipelines und KI-Systeme, die On-Premise laufen können, wenn die Daten auf der eigenen Hardware der Organisation bleiben müssen.', // TODO(review DE)
         'Derzeit bin ich Data Engineer Intern in Teilzeit bei Victreat Health Tech und arbeite an ETL-Pipelines, Datenbereinigung und Pipeline-Zuverlässigkeit. Davor war ich im Gründungs-Engineering-Team bei ASCEND Tower (agentische KI, Multi-Agent-Reinforcement-Learning, digitale Zwillinge), habe an der NUST ein VRAM-bewusstes GPU-Inferenz-Gateway gebaut und bei NexPred an einem Edge-AI-System zur Fahrzeuginspektion auf NVIDIA Jetson gearbeitet.', // TODO(review DE)
-        'Bei Fauji Fertilizer Company habe ich in einer live SAP S/4HANA-Umgebung gearbeitet und zehn Jahre Harnstoff- und DAP-Absatzdaten analysiert, um die Bedarfsplanung zu unterstützen. Ich bin remote verfügbar, mit flexiblen Zeiten für US-Zeitzonen.', // TODO(review DE)
+        'Bei Fauji Fertilizer Company habe ich zehn Jahre Harnstoff- und DAP-Absatzdaten analysiert, um die Bedarfsplanung zu unterstützen. Ich bin remote verfügbar, mit flexiblen Zeiten für US-Zeitzonen.', // TODO(review DE)
       ],
     },
     highlightsTitle: { en: 'Selected proof', de: 'Ausgewählte Nachweise' }, // TODO(review DE)
@@ -182,8 +211,8 @@ export const PROFILE = {
   experience: {
     title: { en: 'Experience', de: 'Erfahrung' },
     lead: {
-      en: 'Data engineering, applied AI, AI infrastructure and SAP operations.',
-      de: 'Data Engineering, angewandte KI, KI-Infrastruktur und SAP-Operations.', // TODO(review DE)
+      en: 'Data engineering, applied AI and AI infrastructure.',
+      de: 'Data Engineering, angewandte KI und KI-Infrastruktur.', // TODO(review DE)
     },
     items: [
       {
@@ -317,8 +346,8 @@ export const PROFILE = {
   capabilities: {
     title: { en: 'Capabilities', de: 'Kompetenzen' },
     lead: {
-      en: 'AI systems, data engineering, AI infrastructure, computer vision, and the SAP and supply chain side.',
-      de: 'KI-Systeme, Data Engineering, KI-Infrastruktur, Computer Vision sowie SAP und Supply Chain.', // TODO(review DE)
+      en: 'AI systems, data engineering, AI infrastructure, computer vision and supply chain analytics.',
+      de: 'KI-Systeme, Data Engineering, KI-Infrastruktur, Computer Vision und Supply-Chain-Analytik.', // TODO(review DE)
     },
     aria: { en: 'Capabilities', de: 'Kompetenzen' },
     groups: [
@@ -365,16 +394,6 @@ export const PROFILE = {
         id: 'cv',
         title: { en: 'Computer Vision and Edge AI', de: 'Computer Vision und Edge AI' }, // TODO(review DE)
         items: ['YOLOv8', 'NVIDIA Jetson', 'NVIDIA DeepStream', 'NLP'],
-      },
-      {
-        id: 'sap',
-        title: { en: 'SAP and Enterprise Operations', de: 'SAP und Unternehmensprozesse' }, // TODO(review DE)
-        items: [
-          'S/4HANA navigation',
-          'MM, SD and Logistics Execution',
-          'Procure-to-Pay',
-          'Order-to-Cash',
-        ],
       },
       {
         id: 'scm',
@@ -544,28 +563,19 @@ export const PROFILE = {
           de: 'Die RAGAS-Werte stammen aus einem selbst geschriebenen Gold-Set mit 20 Fragen. Es ist klein und selbst erstellt, daher sind die Werte eine Richtung, keine Benchmark.', // TODO(review DE)
         },
       },
-      {
-        id: 'sap-depth',
-        source: 'SAP Learning',
-        slug: null,
-        text: {
-          en: 'My SAP badges cover process and configuration logic, not full mastery. I am going breadth-first on purpose: MM, then SD, then BTP.',
-          de: 'Meine SAP-Badges decken Prozess- und Konfigurationslogik ab, keine vollständige Beherrschung. Ich gehe bewusst in die Breite: MM, dann SD, dann BTP.', // TODO(review DE)
-        },
-      },
     ],
   },
   now: {
     label: { en: 'Now', de: 'Aktuell' },
     text: {
-      en: 'ETL pipelines at Victreat Health Tech, my final year at NUST, and a breadth-first SAP roadmap on the side.',
-      de: 'ETL-Pipelines bei Victreat Health Tech, mein letztes Jahr an der NUST und nebenbei eine SAP-Roadmap in die Breite.', // TODO(review DE)
+      en: 'Building ETL pipelines at Victreat Health Tech.',
+      de: 'Ich baue ETL-Pipelines bei Victreat Health Tech.', // TODO(review DE)
     },
   },
   caseStudies: {
-    titleBefore: { en: 'Case studies with', de: 'Fallstudien mit' }, // TODO(review DE)
-    titleAccent: { en: 'evidence', de: 'Nachweis' }, // TODO(review DE)
-    titleAfter: { en: ', not pitch decks.', de: ', nicht mit Pitch-Decks.' }, // TODO(review DE)
+    titleBefore: { en: 'Selected', de: 'Ausgewählte' }, // TODO(review DE)
+    titleAccent: { en: 'work', de: 'Arbeiten' }, // TODO(review DE)
+    titleAfter: { en: '', de: '' },
     lead: {
       en: 'Operational systems and applied builds with verified tests, no invented metrics.',
       de: 'Betriebliche Systeme und angewandte Builds mit verifizierten Tests, keine erfundenen Kennzahlen.', // TODO(review DE)
@@ -769,6 +779,14 @@ export const PROFILE = {
         githubRepo: null,
         liveDemoUrl: null,
         coverImage: null,
+        video: {
+          src: '/projects/jurisguard/demo.mp4#t=4',
+          poster: '/projects/jurisguard/poster.jpg',
+          caption: {
+            en: 'Screen recording of the running system. Waits are sped up or cut, and labelled in the video.',
+            de: 'Bildschirmaufnahme des laufenden Systems. Wartezeiten sind beschleunigt oder geschnitten und im Video gekennzeichnet.', // TODO(review DE)
+          },
+        },
         tier: 0,
         order: 0,
         featured: true,
@@ -820,7 +838,7 @@ export const PROFILE = {
       {
         id: 'case-final-year-project',
         slug: 'final-year-project',
-        title: 'Final Year Project',
+        title: 'Offline Judicial AI (Final Year Project)',
         short: {
           en: 'Secure, Offline AI System for Legal Research and Workflow Support in Judicial Environments. A three-person team where I lead the GraphRAG and retriever work. In progress.',
           de: 'Sicheres, Offline-KI-System für juristische Recherche und Workflow-Unterstützung in Justizumgebungen. Ein Drei-Personen-Team, in dem ich die GraphRAG- und Retriever-Arbeit leite. In Arbeit.', // TODO(review DE)
@@ -854,7 +872,13 @@ export const PROFILE = {
 
 /* ───────────────────────────── Selectors ───────────────────────────── */
 
-export type ResolvedCaseStudy = Project & { metrics: string[]; credit?: string };
+export type StudyVideo = { src: string; poster: string; caption: string };
+
+export type ResolvedCaseStudy = Project & {
+  metrics: string[];
+  credit?: string;
+  video?: StudyVideo;
+};
 
 export function pick(value: L10n, locale: Locale): string {
   return value[locale];
@@ -886,6 +910,7 @@ export function resolveCaseStudy(study: CaseStudyData, locale: Locale): Resolved
     updated_at: '',
     metrics: study.metrics[locale],
     ...(study.credit ? { credit: study.credit[locale] } : {}),
+    ...(study.video ? { video: { ...study.video, caption: study.video.caption[locale] } } : {}),
   };
 }
 

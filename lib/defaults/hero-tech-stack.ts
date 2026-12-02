@@ -12,5 +12,4 @@ export const DEFAULT_HERO_TECH_STACK: HeroTechItem[] = [
   { icon: 'hub', label: 'LangGraph' },
   { icon: 'lan', label: 'MCP' },
   { icon: 'memory', label: 'CUDA' },
-  { icon: 'precision_manufacturing', label: 'S/4HANA MM' },
 ];

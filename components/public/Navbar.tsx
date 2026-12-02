@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import { DownloadSimpleIcon, ListIcon, MoonIcon, SunIcon, XIcon } from '@phosphor-icons/react';
 import type { GlobalSettings } from '@/types';
 import { useLocale } from '@/components/providers/LocaleProvider';
@@ -14,18 +15,18 @@ type NavbarProps = {
 
 const SECTION_IDS = [
   'home',
-  'about',
-  'projects',
   'experience',
+  'projects',
   'skills',
   'certifications',
+  'about',
   'contact',
 ];
 
 export function Navbar({ settings }: NavbarProps) {
   const { t } = useLocale();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [isDark, setIsDark] = useState(true);
+  const [isDark, setIsDark] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
@@ -70,11 +71,11 @@ export function Navbar({ settings }: NavbarProps) {
   }
 
   const navLinks = [
-    { label: t('nav.about'), id: 'about' },
-    { label: t('nav.work'), id: 'projects' },
     { label: t('nav.experience'), id: 'experience' },
+    { label: t('nav.work'), id: 'projects' },
     { label: t('nav.skills'), id: 'skills' },
     { label: t('nav.certifications'), id: 'certifications' },
+    { label: t('nav.about'), id: 'about' },
     { label: t('nav.contact'), id: 'contact' },
   ];
 
@@ -82,33 +83,44 @@ export function Navbar({ settings }: NavbarProps) {
   const cvUrl = settings?.cv_file_url?.trim();
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-[var(--ds-border)] bg-[var(--ds-nav-bg)] backdrop-blur-xl supports-[padding:max(0px)]:pt-[env(safe-area-inset-top)]">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-[var(--ds-border)] bg-[var(--ds-nav-bg)] backdrop-blur-md supports-[padding:max(0px)]:pt-[env(safe-area-inset-top)]">
+      <span className="scroll-progress" aria-hidden="true" />
       <nav
         className="page-container flex h-16 items-center justify-between gap-4"
         aria-label={t('a11y.mainNav')}
       >
         <a
           href="#home"
-          className="min-w-0 truncate text-[0.9375rem] font-semibold tracking-tight text-on-surface"
+          className="group flex min-w-0 items-center gap-2.5 text-[0.9375rem] font-bold tracking-[-0.01em] text-on-surface [font-stretch:112%]"
         >
-          {brandName}
+          <span
+            className="size-2 shrink-0 rounded-[1px] bg-primary transition-transform duration-300 ease-[var(--ds-ease-out)] group-hover:rotate-45"
+            aria-hidden="true"
+          />
+          <span className="truncate">{brandName}</span>
         </a>
 
-        <ul className="hidden lg:flex items-center gap-1 text-sm">
+        <ul className="hidden lg:flex items-center gap-0.5 text-sm">
           {navLinks.map((link) => {
             const isActive = activeSection === link.id;
             return (
-              <li key={link.id}>
+              <li key={link.id} className="relative">
                 <a
                   href={`#${link.id}`}
                   aria-current={isActive ? 'true' : undefined}
-                  className={`rounded-md px-3 py-2 transition-colors ${
-                    isActive
-                      ? 'text-on-surface bg-[var(--ds-chip-bg)]'
-                      : 'text-on-surface-variant hover:text-on-surface'
+                  className={`relative block px-3 py-2 font-medium transition-colors duration-200 ${
+                    isActive ? 'text-on-surface' : 'text-on-surface-variant hover:text-on-surface'
                   }`}
                 >
                   {link.label}
+                  {isActive ? (
+                    <motion.span
+                      layoutId="nav-active"
+                      className="absolute inset-x-3 -bottom-px h-0.5 rounded-full bg-primary"
+                      transition={{ type: 'spring', stiffness: 420, damping: 36 }}
+                      aria-hidden="true"
+                    />
+                  ) : null}
                 </a>
               </li>
             );
@@ -135,7 +147,7 @@ export function Navbar({ settings }: NavbarProps) {
               target="_blank"
               rel="noopener noreferrer"
               id="navbar-cv-download"
-              className="btn-primary hidden md:inline-flex h-9 items-center gap-2 rounded-md px-3.5 text-sm font-medium"
+              className="btn-primary hidden md:inline-flex h-9 items-center gap-2 rounded-md px-3.5 text-sm font-semibold"
             >
               <DownloadSimpleIcon size={16} weight="bold" />
               {t('common.downloadCv')}

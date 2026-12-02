@@ -17,6 +17,7 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     optimizePackageImports: ['lucide-react', 'framer-motion'],
+    viewTransition: true,
   },
   compress: true,
   async headers() {
