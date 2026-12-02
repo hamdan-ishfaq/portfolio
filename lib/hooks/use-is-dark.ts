@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 
 export function useIsDark(): boolean {
-  const [isDark, setIsDark] = useState(true);
+  const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
     const sync = () => {
