@@ -15,11 +15,11 @@ type NavbarProps = {
 
 const SECTION_IDS = [
   'home',
-  'about',
-  'projects',
   'experience',
+  'projects',
   'skills',
   'certifications',
+  'about',
   'contact',
 ];
 
@@ -71,11 +71,11 @@ export function Navbar({ settings }: NavbarProps) {
   }
 
   const navLinks = [
-    { label: t('nav.about'), id: 'about' },
-    { label: t('nav.work'), id: 'projects' },
     { label: t('nav.experience'), id: 'experience' },
+    { label: t('nav.work'), id: 'projects' },
     { label: t('nav.skills'), id: 'skills' },
     { label: t('nav.certifications'), id: 'certifications' },
+    { label: t('nav.about'), id: 'about' },
     { label: t('nav.contact'), id: 'contact' },
   ];
 

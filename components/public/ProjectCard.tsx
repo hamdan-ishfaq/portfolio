@@ -198,7 +198,7 @@ export function MediaStudy({ project }: StudyProps) {
   return (
     <article className="group relative grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
       {project.cover_image_url ? (
-        <div className="relative aspect-[16/10] overflow-hidden rounded-lg border border-[var(--ds-border)] bg-surface-container lg:col-span-7">
+        <div className="relative aspect-[16/10] overflow-hidden rounded-lg border border-[var(--ds-border)] bg-surface-container shadow-[var(--ds-shadow-md)] transition-transform duration-700 ease-[var(--ds-ease-out)] [transform:perspective(1400px)_rotateX(0deg)_rotateY(0deg)] motion-safe:group-hover:[transform:perspective(1400px)_rotateX(3deg)_rotateY(-5deg)_translateY(-4px)] lg:col-span-7">
           <Image
             src={project.cover_image_url}
             alt={`${project.title}: dispatch ranking table from the running system`}

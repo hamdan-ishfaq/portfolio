@@ -27,12 +27,12 @@ export default async function Home() {
       <Navbar settings={settings} />
       <main id="main-content" className="flex-1">
         <Hero settings={settings} />
-        <About />
-        <ProjectSections />
-        <HonestNotes />
         <Experience />
+        <ProjectSections />
         <Skills />
         <Certifications />
+        <About />
+        <HonestNotes />
         <ContactForm settings={settings} />
       </main>
       <Footer settings={settings} />

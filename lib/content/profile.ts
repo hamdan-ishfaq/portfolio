@@ -84,8 +84,16 @@ export const PROFILE = {
   name: 'Muhammad Hamdan Ishfaq',
   hero: {
     eyebrow: {
-      en: 'Data Engineer at Victreat Health Tech · Open to remote roles',
-      de: 'Data Engineer bei Victreat Health Tech · Offen für Remote-Rollen', // TODO(review DE)
+      en: 'Data Engineer Intern at Victreat Health Tech · Open to remote roles',
+      de: 'Data Engineer Intern bei Victreat Health Tech · Offen für Remote-Rollen', // TODO(review DE)
+    },
+    /** Leads the hero facts strip; the rest of the strip is about.facts. */
+    current: {
+      label: { en: 'Currently', de: 'Aktuell' },
+      value: {
+        en: 'Data Engineer Intern (part-time), Victreat Health Tech',
+        de: 'Data Engineer Intern (Teilzeit), Victreat Health Tech', // TODO(review DE)
+      },
     },
     statement: {
       en: 'I build data pipelines and AI systems that run on your own hardware, and I test them against public benchmarks.',
@@ -115,34 +123,49 @@ export const PROFILE = {
         {
           value: { en: '83.5%', de: '83,5 %' },
           label: {
-            en: 'missing-clause detection across 100 real contracts',
-            de: 'Erkennung fehlender Klauseln über 100 echte Verträge', // TODO(review DE)
+            en: 'of missing contract clauses caught, across 100 real contracts',
+            de: 'der fehlenden Vertragsklauseln erkannt, über 100 echte Verträge', // TODO(review DE)
           },
-          compare: { en: 'vs 62% for one LLM call', de: 'gegenüber 62 % mit einem LLM-Aufruf' }, // TODO(review DE)
+          compare: {
+            en: 'A single AI call catches 62%. Higher is better.',
+            de: 'Ein einzelner KI-Aufruf erkennt 62 %. Höher ist besser.', // TODO(review DE)
+          },
           meter: { value: 83.5, reference: 62, max: 100, better: 'higher' },
         },
         {
           value: { en: '48.5%', de: '48,5 %' },
-          label: { en: 'Recall@8 on LegalBench-RAG', de: 'Recall@8 auf LegalBench-RAG' },
-          compare: { en: '13 points above baseline', de: '13 Punkte über der Baseline' }, // TODO(review DE)
+          label: {
+            en: 'of the correct passages found in the top 8 search results',
+            de: 'der richtigen Passagen unter den Top-8-Suchergebnissen gefunden', // TODO(review DE)
+          },
+          compare: {
+            en: 'Recall@8 on the public LegalBench-RAG benchmark, 13 points above its baseline.',
+            de: 'Recall@8 auf dem öffentlichen LegalBench-RAG-Benchmark, 13 Punkte über der Baseline.', // TODO(review DE)
+          },
           meter: { value: 48.5, reference: 35.5, max: 100, better: 'higher' },
         },
         {
           value: { en: '0.8%', de: '0,8 %' },
           label: {
-            en: 'hidden instructions followed',
-            de: 'versteckte Anweisungen befolgt', // TODO(review DE)
+            en: 'of malicious instructions hidden in documents were obeyed',
+            de: 'der in Dokumenten versteckten bösartigen Anweisungen wurden befolgt', // TODO(review DE)
           },
           compare: {
-            en: 'vs 19.2% without the security layer',
-            de: 'gegenüber 19,2 % ohne Sicherheitsschicht',
-          }, // TODO(review DE)
+            en: '19.2% without the security layer. Lower is better.',
+            de: '19,2 % ohne Sicherheitsschicht. Niedriger ist besser.', // TODO(review DE)
+          },
           meter: { value: 0.8, reference: 19.2, max: 25, better: 'lower' },
         },
         {
           value: { en: '8.5 s', de: '8,5 s' },
-          label: { en: 'typical answer time, 50 questions', de: 'typische Antwortzeit, 50 Fragen' }, // TODO(review DE)
-          compare: { en: '16.8 s at the slow end', de: '16,8 s im langsamen Bereich' }, // TODO(review DE)
+          label: {
+            en: 'typical time to a sourced answer, on a laptop GPU',
+            de: 'typische Zeit bis zur belegten Antwort, auf einer Laptop-GPU', // TODO(review DE)
+          },
+          compare: {
+            en: '16.8 s at the slowest, over 50 questions.',
+            de: '16,8 s im langsamsten Fall, über 50 Fragen.', // TODO(review DE)
+          },
           meter: { value: 8.5, reference: 16.8, max: 20, better: 'range' },
         },
       ],
@@ -550,9 +573,9 @@ export const PROFILE = {
     },
   },
   caseStudies: {
-    titleBefore: { en: 'Case studies with', de: 'Fallstudien mit' }, // TODO(review DE)
-    titleAccent: { en: 'evidence', de: 'Nachweis' }, // TODO(review DE)
-    titleAfter: { en: ', not pitch decks.', de: ', nicht mit Pitch-Decks.' }, // TODO(review DE)
+    titleBefore: { en: 'Selected', de: 'Ausgewählte' }, // TODO(review DE)
+    titleAccent: { en: 'work', de: 'Arbeiten' }, // TODO(review DE)
+    titleAfter: { en: '', de: '' },
     lead: {
       en: 'Operational systems and applied builds with verified tests, no invented metrics.',
       de: 'Betriebliche Systeme und angewandte Builds mit verifizierten Tests, keine erfundenen Kennzahlen.', // TODO(review DE)
@@ -815,7 +838,7 @@ export const PROFILE = {
       {
         id: 'case-final-year-project',
         slug: 'final-year-project',
-        title: 'Final Year Project',
+        title: 'Offline Judicial AI (Final Year Project)',
         short: {
           en: 'Secure, Offline AI System for Legal Research and Workflow Support in Judicial Environments. A three-person team where I lead the GraphRAG and retriever work. In progress.',
           de: 'Sicheres, Offline-KI-System für juristische Recherche und Workflow-Unterstützung in Justizumgebungen. Ein Drei-Personen-Team, in dem ich die GraphRAG- und Retriever-Arbeit leite. In Arbeit.', // TODO(review DE)

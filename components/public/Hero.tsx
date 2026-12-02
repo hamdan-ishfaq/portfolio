@@ -100,7 +100,8 @@ export function Hero({ settings }: HeroProps) {
   const displayName = getDisplayName(settings?.display_name);
   const cvUrl = settings?.cv_file_url?.trim();
   const contactEmail = settings?.email?.trim();
-  const { eyebrow, statement, evidence } = PROFILE.hero;
+  const { eyebrow, statement, evidence, current } = PROFILE.hero;
+  const facts = [current, ...PROFILE.about.facts];
   const nameWords = displayName.split(/\s+/);
   const idle = useIdle();
   const interactive = useInteractiveField();
@@ -108,16 +109,16 @@ export function Hero({ settings }: HeroProps) {
   return (
     <section
       id="home"
-      className="relative isolate scroll-mt-16 overflow-hidden pt-[calc(var(--ds-nav-h)+2.5rem)] pb-16 sm:pt-[calc(var(--ds-nav-h)+4.5rem)] lg:pb-24"
+      className="hero-drench relative isolate scroll-mt-16 overflow-hidden pt-[calc(var(--ds-nav-h)+2.5rem)] pb-10 sm:pt-[calc(var(--ds-nav-h)+4.5rem)] lg:pb-14"
     >
       <div className="graticule" aria-hidden="true" />
 
       <div
-        className="field-mask absolute inset-x-0 top-[var(--ds-nav-h)] -z-10 h-[26rem] sm:h-[30rem] lg:left-auto lg:h-[29rem] lg:w-[56%]"
+        className="field-mask absolute top-[var(--ds-nav-h)] right-0 -z-10 hidden h-[29rem] w-[56%] lg:block"
         role="img"
         aria-label={t('field.aria')}
       >
-        {idle ? <RetrievalField interactive={interactive} /> : null}
+        {idle && interactive ? <RetrievalField interactive /> : null}
       </div>
       <p className="type-label absolute top-[calc(var(--ds-nav-h)+1.5rem)] right-[var(--ds-gutter)] -z-10 hidden max-w-[34ch] text-right lg:block">
         {t('field.caption')}
@@ -274,6 +275,20 @@ export function Hero({ settings }: HeroProps) {
             </footer>
           </aside>
         </div>
+
+        <dl
+          className="hero-in mt-14 grid grid-cols-1 gap-x-8 gap-y-5 border-t border-[var(--ds-border-strong)] pt-6 sm:grid-cols-2 lg:mt-20 lg:grid-cols-5"
+          style={{ '--d': '0.5s' } as CSSProperties}
+        >
+          {facts.map((fact) => (
+            <div key={fact.label.en}>
+              <dt className="type-label">{pick(fact.label, locale)}</dt>
+              <dd className="mt-1 text-[1rem] leading-snug font-medium text-on-surface">
+                {pick(fact.value, locale)}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

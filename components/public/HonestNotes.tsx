@@ -25,7 +25,7 @@ export function HonestNotes() {
           <p className="type-lead lg:col-span-5 lg:pb-1.5">{pick(notes.lead, locale)}</p>
         </div>
 
-        <ul className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-lg bg-[var(--ds-panel-rule)] sm:mt-20 md:grid-cols-2">
+        <ul className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-lg bg-[var(--ds-panel-rule)] sm:mt-20 md:grid-cols-2 lg:grid-cols-3">
           {notes.items.map((note, i) => (
             <li
               key={note.id}

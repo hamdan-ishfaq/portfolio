@@ -1,10 +1,10 @@
 /**
  * Portfolio design system: single source of truth for UI tokens and shared classes.
  *
- * Identity: an engineering test report. Graphite ink on a chroma-free page, hairline
- * rules, tabular figures, and one signal orange reserved for measured values and the
- * primary action. Type is a single variable family (Archivo) whose width axis does the
- * work: expanded for display, normal for reading, condensed for metadata.
+ * Identity: cobalt and lime. A cobalt brand band opens the page and a lime band closes it;
+ * between them, deep blue ink on a chroma-free white page with hairline rules. Lime marks
+ * measured values on dark surfaces. Type is Mona Sans, whose width axis does the work:
+ * expanded for display, normal for reading, condensed for metadata; Martian Mono sets figures.
  * Shape rule: controls 0.375rem, sheets 0.5rem, tags fully round.
  */
 
@@ -32,21 +32,21 @@
   --ds-footer-bg: transparent;
 
   /* Instrument panel: the deep graphite slab that holds measured results. */
-  --ds-panel: oklch(0.205 0.016 255);
-  --ds-panel-raised: oklch(0.245 0.018 255);
-  --ds-panel-ink: oklch(0.96 0.004 255);
-  --ds-panel-ink-2: oklch(0.76 0.012 255);
+  --ds-panel: oklch(0.2 0.06 266);
+  --ds-panel-raised: oklch(0.27 0.075 266);
+  --ds-panel-ink: oklch(0.96 0.004 266);
+  --ds-panel-ink-2: oklch(0.8 0.035 266);
   --ds-panel-rule: oklch(1 0 0 / 0.1);
-  --ds-signal: oklch(0.74 0.16 47);
-  --ds-signal-ink: oklch(0.2 0.03 40);
+  --ds-signal: oklch(0.91 0.2 122);
+  --ds-signal-ink: oklch(0.2 0.05 266);
 
   --ds-accent: var(--color-primary);
   --ds-accent-bright: var(--color-primary);
-  --ds-accent-deep: oklch(0.5 0.16 38);
+  --ds-accent-deep: oklch(0.4 0.22 266);
   --ds-accent-muted: color-mix(in srgb, var(--color-primary) 12%, transparent);
   --ds-accent-glow: color-mix(in srgb, var(--color-primary) 18%, transparent);
   --ds-accent-from: var(--color-primary);
-  --ds-accent-to: oklch(0.8 0.12 55);
+  --ds-accent-to: oklch(0.62 0.2 266);
 
   --ds-shadow-sm: 0 1px 2px oklch(0 0 0 / 0.35);
   --ds-shadow-md: 0 1px 2px oklch(0 0 0 / 0.3), 0 6px 8px -4px oklch(0 0 0 / 0.35);
@@ -72,12 +72,12 @@ html:not(.dark) {
   --ds-border-strong: color-mix(in srgb, var(--color-on-surface) 24%, transparent);
   --ds-input-bg: var(--color-surface);
 
-  --ds-panel: oklch(0.225 0.028 255);
-  --ds-panel-raised: oklch(0.27 0.03 255);
+  --ds-panel: oklch(0.2 0.065 266);
+  --ds-panel-raised: oklch(0.28 0.08 266);
 
-  --ds-shadow-sm: 0 1px 2px oklch(0.21 0.025 255 / 0.08);
+  --ds-shadow-sm: 0 1px 2px oklch(0.21 0.025 266 / 0.08);
   --ds-shadow-md:
-    0 1px 2px oklch(0.21 0.025 255 / 0.1), 0 6px 8px -4px oklch(0.21 0.025 255 / 0.14);
+    0 1px 2px oklch(0.21 0.025 266 / 0.1), 0 6px 8px -4px oklch(0.21 0.025 266 / 0.14);
   --ds-shadow-inset-top: inset 0 1px 0 oklch(1 0 0 / 0.7);
 }
 
@@ -160,35 +160,57 @@ html:not(.dark) {
     box-shadow: var(--ds-shadow-md);
   }
 
+  /* Cobalt brand band: the hero sits on it in both themes; lime is the action colour here. */
+  .hero-drench {
+    --color-on-surface: oklch(0.985 0.005 266);
+    --color-on-surface-variant: oklch(0.88 0.05 266);
+    --color-primary: var(--ds-signal);
+    --color-on-primary: oklch(0.2 0.05 266);
+    --color-secondary: var(--ds-signal);
+    --ds-border: oklch(1 0 0 / 0.16);
+    --ds-border-strong: oklch(1 0 0 / 0.3);
+    --ds-chip-bg: oklch(1 0 0 / 0.08);
+    background:
+      radial-gradient(120% 90% at 85% 10%, oklch(0.56 0.24 268) 0%, transparent 60%),
+      oklch(0.46 0.23 266);
+    color: var(--color-on-surface);
+  }
+
+  html.dark .hero-drench {
+    background:
+      radial-gradient(120% 90% at 85% 10%, oklch(0.42 0.21 268) 0%, transparent 60%),
+      oklch(0.31 0.17 266);
+  }
+
   /* Drenched closing section: the signal colour is the surface, ink is the text. */
   .drench {
-    --color-on-surface: oklch(0.19 0.03 40);
-    --color-on-surface-variant: oklch(0.29 0.05 40);
-    --color-primary: oklch(0.19 0.03 40);
-    --ds-border: oklch(0.19 0.03 40 / 0.2);
-    --ds-border-strong: oklch(0.19 0.03 40 / 0.34);
+    --color-on-surface: oklch(0.2 0.05 266);
+    --color-on-surface-variant: oklch(0.3 0.06 266);
+    --color-primary: oklch(0.2 0.05 266);
+    --ds-border: oklch(0.2 0.05 266 / 0.2);
+    --ds-border-strong: oklch(0.2 0.05 266 / 0.34);
     background: var(--ds-signal);
     color: var(--color-on-surface);
   }
 
   /* The paper form sheet laid on the drench: light in both themes. */
   .contact-sheet {
-    --color-on-surface: oklch(0.21 0.025 255);
-    --color-on-surface-variant: oklch(0.43 0.02 255);
-    --color-primary: oklch(0.21 0.025 255);
-    --color-on-primary: oklch(0.98 0.002 255);
+    --color-on-surface: oklch(0.21 0.025 266);
+    --color-on-surface-variant: oklch(0.43 0.02 266);
+    --color-primary: oklch(0.21 0.025 266);
+    --color-on-primary: oklch(0.98 0.002 266);
     --color-error: oklch(0.5 0.18 25);
-    --ds-input-bg: oklch(0.975 0.003 255);
+    --ds-input-bg: oklch(0.975 0.003 266);
     --ds-input-bg-focus: oklch(1 0 0);
-    --ds-border: oklch(0.21 0.025 255 / 0.12);
-    --ds-border-strong: oklch(0.21 0.025 255 / 0.22);
-    --ds-border-focus: oklch(0.21 0.025 255 / 0.7);
+    --ds-border: oklch(0.21 0.025 266 / 0.12);
+    --ds-border-strong: oklch(0.21 0.025 266 / 0.22);
+    --ds-border-focus: oklch(0.21 0.025 266 / 0.7);
     background: oklch(1 0 0);
     color: var(--color-on-surface);
     border-radius: var(--ds-radius-lg);
     box-shadow:
-      0 1px 2px oklch(0.19 0.03 40 / 0.18),
-      0 8px 8px -6px oklch(0.19 0.03 40 / 0.22);
+      0 1px 2px oklch(0.2 0.05 266 / 0.18),
+      0 8px 8px -6px oklch(0.2 0.05 266 / 0.22);
   }
 
   /* Measurement grid printed behind the hero: wide rules, faded out toward the edges. */
@@ -266,9 +288,9 @@ html:not(.dark) {
   }
 
   .type-figure {
-    font-family: var(--font-sans);
-    font-stretch: 112%;
-    font-weight: 640;
+    font-family: var(--font-figure);
+    font-stretch: 100%;
+    font-weight: 500;
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.02em;
     line-height: 1;

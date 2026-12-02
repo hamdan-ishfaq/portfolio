@@ -1,6 +1,6 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { cookies } from 'next/headers';
-import { Archivo } from 'next/font/google';
+import { Martian_Mono, Mona_Sans } from 'next/font/google';
 import { GeistMono } from 'geist/font/mono';
 import { Analytics } from '@vercel/analytics/react';
 import { ClientProviders } from '@/components/providers/ClientProviders';
@@ -8,13 +8,27 @@ import { SkipLink } from '@/components/ui/SkipLink';
 import { LOCALE_COOKIE, parseLocale, parseTheme, THEME_COOKIE } from '@/lib/preferences';
 import './globals.css';
 
-/** One variable family; the width axis carries the contrast between display, text and labels. */
-const archivo = Archivo({
+/** Mona Sans carries display, text and labels through its width axis; Martian Mono is for figures only. */
+const mona = Mona_Sans({
   subsets: ['latin', 'latin-ext'],
   axes: ['wdth'],
-  variable: '--font-archivo',
+  variable: '--font-mona',
   display: 'swap',
 });
+
+const martian = Martian_Mono({
+  subsets: ['latin'],
+  axes: ['wdth'],
+  variable: '--font-martian',
+  display: 'swap',
+});
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#fbfbfb' },
+    { media: '(prefers-color-scheme: dark)', color: '#0c1124' },
+  ],
+};
 
 export const metadata: Metadata = {
   title: {
@@ -22,7 +36,7 @@ export const metadata: Metadata = {
     template: '%s | Muhammad Hamdan Ishfaq',
   },
   description:
-    'Data engineer building agentic AI, on-premise LLM systems and AI infrastructure. Data Engineer @ Victreat Health Tech · Ex-ASCEND Tower · Ex-FFC · BS Data Science, NUST.',
+    'Data engineer building agentic AI, on-premise LLM systems and AI infrastructure. Data Engineer Intern @ Victreat Health Tech · Ex-ASCEND Tower · Ex-FFC · BS Data Science, NUST.',
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
   openGraph: {
     type: 'website',
@@ -33,7 +47,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     description:
-      'Data engineer building agentic AI, on-premise LLM systems and AI infrastructure. Data Engineer @ Victreat Health Tech · Ex-ASCEND Tower · Ex-FFC · BS Data Science, NUST.',
+      'Data engineer building agentic AI, on-premise LLM systems and AI infrastructure. Data Engineer Intern @ Victreat Health Tech · Ex-ASCEND Tower · Ex-FFC · BS Data Science, NUST.',
   },
   robots: {
     index: true,
@@ -54,7 +68,7 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
-      className={`${archivo.variable} ${GeistMono.variable} scroll-smooth${isDark ? ' dark' : ''}`}
+      className={`${mona.variable} ${martian.variable} ${GeistMono.variable} scroll-smooth${isDark ? ' dark' : ''}`}
       suppressHydrationWarning
       data-scroll-behavior="smooth"
     >

@@ -60,7 +60,7 @@ export function Footer({ settings }: FooterProps) {
                   <a
                     href={link.href}
                     {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                    className="link-underline transition-colors hover:text-on-surface"
+                    className="link-underline inline-block py-2 transition-colors hover:text-on-surface"
                   >
                     {link.label}
                   </a>

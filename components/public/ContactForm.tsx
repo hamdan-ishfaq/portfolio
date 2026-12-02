@@ -172,6 +172,7 @@ export function ContactForm({ settings }: { settings: GlobalSettings | null }) {
                   id="email"
                   type="email"
                   autoComplete="email"
+                  spellCheck={false}
                   aria-invalid={errors.email ? 'true' : 'false'}
                   aria-describedby={errors.email ? 'email-error' : undefined}
                   {...register('email')}

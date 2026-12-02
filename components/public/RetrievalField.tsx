@@ -80,12 +80,13 @@ function buildCloud(count: number) {
   return { positions, sizes };
 }
 
+/** The field always sits on the cobalt hero band, so its colours do not follow the theme. */
 function readTheme() {
   const dark = document.documentElement.classList.contains('dark');
   return {
-    ink: new Color(dark ? '#c9d1dc' : '#1d2635'),
-    inkAlpha: dark ? 0.5 : 0.46,
-    signal: new Color(dark ? '#f39a5b' : '#e0662a'),
+    ink: new Color('#e9edff'),
+    inkAlpha: dark ? 0.42 : 0.5,
+    signal: new Color('#d8ff3e'),
   };
 }
 

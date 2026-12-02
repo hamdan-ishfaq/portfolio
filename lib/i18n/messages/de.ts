@@ -65,6 +65,7 @@ export const de: Messages = {
   experience: {
     rolesAria: 'Stationen',
     current: 'Aktuell',
+    months: '{n} Mon.',
     openLab: 'P2P-Prozesslabor öffnen',
   },
   certifications: {
