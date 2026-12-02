@@ -1,7 +1,4 @@
-'use client';
-
-import { motion } from 'framer-motion';
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 
 type StaggerVariant = 'rise' | 'wipe' | 'fade';
 
@@ -10,37 +7,26 @@ type StaggerItemProps = {
   className?: string;
   index?: number;
   variant?: StaggerVariant;
+  /** Render as a list item when the parent is a `ul`/`ol`. */
+  as?: 'div' | 'li';
 };
 
+/**
+ * One item of a revealed list. Later siblings finish their entry a little later,
+ * so a row of items settles in sequence without any timers.
+ */
 export function StaggerItem({
   children,
   className,
   index = 0,
   variant = 'rise',
+  as: Tag = 'div',
 }: StaggerItemProps) {
-  const initial =
-    variant === 'wipe'
-      ? { opacity: 0, x: -12 }
-      : variant === 'fade'
-        ? { opacity: 0 }
-        : { opacity: 0, y: 18 };
-
-  const animate =
-    variant === 'wipe'
-      ? { opacity: 1, x: 0 }
-      : variant === 'fade'
-        ? { opacity: 1 }
-        : { opacity: 1, y: 0 };
+  const style = { '--reveal-end': `${Math.min(50 + index * 12, 90)}%` } as CSSProperties;
 
   return (
-    <motion.div
-      className={className}
-      initial={initial}
-      whileInView={animate}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.5, delay: index * 0.07, ease: [0.22, 1, 0.36, 1] }}
-    >
+    <Tag className={className} data-reveal={variant} style={style}>
       {children}
-    </motion.div>
+    </Tag>
   );
 }

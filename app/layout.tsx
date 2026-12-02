@@ -1,12 +1,20 @@
 import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
-import { GeistSans } from 'geist/font/sans';
+import { Archivo } from 'next/font/google';
 import { GeistMono } from 'geist/font/mono';
 import { Analytics } from '@vercel/analytics/react';
 import { ClientProviders } from '@/components/providers/ClientProviders';
 import { SkipLink } from '@/components/ui/SkipLink';
 import { LOCALE_COOKIE, parseLocale, parseTheme, THEME_COOKIE } from '@/lib/preferences';
 import './globals.css';
+
+/** One variable family; the width axis carries the contrast between display, text and labels. */
+const archivo = Archivo({
+  subsets: ['latin', 'latin-ext'],
+  axes: ['wdth'],
+  variable: '--font-archivo',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   title: {
@@ -46,7 +54,7 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
-      className={`${GeistSans.variable} ${GeistMono.variable} scroll-smooth${isDark ? ' dark' : ''}`}
+      className={`${archivo.variable} ${GeistMono.variable} scroll-smooth${isDark ? ' dark' : ''}`}
       suppressHydrationWarning
       data-scroll-behavior="smooth"
     >

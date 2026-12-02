@@ -43,7 +43,7 @@ export function Tabs({ tabs, defaultTab, className = '' }: TabsProps) {
       <div
         role="tablist"
         aria-label={t('a11y.tabs')}
-        className="flex border-b border-white/5 gap-1 overflow-x-auto no-scrollbar -mx-1 px-1"
+        className="ds-tabs flex border-b border-white/5 gap-1 overflow-x-auto no-scrollbar -mx-1 px-1"
       >
         {tabs.map((tab, i) => (
           <button
