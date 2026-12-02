@@ -68,12 +68,12 @@ export function Experience() {
         lead={pick(PROFILE.experience.lead, locale)}
       />
 
-      <FadeIn className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10">
+      <FadeIn className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-10">
         <div
           role="tablist"
           aria-orientation="vertical"
           aria-label={t('experience.rolesAria')}
-          className="flex flex-col lg:col-span-5 !border-b-0"
+          className="flex flex-col divide-y divide-[var(--ds-border)] border-y border-[var(--ds-border)] lg:col-span-5"
         >
           {roles.map((item, i) => {
             const isSelected = i === selected;
@@ -91,14 +91,18 @@ export function Experience() {
                 tabIndex={isSelected ? 0 : -1}
                 onClick={() => select(i)}
                 onKeyDown={(event) => onTabKey(event, i)}
-                className={`group relative grid grid-cols-[1fr_auto] items-baseline gap-x-4 border-l-2 py-4 pl-5 pr-2 text-left transition-colors ${
-                  isSelected
-                    ? '!border-l-primary bg-[var(--ds-chip-bg)]'
-                    : 'border-l-[var(--ds-border)] hover:bg-[var(--ds-chip-bg)]'
+                className={`group relative grid grid-cols-[1rem_1fr_auto] items-baseline gap-x-3 px-3 py-4 text-left transition-colors duration-200 ${
+                  isSelected ? 'bg-surface-container' : 'hover:bg-[var(--ds-chip-bg)]'
                 }`}
               >
                 <span
-                  className={`text-[0.9375rem] font-medium leading-snug ${
+                  className={`size-1.5 self-center rounded-[1px] transition-[background-color,transform] duration-300 ease-[var(--ds-ease-out)] ${
+                    isSelected ? 'scale-100 bg-primary' : 'scale-75 bg-[var(--ds-border-strong)]'
+                  }`}
+                  aria-hidden="true"
+                />
+                <span
+                  className={`text-[1rem] font-semibold leading-snug [font-stretch:104%] ${
                     isSelected
                       ? 'text-on-surface'
                       : 'text-on-surface-variant group-hover:text-on-surface'
@@ -106,10 +110,8 @@ export function Experience() {
                 >
                   {item.organization}
                 </span>
-                <span className="font-mono text-xs tabular-nums text-on-surface-variant">
-                  {item.date_range}
-                </span>
-                <span className="col-span-2 mt-1 text-sm text-on-surface-variant">
+                <span className="type-label whitespace-nowrap">{item.date_range}</span>
+                <span className="col-start-2 col-span-2 mt-1 text-sm text-on-surface-variant">
                   {item.title}
                 </span>
               </button>
@@ -125,7 +127,7 @@ export function Experience() {
               role="tabpanel"
               aria-labelledby={`role-tab-${role.id}`}
               tabIndex={0}
-              className="panel p-6 sm:p-8 focus-visible:outline-offset-4"
+              className="panel p-6 sm:p-9 focus-visible:outline-offset-4"
               initial={viaKeyboard ? false : { opacity: 0, transform: 'translateY(6px)' }}
               animate={{ opacity: 1, transform: 'translateY(0px)' }}
               exit={viaKeyboard ? undefined : { opacity: 0, transition: { duration: 0.1 } }}
@@ -134,14 +136,16 @@ export function Experience() {
               <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                 <h3 className="type-card-title">{role.title}</h3>
                 {role.end_date === null ? (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-secondary/35 bg-secondary/10 px-2.5 py-0.5 font-mono text-[0.6875rem] text-secondary">
+                  <span className="type-label inline-flex items-center gap-1.5 rounded-full border border-secondary/35 bg-secondary/10 px-2.5 py-0.5 text-[0.75rem] !text-secondary">
                     <span className="size-1.5 rounded-full bg-secondary" aria-hidden="true" />
                     {t('experience.current')}
                   </span>
                 ) : null}
               </div>
-              <p className="mt-2 text-[0.9375rem] text-on-surface">{role.organization}</p>
-              <p className="mt-1 font-mono text-xs text-on-surface-variant">
+              <p className="mt-2 text-[0.9375rem] font-medium text-on-surface">
+                {role.organization}
+              </p>
+              <p className="type-label mt-1">
                 {role.date_range}
                 {role.location ? `, ${role.location}` : ''}
               </p>
@@ -150,7 +154,7 @@ export function Experience() {
                 {role.description.map((bullet) => (
                   <li
                     key={bullet.slice(0, 40)}
-                    className="relative pl-5 text-[0.9375rem] leading-relaxed text-on-surface-variant before:absolute before:left-0 before:top-[0.7em] before:h-px before:w-2.5 before:bg-primary"
+                    className="relative pl-5 text-[0.9375rem] leading-relaxed text-on-surface-variant text-pretty before:absolute before:left-0 before:top-[0.72em] before:h-px before:w-2.5 before:bg-primary"
                   >
                     {bullet}
                   </li>
