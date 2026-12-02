@@ -66,6 +66,8 @@ export type CaseStudyData = {
   liveDemoUrl: string | null;
   /** Path under /public, e.g. a real screenshot of the running project. */
   coverImage: string | null;
+  /** A real screen recording under /public, with a still from it as the poster. */
+  video?: { src: string; poster: string; caption: L10n };
   tier: 0 | 1 | 2 | 3;
   order: number;
   featured: boolean;
@@ -773,6 +775,14 @@ export const PROFILE = {
         githubRepo: null,
         liveDemoUrl: null,
         coverImage: null,
+        video: {
+          src: '/projects/jurisguard/demo.mp4#t=4',
+          poster: '/projects/jurisguard/poster.jpg',
+          caption: {
+            en: 'Screen recording of the running system. Waits are sped up or cut, and labelled in the video.',
+            de: 'Bildschirmaufnahme des laufenden Systems. Wartezeiten sind beschleunigt oder geschnitten und im Video gekennzeichnet.', // TODO(review DE)
+          },
+        },
         tier: 0,
         order: 0,
         featured: true,
@@ -858,7 +868,13 @@ export const PROFILE = {
 
 /* ───────────────────────────── Selectors ───────────────────────────── */
 
-export type ResolvedCaseStudy = Project & { metrics: string[]; credit?: string };
+export type StudyVideo = { src: string; poster: string; caption: string };
+
+export type ResolvedCaseStudy = Project & {
+  metrics: string[];
+  credit?: string;
+  video?: StudyVideo;
+};
 
 export function pick(value: L10n, locale: Locale): string {
   return value[locale];
@@ -890,6 +906,7 @@ export function resolveCaseStudy(study: CaseStudyData, locale: Locale): Resolved
     updated_at: '',
     metrics: study.metrics[locale],
     ...(study.credit ? { credit: study.credit[locale] } : {}),
+    ...(study.video ? { video: { ...study.video, caption: study.video.caption[locale] } } : {}),
   };
 }
 

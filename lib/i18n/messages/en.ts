@@ -50,6 +50,16 @@ export const en = {
     reference: 'Reference',
     readoutNote: 'Each bar is drawn to its own scale, printed beside it.',
   },
+  video: {
+    play: 'Play recording',
+    pause: 'Pause recording',
+    fullscreen: 'Watch full screen with sound',
+  },
+  field: {
+    caption:
+      'Embedding space of the legal corpus. The 8 chunks nearest your cursor light up, the way retrieval picks its top 8.',
+    aria: 'Interactive point cloud of document chunks',
+  },
   experience: {
     rolesAria: 'Roles',
     current: 'Current',
