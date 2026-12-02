@@ -26,22 +26,25 @@ export function Footer({ settings }: FooterProps) {
   ].filter((link): link is NonNullable<typeof link> => link !== null);
 
   return (
-    <footer className="border-t border-[var(--ds-border)]">
+    <footer className="instrument rounded-none shadow-none">
       <div className="page-container py-16 sm:py-24">
-        <p className="flex items-center gap-2.5 font-mono text-xs text-on-surface-variant">
-          <span className="size-1.5 rounded-full bg-primary" aria-hidden="true" />
+        <p className="type-label flex items-center gap-2.5 text-[0.875rem]">
+          <span className="relative flex size-2" aria-hidden="true">
+            <span className="absolute inline-flex size-full rounded-full bg-primary opacity-60 motion-safe:animate-ping" />
+            <span className="relative inline-flex size-2 rounded-full bg-primary" />
+          </span>
           {pick(PROFILE.now.label, locale)}
         </p>
         <RevealText
           as="p"
-          className="mt-5 max-w-[30ch] text-[clamp(1.5rem,3.4vw,2.5rem)] font-medium leading-[1.2] tracking-[-0.03em] text-on-surface"
+          className="mt-6 max-w-[28ch] text-[clamp(1.625rem,3.6vw,2.75rem)] font-semibold leading-[1.14] tracking-[-0.02em] text-on-surface [font-stretch:108%] text-balance"
         >
           {pick(PROFILE.now.text, locale)}
         </RevealText>
       </div>
 
       <div className="border-t border-[var(--ds-border)] py-6">
-        <div className="page-container flex flex-col gap-4 text-sm text-on-surface-variant sm:flex-row sm:items-center sm:justify-between">
+        <div className="page-container type-label flex flex-col gap-4 text-[0.875rem] sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} {brandName}. {t('footer.builtWith')}
           </p>
