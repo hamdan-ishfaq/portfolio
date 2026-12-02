@@ -61,8 +61,8 @@
   --ds-radius-xl: 0.5rem;
   --ds-radius-2xl: 0.75rem;
 
-  --ds-container-max: 80rem;
-  --ds-gutter: clamp(1rem, 4vw, 2.5rem);
+  --ds-container-max: 105rem;
+  --ds-gutter: clamp(1rem, 4.5vw, 5rem);
   --ds-section-py: clamp(4rem, 8vw, 6.5rem);
   --ds-nav-h: 4rem;
 }
@@ -205,6 +205,44 @@ html:not(.dark) {
     opacity: 0.6;
     -webkit-mask-image: radial-gradient(110% 80% at 75% 0%, #000 25%, transparent 72%);
     mask-image: radial-gradient(110% 80% at 75% 0%, #000 25%, transparent 72%);
+  }
+
+  /* The hero's embedding cloud: feathered into the page, quieter behind text on small screens. */
+  .field-mask {
+    opacity: 0.55;
+    -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent);
+    mask-image: radial-gradient(closest-side, #000 62%, transparent);
+  }
+
+  @media (min-width: 1024px) {
+    .field-mask {
+      opacity: 1;
+    }
+  }
+
+  /* Reading progress: a signal hairline under the nav, driven by the scroll position alone. */
+  .scroll-progress {
+    position: absolute;
+    inset-inline: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--color-primary);
+    transform: scaleX(0);
+    transform-origin: left center;
+    pointer-events: none;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress {
+      animation: scroll-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+
+  @keyframes scroll-progress {
+    to {
+      transform: scaleX(1);
+    }
   }
 
   /* Masked lines produced by RevealText (SplitText). */
@@ -408,6 +446,38 @@ html:not(.dark) {
 @keyframes reveal-bar {
   from {
     transform: scaleX(0);
+  }
+}
+
+/* ─── Page transitions ─── */
+
+/* Route changes crossfade quickly; a study title morphs into the case-study heading. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 260ms;
+  animation-timing-function: var(--ds-ease-out);
+}
+
+::view-transition-group(.morph) {
+  animation-duration: 520ms;
+  animation-timing-function: var(--ds-ease-out);
+}
+
+::view-transition-image-pair(.morph) {
+  animation-name: via-blur;
+}
+
+@keyframes via-blur {
+  35% {
+    filter: blur(3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
 

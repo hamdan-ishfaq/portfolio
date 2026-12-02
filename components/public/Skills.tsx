@@ -33,7 +33,7 @@ export function Skills() {
             <h3 className="type-card-title text-[1.1875rem] lg:col-span-4">
               {pick(group.title, locale)}
             </h3>
-            <ul className="grid grid-cols-1 gap-x-8 gap-y-2 text-[0.9375rem] leading-snug text-on-surface-variant min-[420px]:grid-cols-2 lg:col-span-8 xl:grid-cols-3">
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-2 text-[0.9375rem] leading-snug text-on-surface-variant sm:gap-x-8 lg:col-span-8 xl:grid-cols-3">
               {group.items.map((item) => (
                 <li key={item} className="flex items-baseline gap-2.5">
                   <span

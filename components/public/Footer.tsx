@@ -2,6 +2,7 @@
 
 import type { GlobalSettings } from '@/types';
 import { RevealText } from '@/components/motion/RevealText';
+import { StretchName } from '@/components/motion/StretchName';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { getDisplayName, pick, PROFILE } from '@/lib/content/profile';
 
@@ -41,6 +42,10 @@ export function Footer({ settings }: FooterProps) {
         >
           {pick(PROFILE.now.text, locale)}
         </RevealText>
+        <StretchName
+          text={brandName}
+          className="mt-16 overflow-hidden text-[clamp(1.5rem,5.4vw,7.5rem)] leading-[0.9] tracking-[-0.02em] text-on-surface sm:mt-24"
+        />
       </div>
 
       <div className="border-t border-[var(--ds-border)] py-6">

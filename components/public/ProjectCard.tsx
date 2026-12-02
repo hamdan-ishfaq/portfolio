@@ -1,11 +1,12 @@
 'use client';
 
-import type { CSSProperties } from 'react';
+import { ViewTransition, type CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRightIcon, GithubLogoIcon } from '@phosphor-icons/react';
 import type { ResolvedCaseStudy } from '@/lib/content/profile';
 import { useLocale } from '@/components/providers/LocaleProvider';
+import { StudyVideo } from '@/components/public/StudyVideo';
 
 type StudyProps = { project: ResolvedCaseStudy };
 
@@ -83,21 +84,90 @@ export function splitMetric(metric: string) {
   return { label: metric.slice(0, at), text: metric.slice(at + 1).trim() };
 }
 
-/** Flagship study: thesis and links on the left, its measured results ruled on the right. */
+/** The study title, named so it morphs into the case-study heading on navigation. */
+export function StudyTitle({ project }: StudyProps) {
+  return (
+    <ViewTransition name={`study-title-${project.slug}`} share="morph">
+      <span className="inline-block">{project.title}</span>
+    </ViewTransition>
+  );
+}
+
+/** Ruled list of measured results: the label in the condensed face, the claim beside it. */
+function MetricList({ metrics, narrow }: { metrics: string[]; narrow?: boolean }) {
+  return (
+    <ul className="divide-y divide-[var(--ds-border)] border-y border-[var(--ds-border)]">
+      {metrics.map((metric, i) => {
+        const { label, text } = splitMetric(metric);
+        return (
+          <li
+            key={metric}
+            data-reveal="wipe"
+            style={{ '--reveal-end': `${50 + i * 10}%` } as CSSProperties}
+            className={`grid grid-cols-1 gap-1 py-4 sm:gap-6 ${
+              narrow ? 'sm:grid-cols-[9rem_1fr]' : 'sm:grid-cols-[11rem_1fr]'
+            }`}
+          >
+            {label ? <span className="type-label pt-0.5">{label}</span> : null}
+            <span
+              className={`text-[0.9375rem] leading-snug text-on-surface ${label ? '' : 'sm:col-span-2'}`}
+            >
+              {text}
+            </span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/**
+ * Flagship study. With a screen recording, the recording takes the wide column and
+ * the results sit under the thesis; without one, the results take that column.
+ */
 export function FeatureStudy({ project }: StudyProps) {
   const href = `/projects/${project.slug}`;
   const metrics = project.metrics.slice(0, 4);
+
+  if (project.video) {
+    return (
+      <article className="group relative grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="flex flex-col lg:col-span-5">
+          {project.is_ongoing ? <OngoingMark /> : null}
+          <h3 className="type-section text-[clamp(1.875rem,3.6vw,2.75rem)]">
+            <Link href={href} className="after:absolute after:inset-0 after:content-['']">
+              <StudyTitle project={project} />
+            </Link>
+          </h3>
+          <p className="mt-5 max-w-[52ch] text-[1.0625rem] leading-relaxed text-on-surface-variant text-pretty">
+            {project.short_description}
+          </p>
+          {metrics.length > 0 ? (
+            <div className="mt-8">
+              <MetricList metrics={metrics} narrow />
+            </div>
+          ) : null}
+          <div className="mt-8 space-y-6">
+            <Tags project={project} count={6} />
+            <StudyLinks project={project} />
+          </div>
+        </div>
+        <StudyVideo
+          video={project.video}
+          title={project.title}
+          className="relative z-10 self-start lg:sticky lg:top-[calc(var(--ds-nav-h)+1.5rem)] lg:col-span-7"
+        />
+      </article>
+    );
+  }
 
   return (
     <article className="group relative grid grid-cols-1 gap-10 lg:grid-cols-12">
       <div className="flex flex-col lg:col-span-6">
         {project.is_ongoing ? <OngoingMark /> : null}
         <h3 className="type-section text-[clamp(1.875rem,3.6vw,2.75rem)]">
-          <Link
-            href={href}
-            className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:rounded-lg focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-primary"
-          >
-            {project.title}
+          <Link href={href} className="after:absolute after:inset-0 after:content-['']">
+            <StudyTitle project={project} />
           </Link>
         </h3>
         <p className="mt-5 max-w-[52ch] text-[1.0625rem] leading-relaxed text-on-surface-variant text-pretty">
@@ -113,26 +183,9 @@ export function FeatureStudy({ project }: StudyProps) {
       </div>
 
       {metrics.length > 0 ? (
-        <ul className="divide-y divide-[var(--ds-border)] border-y border-[var(--ds-border)] lg:col-span-6">
-          {metrics.map((metric, i) => {
-            const { label, text } = splitMetric(metric);
-            return (
-              <li
-                key={metric}
-                data-reveal="wipe"
-                style={{ '--reveal-end': `${50 + i * 10}%` } as CSSProperties}
-                className="grid grid-cols-1 gap-1 py-4 sm:grid-cols-[11rem_1fr] sm:gap-6"
-              >
-                {label ? <span className="type-label pt-0.5">{label}</span> : null}
-                <span
-                  className={`text-[0.9375rem] leading-snug text-on-surface ${label ? '' : 'sm:col-span-2'}`}
-                >
-                  {text}
-                </span>
-              </li>
-            );
-          })}
-        </ul>
+        <div className="lg:col-span-6">
+          <MetricList metrics={metrics} />
+        </div>
       ) : null}
     </article>
   );
@@ -159,7 +212,7 @@ export function MediaStudy({ project }: StudyProps) {
         {project.is_ongoing ? <OngoingMark /> : null}
         <h3 className="type-card-title text-[clamp(1.5rem,2.6vw,2rem)]">
           <Link href={href} className="after:absolute after:inset-0 after:content-['']">
-            {project.title}
+            <StudyTitle project={project} />
           </Link>
         </h3>
         <p className="mt-4 text-[1rem] leading-relaxed text-on-surface-variant text-pretty">
@@ -184,7 +237,7 @@ export function StudyRow({ project }: StudyProps) {
         {project.is_ongoing ? <OngoingMark /> : null}
         <h3 className="type-card-title text-[1.375rem]">
           <Link href={href} className="after:absolute after:inset-0 after:content-['']">
-            {project.title}
+            <StudyTitle project={project} />
           </Link>
         </h3>
       </div>

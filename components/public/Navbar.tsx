@@ -84,6 +84,7 @@ export function Navbar({ settings }: NavbarProps) {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-[var(--ds-border)] bg-[var(--ds-nav-bg)] backdrop-blur-md supports-[padding:max(0px)]:pt-[env(safe-area-inset-top)]">
+      <span className="scroll-progress" aria-hidden="true" />
       <nav
         className="page-container flex h-16 items-center justify-between gap-4"
         aria-label={t('a11y.mainNav')}
