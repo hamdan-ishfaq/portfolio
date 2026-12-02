@@ -1,6 +1,7 @@
 'use client';
 
-import type { CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import {
   ArrowDownIcon,
@@ -13,6 +14,36 @@ import { CountUp } from '@/components/motion/CountUp';
 import { Magnetic } from '@/components/motion/Magnetic';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { getDisplayName, pick, PROFILE } from '@/lib/content/profile';
+
+const RetrievalField = dynamic(() => import('./RetrievalField'), { ssr: false });
+
+/** Mount the WebGL field only once the page is idle, so it never competes with first paint. */
+function useIdle() {
+  const [idle, setIdle] = useState(false);
+  useEffect(() => {
+    const done = () => setIdle(true);
+    if ('requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(done, { timeout: 2500 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = setTimeout(done, 1200);
+    return () => clearTimeout(id);
+  }, []);
+  return idle;
+}
+
+/** Fine pointer and a wide screen: the field takes the cursor as its query. */
+function useInteractiveField() {
+  const [interactive, setInteractive] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia('(min-width: 1024px) and (pointer: fine)');
+    const sync = () => setInteractive(query.matches);
+    sync();
+    query.addEventListener('change', sync);
+    return () => query.removeEventListener('change', sync);
+  }, []);
+  return interactive;
+}
 
 type HeroProps = {
   settings: GlobalSettings | null;
@@ -71,6 +102,8 @@ export function Hero({ settings }: HeroProps) {
   const contactEmail = settings?.email?.trim();
   const { eyebrow, statement, evidence } = PROFILE.hero;
   const nameWords = displayName.split(/\s+/);
+  const idle = useIdle();
+  const interactive = useInteractiveField();
 
   return (
     <section
@@ -78,6 +111,17 @@ export function Hero({ settings }: HeroProps) {
       className="relative isolate scroll-mt-16 overflow-hidden pt-[calc(var(--ds-nav-h)+2.5rem)] pb-16 sm:pt-[calc(var(--ds-nav-h)+4.5rem)] lg:pb-24"
     >
       <div className="graticule" aria-hidden="true" />
+
+      <div
+        className="field-mask absolute inset-x-0 top-[var(--ds-nav-h)] -z-10 h-[26rem] sm:h-[30rem] lg:left-auto lg:h-[29rem] lg:w-[56%]"
+        role="img"
+        aria-label={t('field.aria')}
+      >
+        {idle ? <RetrievalField interactive={interactive} /> : null}
+      </div>
+      <p className="type-label absolute top-[calc(var(--ds-nav-h)+1.5rem)] right-[var(--ds-gutter)] -z-10 hidden max-w-[34ch] text-right lg:block">
+        {t('field.caption')}
+      </p>
 
       <div className="page-container">
         <p
