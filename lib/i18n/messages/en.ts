@@ -46,6 +46,9 @@ export const en = {
   hero: {
     seeWork: 'View work',
     evidenceAria: 'Benchmark results for JurisGuard V2',
+    measured: 'Measured',
+    reference: 'Reference',
+    readoutNote: 'Each bar is drawn to its own scale, printed beside it.',
   },
   experience: {
     rolesAria: 'Roles',

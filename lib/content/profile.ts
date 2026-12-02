@@ -117,11 +117,13 @@ export const PROFILE = {
             de: 'Erkennung fehlender Klauseln über 100 echte Verträge', // TODO(review DE)
           },
           compare: { en: 'vs 62% for one LLM call', de: 'gegenüber 62 % mit einem LLM-Aufruf' }, // TODO(review DE)
+          meter: { value: 83.5, reference: 62, max: 100, better: 'higher' },
         },
         {
           value: { en: '48.5%', de: '48,5 %' },
           label: { en: 'Recall@8 on LegalBench-RAG', de: 'Recall@8 auf LegalBench-RAG' },
           compare: { en: '13 points above baseline', de: '13 Punkte über der Baseline' }, // TODO(review DE)
+          meter: { value: 48.5, reference: 35.5, max: 100, better: 'higher' },
         },
         {
           value: { en: '0.8%', de: '0,8 %' },
@@ -133,11 +135,13 @@ export const PROFILE = {
             en: 'vs 19.2% without the security layer',
             de: 'gegenüber 19,2 % ohne Sicherheitsschicht',
           }, // TODO(review DE)
+          meter: { value: 0.8, reference: 19.2, max: 25, better: 'lower' },
         },
         {
           value: { en: '8.5 s', de: '8,5 s' },
           label: { en: 'typical answer time, 50 questions', de: 'typische Antwortzeit, 50 Fragen' }, // TODO(review DE)
           compare: { en: '16.8 s at the slow end', de: '16,8 s im langsamen Bereich' }, // TODO(review DE)
+          meter: { value: 8.5, reference: 16.8, max: 20, better: 'range' },
         },
       ],
     },

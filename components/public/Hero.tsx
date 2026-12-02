@@ -1,10 +1,9 @@
 'use client';
 
-import { useRef, type PointerEvent } from 'react';
+import type { CSSProperties } from 'react';
 import Link from 'next/link';
-import { motion, useReducedMotion } from 'framer-motion';
 import {
-  ArrowRightIcon,
+  ArrowDownIcon,
   ArrowUpRightIcon,
   DownloadSimpleIcon,
   EnvelopeSimpleIcon,
@@ -19,183 +18,218 @@ type HeroProps = {
   settings: GlobalSettings | null;
 };
 
-const EASE = [0.16, 1, 0.3, 1] as const;
+type Meter = { value: number; reference: number; max: number; better: string };
+
+const pct = (n: number, max: number) => `${Math.min((n / max) * 100, 100)}%`;
+
+/** "0–100 %", "0–25 %", "0–20 s": the scale each bar is drawn against. */
+function scaleLabel(max: number, display: string) {
+  const unit = display.trim().endsWith('s') ? ' s' : '%';
+  return `0–${max}${unit}`;
+}
 
 /**
- * Split hero: identity and thesis on the left, real benchmark evidence on the right.
- * Text elements are capped at four (eyebrow, name, statement, CTAs).
+ * One measured result drawn against its reference: the solid bar is the measured
+ * value, the tick is the reference. For latency the bar runs from typical to the
+ * slow end instead.
+ */
+function MeterTrack({ meter, index }: { meter: Meter; index: number }) {
+  const delay = { '--d': `${0.55 + index * 0.12}s` } as CSSProperties;
+  const isRange = meter.better === 'range';
+
+  return (
+    <div className="relative h-2 rounded-full bg-[var(--ds-panel-raised)]" aria-hidden="true">
+      {isRange ? (
+        <span
+          className="meter-grow absolute inset-y-0 left-0 rounded-full bg-[color-mix(in_srgb,var(--ds-signal)_32%,transparent)]"
+          style={{ ...delay, width: pct(meter.reference, meter.max) }}
+        />
+      ) : null}
+      <span
+        className="meter-grow absolute inset-y-0 left-0 rounded-full bg-[var(--ds-signal)]"
+        style={{ ...delay, width: pct(meter.value, meter.max) }}
+      />
+      {isRange ? null : (
+        <span
+          className="absolute -inset-y-1.5 w-0.5 rounded-full bg-[var(--ds-panel-ink)]"
+          style={{ left: `calc(${pct(meter.reference, meter.max)} - 1px)` }}
+        />
+      )}
+    </div>
+  );
+}
+
+/**
+ * Full-width name set wide, then the thesis beside a readout of real benchmark
+ * results. Entrance motion is CSS-only, so the server render is the final frame.
  */
 export function Hero({ settings }: HeroProps) {
   const { locale, t } = useLocale();
-  const reduced = Boolean(useReducedMotion());
 
   const displayName = getDisplayName(settings?.display_name);
   const cvUrl = settings?.cv_file_url?.trim();
   const contactEmail = settings?.email?.trim();
   const { eyebrow, statement, evidence } = PROFILE.hero;
   const nameWords = displayName.split(/\s+/);
-  const field = useRef<HTMLDivElement>(null);
-
-  // Writes straight to the field layer's style: no React state, no re-render per move.
-  function onPointerMove(event: PointerEvent<HTMLElement>) {
-    const el = field.current;
-    if (!el || reduced || event.pointerType !== 'mouse') return;
-    const rect = el.getBoundingClientRect();
-    el.style.setProperty('--mx', `${event.clientX - rect.left}px`);
-    el.style.setProperty('--my', `${event.clientY - rect.top}px`);
-    el.style.setProperty('--field-on', '1');
-  }
-
-  function onPointerLeave() {
-    field.current?.style.setProperty('--field-on', '0');
-  }
-
-  const enter = (delay: number) => ({
-    initial: { opacity: 0, transform: 'translateY(14px)', filter: 'blur(6px)' },
-    animate: { opacity: 1, transform: 'translateY(0px)', filter: 'blur(0px)' },
-    transition: { duration: 0.9, delay, ease: EASE },
-  });
 
   return (
     <section
       id="home"
-      onPointerMove={onPointerMove}
-      onPointerLeave={onPointerLeave}
-      className="relative isolate scroll-mt-16 pt-[calc(var(--ds-nav-h)+3rem)] pb-12 sm:pt-[calc(var(--ds-nav-h)+4.5rem)] lg:pb-20"
+      className="relative isolate scroll-mt-16 overflow-hidden pt-[calc(var(--ds-nav-h)+2.5rem)] pb-16 sm:pt-[calc(var(--ds-nav-h)+4.5rem)] lg:pb-24"
     >
-      <div ref={field} className="hero-field" aria-hidden="true" />
-      <div className="page-container grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
-        <div className="lg:col-span-7">
-          <motion.p
-            className="flex items-center gap-2.5 font-mono text-xs text-on-surface-variant sm:text-[0.8125rem]"
-            {...enter(0)}
-          >
-            <span className="relative flex size-2" aria-hidden="true">
-              <span className="absolute inline-flex size-full motion-safe:animate-ping motion-reduce:hidden rounded-full bg-secondary opacity-60" />
-              <span className="relative inline-flex size-2 rounded-full bg-secondary" />
-            </span>
-            {pick(eyebrow, locale)}
-          </motion.p>
+      <div className="graticule" aria-hidden="true" />
 
-          <h1 className="type-hero mt-6 max-w-[14ch]" aria-label={displayName}>
-            {nameWords.map((word, i) => (
-              <span key={`${word}-${i}`} aria-hidden="true">
-                <span className="-mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-top">
-                  <motion.span
-                    className="inline-block"
-                    {...{
-                      initial: { transform: 'translateY(108%)' },
-                      animate: { transform: 'translateY(0%)' },
-                      transition: { duration: 1.15, delay: 0.08 + i * 0.09, ease: EASE },
-                    }}
-                  >
-                    {word}
-                  </motion.span>
+      <div className="page-container">
+        <p
+          className="hero-in type-label flex items-center gap-2.5 text-[0.875rem]"
+          style={{ '--d': '0s' } as CSSProperties}
+        >
+          <span className="relative flex size-2" aria-hidden="true">
+            <span className="absolute inline-flex size-full rounded-full bg-secondary opacity-60 motion-safe:animate-ping" />
+            <span className="relative inline-flex size-2 rounded-full bg-secondary" />
+          </span>
+          {pick(eyebrow, locale)}
+        </p>
+
+        <h1 className="type-hero mt-6 max-w-[16ch] sm:mt-8" aria-label={displayName}>
+          {nameWords.map((word, i) => (
+            <span key={`${word}-${i}`} aria-hidden="true">
+              <span className="-mb-[0.1em] inline-block overflow-hidden pb-[0.1em] align-top">
+                <span
+                  className="hero-word inline-block"
+                  style={{ '--d': `${0.06 + i * 0.08}s` } as CSSProperties}
+                >
+                  {word}
                 </span>
-                {i < nameWords.length - 1 ? ' ' : null}
               </span>
-            ))}
-          </h1>
+              {i < nameWords.length - 1 ? ' ' : null}
+            </span>
+          ))}
+        </h1>
 
-          <motion.p
-            className="mt-6 max-w-[46ch] text-lg leading-relaxed text-on-surface-variant sm:text-xl"
-            {...enter(0.38)}
-          >
-            {pick(statement, locale)}
-          </motion.p>
+        <div className="mt-12 grid grid-cols-1 gap-12 sm:mt-16 lg:grid-cols-12 lg:gap-10">
+          <div className="flex flex-col lg:col-span-5">
+            <p
+              className="hero-in max-w-[34ch] text-[1.25rem] leading-[1.5] text-on-surface text-pretty sm:text-[1.4375rem]"
+              style={{ '--d': '0.32s' } as CSSProperties}
+            >
+              {pick(statement, locale)}
+            </p>
 
-          <motion.div className="mt-10 flex flex-col gap-3 sm:flex-row" {...enter(0.5)}>
-            {cvUrl ? (
-              <Magnetic className="flex sm:inline-flex">
-                <a
-                  className="btn-primary inline-flex h-12 w-full items-center justify-center gap-2 rounded-md px-6 text-[0.9375rem] font-medium"
-                  href={cvUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <DownloadSimpleIcon size={18} weight="bold" />
-                  {t('common.downloadCv')}
-                </a>
-              </Magnetic>
-            ) : contactEmail ? (
-              <Magnetic className="flex sm:inline-flex">
-                <a
-                  className="btn-primary inline-flex h-12 w-full items-center justify-center gap-2 rounded-md px-6 text-[0.9375rem] font-medium"
-                  href={`mailto:${contactEmail}`}
-                >
-                  <EnvelopeSimpleIcon size={18} weight="bold" />
-                  {t('common.emailMe')}
-                </a>
-              </Magnetic>
-            ) : null}
-            <Magnetic className="flex sm:inline-flex">
+            <div
+              className="hero-in mt-10 flex flex-col gap-3 sm:flex-row"
+              style={{ '--d': '0.42s' } as CSSProperties}
+            >
+              {cvUrl ? (
+                <Magnetic className="flex sm:inline-flex">
+                  <a
+                    className="btn-primary inline-flex h-12 w-full items-center justify-center gap-2 rounded-md px-6 text-[0.9375rem] font-semibold"
+                    href={cvUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <DownloadSimpleIcon size={18} weight="bold" />
+                    {t('common.downloadCv')}
+                  </a>
+                </Magnetic>
+              ) : contactEmail ? (
+                <Magnetic className="flex sm:inline-flex">
+                  <a
+                    className="btn-primary inline-flex h-12 w-full items-center justify-center gap-2 rounded-md px-6 text-[0.9375rem] font-semibold"
+                    href={`mailto:${contactEmail}`}
+                  >
+                    <EnvelopeSimpleIcon size={18} weight="bold" />
+                    {t('common.emailMe')}
+                  </a>
+                </Magnetic>
+              ) : null}
               <a
-                className="btn-secondary group inline-flex h-12 w-full items-center justify-center gap-2 rounded-md px-6 text-[0.9375rem] font-medium"
+                className="btn-secondary group inline-flex h-12 w-full items-center justify-center gap-2 rounded-md px-6 text-[0.9375rem] font-semibold sm:w-auto"
                 href="#projects"
               >
                 {t('hero.seeWork')}
-                <ArrowRightIcon
-                  size={18}
-                  className="transition-transform duration-300 group-hover:translate-x-0.5"
+                <ArrowDownIcon
+                  size={17}
+                  className="transition-transform duration-300 ease-[var(--ds-ease-out)] group-hover:translate-y-0.5"
                 />
               </a>
-            </Magnetic>
-          </motion.div>
-        </div>
-
-        <motion.aside
-          className="lg:col-span-5"
-          aria-label={t('hero.evidenceAria')}
-          {...{
-            initial: { opacity: 0, y: 24 },
-            animate: { opacity: 1, y: 0 },
-            transition: { duration: 1.1, delay: 0.3, ease: EASE },
-          }}
-        >
-          <div className="panel overflow-hidden shadow-[var(--ds-shadow-md)]">
-            <div className="dot-field border-b border-[var(--ds-border)] px-5 py-5 sm:px-6">
-              <p className="font-mono text-xs text-primary">{evidence.title}</p>
-              <p className="mt-2 text-[0.9375rem] leading-snug text-on-surface">
-                {pick(evidence.caption, locale)}
-              </p>
             </div>
-
-            <dl className="grid grid-cols-2 gap-px bg-[var(--ds-border)]">
-              {evidence.figures.map((figure, i) => (
-                <motion.div
-                  key={figure.label.en}
-                  className="flex flex-col bg-surface px-5 py-5 sm:px-6 sm:py-6"
-                  {...{
-                    initial: { opacity: 0 },
-                    animate: { opacity: 1 },
-                    transition: { duration: 0.6, delay: 0.6 + i * 0.08, ease: EASE },
-                  }}
-                >
-                  <dd className="order-first font-mono text-[1.75rem] font-medium leading-none tracking-tight text-on-surface tabular-nums sm:text-[2rem]">
-                    <CountUp value={pick(figure.value, locale)} delay={0.65 + i * 0.08} />
-                  </dd>
-                  <dt className="mt-3 text-[0.8125rem] leading-snug text-on-surface">
-                    {pick(figure.label, locale)}
-                  </dt>
-                  <dd className="mt-1 text-xs leading-snug text-on-surface-variant">
-                    {pick(figure.compare, locale)}
-                  </dd>
-                </motion.div>
-              ))}
-            </dl>
-
-            <Link
-              href={`/projects/${evidence.slug}`}
-              className="group flex items-center justify-between border-t border-[var(--ds-border)] px-5 py-4 text-sm font-medium text-on-surface transition-colors hover:bg-[var(--ds-chip-bg)] sm:px-6"
-            >
-              {t('projects.viewCaseStudy')}
-              <ArrowUpRightIcon
-                size={16}
-                className="text-primary transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-              />
-            </Link>
           </div>
-        </motion.aside>
+
+          <aside
+            className="hero-in instrument lg:col-span-7"
+            style={{ '--d': '0.24s' } as CSSProperties}
+            aria-label={t('hero.evidenceAria')}
+          >
+            <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b border-[var(--ds-panel-rule)] px-5 py-5 sm:px-7">
+              <div className="min-w-0">
+                <p className="type-card-title text-[1.125rem] text-[var(--ds-signal)]">
+                  {evidence.title}
+                </p>
+                <p className="mt-1 max-w-[48ch] text-[0.9375rem] leading-snug text-[var(--ds-panel-ink-2)]">
+                  {pick(evidence.caption, locale)}
+                </p>
+              </div>
+              <ul className="type-label flex shrink-0 items-center gap-4 text-[var(--ds-panel-ink-2)]">
+                <li className="flex items-center gap-2">
+                  <span className="h-2 w-4 rounded-full bg-[var(--ds-signal)]" aria-hidden="true" />
+                  {t('hero.measured')}
+                </li>
+                <li className="flex items-center gap-2">
+                  <span
+                    className="h-3 w-0.5 rounded-full bg-[var(--ds-panel-ink)]"
+                    aria-hidden="true"
+                  />
+                  {t('hero.reference')}
+                </li>
+              </ul>
+            </header>
+
+            <ul className="divide-y divide-[var(--ds-panel-rule)]">
+              {evidence.figures.map((figure, i) => {
+                const value = pick(figure.value, locale);
+                return (
+                  <li
+                    key={figure.label.en}
+                    className="grid grid-cols-[5.75rem_1fr] gap-x-5 px-5 py-5 sm:grid-cols-[7.5rem_1fr_auto] sm:items-center sm:gap-x-6 sm:px-7"
+                  >
+                    <p className="type-figure row-span-2 text-[1.75rem] text-[var(--ds-panel-ink)] sm:row-span-1 sm:text-[2.125rem]">
+                      <CountUp value={value} delay={0.55 + i * 0.12} />
+                    </p>
+                    <div className="min-w-0">
+                      <p className="text-[0.9375rem] leading-snug text-[var(--ds-panel-ink)]">
+                        {pick(figure.label, locale)}
+                      </p>
+                      <p className="mt-0.5 text-[0.8125rem] leading-snug text-[var(--ds-panel-ink-2)]">
+                        {pick(figure.compare, locale)}
+                      </p>
+                      <div className="mt-3">
+                        <MeterTrack meter={figure.meter} index={i} />
+                      </div>
+                    </div>
+                    <p className="type-label col-start-2 mt-2 text-[var(--ds-panel-ink-2)] sm:col-start-3 sm:mt-0 sm:self-end sm:pb-[0.05rem]">
+                      {scaleLabel(figure.meter.max, figure.value.en)}
+                    </p>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--ds-panel-rule)] px-5 py-4 sm:px-7">
+              <p className="type-label text-[var(--ds-panel-ink-2)]">{t('hero.readoutNote')}</p>
+              <Link
+                href={`/projects/${evidence.slug}`}
+                className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--ds-panel-ink)]"
+              >
+                {t('projects.viewCaseStudy')}
+                <ArrowUpRightIcon
+                  size={16}
+                  className="text-[var(--ds-signal)] transition-transform duration-300 ease-[var(--ds-ease-out)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                />
+              </Link>
+            </footer>
+          </aside>
+        </div>
       </div>
     </section>
   );

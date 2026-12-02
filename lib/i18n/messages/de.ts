@@ -48,6 +48,9 @@ export const de: Messages = {
   hero: {
     seeWork: 'Projekte ansehen',
     evidenceAria: 'Benchmark-Ergebnisse für JurisGuard V2', // TODO(review DE)
+    measured: 'Gemessen', // TODO(review DE)
+    reference: 'Referenz', // TODO(review DE)
+    readoutNote: 'Jeder Balken hat seine eigene Skala, daneben angegeben.', // TODO(review DE)
   },
   experience: {
     rolesAria: 'Stationen',
