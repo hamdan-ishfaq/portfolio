@@ -1050,7 +1050,24 @@ body .search-dialog input.search-input:focus {
 
 /* ─── Solid fallbacks for the glass ─── */
 
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+/* More contrast keeps the glass but strengthens what is read: text, pane edges, rules. */
+@media (prefers-contrast: more) {
+  :root {
+    --color-on-surface-variant: oklch(0.9 0.02 250);
+    --glass-edge: oklch(0.9 0.03 250 / 0.5);
+    --ds-border: color-mix(in srgb, var(--color-on-surface) 26%, transparent);
+    --ds-border-strong: color-mix(in srgb, var(--color-on-surface) 50%, transparent);
+  }
+
+  html:not(.dark) {
+    --color-on-surface-variant: oklch(0.32 0.05 260);
+    --glass-edge: oklch(0.4 0.09 258 / 0.4);
+    --ds-border: color-mix(in srgb, var(--color-on-surface) 24%, transparent);
+    --ds-border-strong: color-mix(in srgb, var(--color-on-surface) 50%, transparent);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
   :root,
   html:not(.dark) {
     --glass-fill: var(--color-surface);
