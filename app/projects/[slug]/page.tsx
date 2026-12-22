@@ -150,6 +150,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <ProjectClientWrapper
+        settings={settings as GlobalSettings | null}
         project={project}
         devlogs={(devlogs as DevlogEntry[]) ?? []}
         comments={(comments as ProjectComment[]) ?? []}

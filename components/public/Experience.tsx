@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type CSSProperties } from 'react';
+import { useState } from 'react';
 import dynamic from 'next/dynamic';
 import { CubeIcon } from '@phosphor-icons/react';
 import { SectionHeader } from '@/components/public/SectionHeader';
@@ -25,7 +25,7 @@ function monthsBetween(start: string, end: string | null) {
 }
 
 /**
- * Every role open at once, newest first, on a single rail: dates and length on
+ * Every role open at once, newest first, on a single rail in one pane: dates and length on
  * the left, organisation, title and every bullet on the right. Nothing hides
  * behind a click, so a reader scanning tenure sees all of it in one pass.
  */
@@ -42,22 +42,21 @@ export function Experience() {
         lead={pick(PROFILE.experience.lead, locale)}
       />
 
-      <ol className="relative">
+      <ol className="glass glass-lit p-2 sm:p-3" data-reveal="glass">
         {roles.map((role, i) => {
           const months = monthsBetween(role.start_date, role.end_date);
           const isCurrent = role.end_date === null;
           return (
             <li
               key={role.id}
-              data-reveal="rise"
-              style={{ '--reveal-shift': '14px', '--reveal-end': '40%' } as CSSProperties}
-              className="group/role relative grid grid-cols-[1.25rem_1fr] gap-x-4 pb-12 last:pb-0 lg:grid-cols-[13rem_1.25rem_1fr] lg:gap-x-8"
+              id={`role-${role.id}`}
+              className="arrive group/role relative grid scroll-mt-32 grid-cols-[1.25rem_1fr] gap-x-4 rounded-2xl px-3 py-6 sm:px-6 lg:grid-cols-[11rem_1.25rem_1fr] lg:gap-x-8"
             >
               {/* Dates and length; on small screens they sit above the title. */}
               <div className="col-start-2 lg:col-start-1 lg:row-start-1 lg:pt-1 lg:text-right">
-                <p className="type-label text-[0.875rem]">{role.date_range}</p>
+                <p className="type-label">{role.date_range}</p>
                 {months ? (
-                  <p className="type-figure mt-1 text-[0.8125rem] text-primary">
+                  <p className="type-figure mt-1.5 text-[0.875rem] tracking-normal text-primary">
                     {t('experience.months', { n: months })}
                   </p>
                 ) : null}
@@ -72,11 +71,11 @@ export function Experience() {
                   className={`relative z-10 mt-1.5 size-3 rounded-full border-2 transition-transform duration-300 ease-[var(--ds-ease-out)] group-hover/role:scale-125 ${
                     isCurrent
                       ? 'border-primary bg-primary'
-                      : 'border-[var(--ds-border-strong)] bg-background'
+                      : 'border-[var(--ds-border-strong)] bg-surface'
                   }`}
                 />
                 {i < roles.length - 1 ? (
-                  <span className="absolute top-5 bottom-0 w-px bg-[var(--ds-border-strong)]" />
+                  <span className="absolute top-12 -bottom-6 w-px bg-[var(--ds-border-strong)]" />
                 ) : null}
               </div>
 
@@ -84,24 +83,21 @@ export function Experience() {
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                   <h3 className="type-card-title text-[1.375rem]">{role.organization}</h3>
                   {isCurrent ? (
-                    <span className="type-label inline-flex items-center gap-1.5 rounded-full border border-secondary/35 bg-secondary/10 px-2.5 py-0.5 text-[0.75rem] !text-secondary">
-                      <span className="size-1.5 rounded-full bg-secondary" aria-hidden="true" />
+                    <span className="inline-flex items-center rounded-full bg-secondary/12 px-2.5 py-0.5 text-[0.8125rem] font-medium text-secondary">
                       {t('experience.current')}
                     </span>
                   ) : null}
                 </div>
-                <p className="mt-1 text-[1rem] font-medium text-on-surface">
-                  {role.title}
-                  {role.location ? (
-                    <span className="font-normal text-on-surface-variant"> · {role.location}</span>
-                  ) : null}
-                </p>
+                <p className="mt-1 text-[1rem] font-medium text-on-surface">{role.title}</p>
+                {role.location ? (
+                  <p className="mt-0.5 text-[0.9375rem] text-on-surface-variant">{role.location}</p>
+                ) : null}
 
                 <ul className="mt-4 max-w-[78ch] space-y-2.5">
                   {role.description.map((bullet) => (
                     <li
                       key={bullet.slice(0, 40)}
-                      className="relative pl-5 text-[0.9375rem] leading-relaxed text-on-surface-variant text-pretty before:absolute before:left-0 before:top-[0.72em] before:h-px before:w-2.5 before:bg-primary"
+                      className="relative pl-5 text-[0.9375rem] leading-relaxed text-on-surface-variant text-pretty before:absolute before:left-0 before:top-[0.62em] before:size-1.5 before:rounded-full before:bg-primary/60"
                     >
                       {bullet}
                     </li>
@@ -112,7 +108,7 @@ export function Experience() {
                   <button
                     type="button"
                     onClick={() => setLabOpen(true)}
-                    className="btn-secondary mt-6 inline-flex h-10 items-center gap-2 rounded-md px-4 text-sm font-medium"
+                    className="btn-secondary mt-6 inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-medium"
                   >
                     <CubeIcon size={16} className="text-primary" />
                     {t('experience.openLab')}

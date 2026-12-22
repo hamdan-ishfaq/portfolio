@@ -43,6 +43,19 @@ export const en = {
     certifications: 'Credentials',
     contact: 'Contact',
   },
+  search: {
+    open: 'Search this site',
+    label: 'Search',
+    placeholder: 'Try "Airflow", "RAG" or "Power BI"',
+    results: 'Search results',
+    close: 'Close',
+    empty: 'Nothing mentions "{query}". Try a technology, a company or a project name.',
+    group: { action: 'Action', section: 'Section', role: 'Role', project: 'Project' },
+  },
+  skills: {
+    hint: 'Select a skill to see where I used it.',
+    usedIn: '{skill} was used in',
+  },
   hero: {
     seeWork: 'View work',
     evidenceAria: 'Benchmark results for JurisGuard V2',
@@ -80,6 +93,8 @@ export const en = {
     title: 'Hiring for data or AI engineering?',
     lead: 'Send a short note about the role, the team and the timeline. I reply to every message that is not spam, usually within 48 hours.',
     direct: 'Or reach me directly',
+    copyEmail: 'Copy email address',
+    emailCopied: 'Email address copied',
     name: 'Name',
     namePlaceholder: 'e.g. Jana Müller',
     email: 'Email',
@@ -101,6 +116,7 @@ export const en = {
   },
   footer: {
     builtWith: 'Built with Next.js and Supabase.',
+    top: 'Back to top',
   },
   connect: {
     open: 'Open quick contact',
@@ -112,7 +128,11 @@ export const en = {
     cv: 'Download CV',
   },
   projectPage: {
-    back: 'Back to Home',
+    back: 'All work',
+    next: 'Next case study',
+    results: 'Results',
+    stack: 'Stack',
+    getInTouch: 'Get in touch',
     requestDemo: 'Request Live Demo',
     liveDemo: 'Live Demo',
     overview: 'Overview',

@@ -1,14 +1,15 @@
 import type { Metadata, Viewport } from 'next';
 import { cookies } from 'next/headers';
-import { Martian_Mono, Mona_Sans } from 'next/font/google';
+import { Mona_Sans } from 'next/font/google';
 import { GeistMono } from 'geist/font/mono';
 import { Analytics } from '@vercel/analytics/react';
 import { ClientProviders } from '@/components/providers/ClientProviders';
+import { GlassLight } from '@/components/motion/GlassLight';
 import { SkipLink } from '@/components/ui/SkipLink';
 import { LOCALE_COOKIE, parseLocale, parseTheme, THEME_COOKIE } from '@/lib/preferences';
 import './globals.css';
 
-/** Mona Sans carries display, text and labels through its width axis; Martian Mono is for figures only. */
+/** One family for display, text, labels and figures, set apart by its weight and width axes. */
 const mona = Mona_Sans({
   subsets: ['latin', 'latin-ext'],
   axes: ['wdth'],
@@ -16,17 +17,10 @@ const mona = Mona_Sans({
   display: 'swap',
 });
 
-const martian = Martian_Mono({
-  subsets: ['latin'],
-  axes: ['wdth'],
-  variable: '--font-martian',
-  display: 'swap',
-});
-
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#fbfbfb' },
-    { media: '(prefers-color-scheme: dark)', color: '#0c1124' },
+    { media: '(prefers-color-scheme: light)', color: '#eff5fb' },
+    { media: '(prefers-color-scheme: dark)', color: '#0b1324' },
   ],
 };
 
@@ -68,7 +62,7 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
-      className={`${mona.variable} ${martian.variable} ${GeistMono.variable} scroll-smooth${isDark ? ' dark' : ''}`}
+      className={`${mona.variable} ${GeistMono.variable} scroll-smooth${isDark ? ' dark' : ''}`}
       suppressHydrationWarning
       data-scroll-behavior="smooth"
     >
@@ -80,6 +74,8 @@ export default async function RootLayout({
         />
       </head>
       <body className="ds-body min-h-screen flex flex-col" suppressHydrationWarning>
+        <div className="ambient" aria-hidden="true" />
+        <GlassLight />
         <ClientProviders initialLocale={locale}>
           <div className="site-content flex flex-col flex-1 min-h-screen">
             <SkipLink />

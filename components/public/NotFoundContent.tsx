@@ -13,13 +13,8 @@ export function NotFoundContent() {
         <div className="flex justify-center mb-2">
           <LanguageToggle />
         </div>
-        <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-surface-container-high border border-white/10 mx-auto">
-          <span className="material-symbols-outlined text-primary text-3xl">terminal</span>
-        </div>
         <div className="space-y-3">
-          <p className="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-[0.2em]">
-            {t('notFound.code')}
-          </p>
+          <p className="type-figure text-[4rem] text-primary">{t('notFound.code')}</p>
           <h1 className="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface">
             {t('notFound.title')}
           </h1>
@@ -28,11 +23,14 @@ export function NotFoundContent() {
           </p>
         </div>
         <div className="flex flex-wrap justify-center gap-3">
-          <Link className="btn-primary px-6 py-3 rounded-lg font-body-base font-semibold" href="/">
+          <Link
+            className="btn-primary px-6 py-3 rounded-full font-body-base font-semibold"
+            href="/"
+          >
             {t('common.backHome')}
           </Link>
           <Link
-            className="btn-secondary px-6 py-3 rounded-lg font-body-base font-semibold"
+            className="btn-secondary px-6 py-3 rounded-full font-body-base font-semibold"
             href="/#projects"
           >
             {t('common.viewProjects')}

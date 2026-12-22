@@ -1,6 +1,5 @@
 'use client';
 
-import type { CSSProperties } from 'react';
 import { FeatureStudy, MediaStudy, StudyRow } from './ProjectCard';
 import { SectionHeader } from '@/components/public/SectionHeader';
 import { useLocale } from '@/components/providers/LocaleProvider';
@@ -23,17 +22,11 @@ export function ProjectSections() {
   return (
     <section className="page-container section-block" id="projects">
       <SectionHeader
-        title={
-          <>
-            {section.titleBefore[locale]}{' '}
-            <em className="type-accent-serif">{section.titleAccent[locale]}</em>
-            {section.titleAfter[locale]}
-          </>
-        }
+        title={`${section.titleBefore[locale]} ${section.titleAccent[locale]}${section.titleAfter[locale]}`}
         lead={section.lead[locale]}
       />
 
-      <div className="space-y-20 sm:space-y-28">
+      <div className="space-y-5 sm:space-y-6">
         <FeatureStudy project={flagship} />
         {withMedia.map((study) => (
           <MediaStudy key={study.id} project={study} />
@@ -41,13 +34,12 @@ export function ProjectSections() {
       </div>
 
       {indexed.length > 0 ? (
-        <ul className="mt-20 divide-y divide-[var(--ds-border)] border-y border-[var(--ds-border)] sm:mt-28">
+        <ul
+          className="glass glass-lit mt-5 divide-y divide-[var(--ds-border)] px-6 py-2 sm:mt-6 sm:px-10"
+          data-reveal="glass"
+        >
           {indexed.map((study) => (
-            <li
-              key={study.id}
-              data-reveal="rise"
-              style={{ '--reveal-shift': '12px', '--reveal-end': '45%' } as CSSProperties}
-            >
+            <li key={study.id}>
               <StudyRow project={study} />
             </li>
           ))}

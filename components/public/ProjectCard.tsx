@@ -1,6 +1,6 @@
 'use client';
 
-import { ViewTransition, type CSSProperties } from 'react';
+import { ViewTransition } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRightIcon, GithubLogoIcon } from '@phosphor-icons/react';
@@ -67,7 +67,7 @@ function StudyLinks({ project }: StudyProps) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${project.title} on GitHub`}
-            className="flex size-8 items-center justify-center rounded-md text-on-surface-variant transition-colors hover:bg-[var(--ds-chip-bg)] hover:text-on-surface"
+            className="flex size-10 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-[var(--ds-chip-bg)] hover:text-on-surface"
           >
             <GithubLogoIcon size={18} />
           </a>
@@ -93,17 +93,15 @@ export function StudyTitle({ project }: StudyProps) {
   );
 }
 
-/** Ruled list of measured results: the label in the condensed face, the claim beside it. */
+/** Ruled list of measured results: the label, then the claim beside it. */
 function MetricList({ metrics, narrow }: { metrics: string[]; narrow?: boolean }) {
   return (
     <ul className="divide-y divide-[var(--ds-border)] border-y border-[var(--ds-border)]">
-      {metrics.map((metric, i) => {
+      {metrics.map((metric) => {
         const { label, text } = splitMetric(metric);
         return (
           <li
             key={metric}
-            data-reveal="wipe"
-            style={{ '--reveal-end': `${50 + i * 10}%` } as CSSProperties}
             className={`grid grid-cols-1 gap-1 py-4 sm:gap-6 ${
               narrow ? 'sm:grid-cols-[9rem_1fr]' : 'sm:grid-cols-[11rem_1fr]'
             }`}
@@ -131,10 +129,13 @@ export function FeatureStudy({ project }: StudyProps) {
 
   if (project.video) {
     return (
-      <article className="group relative grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+      <article
+        data-reveal="glass"
+        className="glass glass-lit group grid grid-cols-1 gap-8 p-5 sm:p-8 lg:grid-cols-12 lg:gap-10 lg:p-10"
+      >
         <div className="flex flex-col lg:col-span-5">
           {project.is_ongoing ? <OngoingMark /> : null}
-          <h3 className="type-section text-[clamp(1.875rem,3.6vw,2.75rem)]">
+          <h3 className="type-section text-[clamp(1.75rem,3vw,2.5rem)]">
             <Link href={href} className="after:absolute after:inset-0 after:content-['']">
               <StudyTitle project={project} />
             </Link>
@@ -155,17 +156,20 @@ export function FeatureStudy({ project }: StudyProps) {
         <StudyVideo
           video={project.video}
           title={project.title}
-          className="relative z-10 self-start lg:sticky lg:top-[calc(var(--ds-nav-h)+1.5rem)] lg:col-span-7"
+          className="relative z-10 self-start lg:col-span-7"
         />
       </article>
     );
   }
 
   return (
-    <article className="group relative grid grid-cols-1 gap-10 lg:grid-cols-12">
+    <article
+      data-reveal="glass"
+      className="glass glass-lit group grid grid-cols-1 gap-10 p-5 sm:p-8 lg:grid-cols-12 lg:p-10"
+    >
       <div className="flex flex-col lg:col-span-6">
         {project.is_ongoing ? <OngoingMark /> : null}
-        <h3 className="type-section text-[clamp(1.875rem,3.6vw,2.75rem)]">
+        <h3 className="type-section text-[clamp(1.75rem,3vw,2.5rem)]">
           <Link href={href} className="after:absolute after:inset-0 after:content-['']">
             <StudyTitle project={project} />
           </Link>
@@ -196,9 +200,12 @@ export function MediaStudy({ project }: StudyProps) {
   const href = `/projects/${project.slug}`;
 
   return (
-    <article className="group relative grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+    <article
+      data-reveal="glass"
+      className="glass glass-lit group grid grid-cols-1 gap-8 p-5 sm:p-8 lg:grid-cols-12 lg:gap-10 lg:p-10"
+    >
       {project.cover_image_url ? (
-        <div className="relative aspect-[16/10] overflow-hidden rounded-lg border border-[var(--ds-border)] bg-surface-container shadow-[var(--ds-shadow-md)] transition-transform duration-700 ease-[var(--ds-ease-out)] [transform:perspective(1400px)_rotateX(0deg)_rotateY(0deg)] motion-safe:group-hover:[transform:perspective(1400px)_rotateX(3deg)_rotateY(-5deg)_translateY(-4px)] lg:col-span-7">
+        <div className="relative aspect-[16/10] overflow-hidden rounded-lg border border-[var(--ds-border)] bg-surface-container transition-transform duration-700 ease-[var(--ds-ease-out)] [transform:perspective(1400px)_rotateX(0deg)_rotateY(0deg)] motion-safe:group-hover:[transform:perspective(1400px)_rotateX(3deg)_rotateY(-5deg)_translateY(-4px)] lg:col-span-7">
           <Image
             src={project.cover_image_url}
             alt={`${project.title}: dispatch ranking table from the running system`}
@@ -232,7 +239,7 @@ export function StudyRow({ project }: StudyProps) {
   const href = `/projects/${project.slug}`;
 
   return (
-    <article className="group relative isolate grid grid-cols-1 gap-x-10 gap-y-3 py-7 before:absolute before:inset-x-[-1rem] before:inset-y-0 before:-z-10 before:origin-left before:scale-x-[0.98] before:rounded-md before:bg-[var(--ds-chip-bg)] before:opacity-0 before:transition-[opacity,transform] before:duration-300 before:ease-[var(--ds-ease-out)] hover:before:scale-x-100 hover:before:opacity-100 lg:grid-cols-12 lg:items-baseline">
+    <article className="group relative isolate grid grid-cols-1 gap-x-10 gap-y-3 py-7 before:absolute before:inset-x-[-1rem] before:inset-y-0 before:-z-10 before:origin-left before:scale-x-[0.98] before:rounded-xl before:bg-[var(--ds-accent-muted)] before:opacity-0 before:transition-[opacity,transform] before:duration-300 before:ease-[var(--ds-ease-out)] hover:before:scale-x-100 hover:before:opacity-100 lg:grid-cols-12 lg:items-baseline">
       <div className="lg:col-span-4">
         {project.is_ongoing ? <OngoingMark /> : null}
         <h3 className="type-card-title text-[1.375rem]">
@@ -253,7 +260,7 @@ export function StudyRow({ project }: StudyProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${project.title} on GitHub`}
-              className="flex size-8 items-center justify-center rounded-md text-on-surface-variant transition-colors hover:bg-[var(--ds-chip-bg)] hover:text-on-surface"
+              className="flex size-10 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-[var(--ds-chip-bg)] hover:text-on-surface"
             >
               <GithubLogoIcon size={18} />
             </a>

@@ -5,7 +5,10 @@ import Link from 'next/link';
 import { useState, ViewTransition } from 'react';
 import {
   ArrowLeftIcon,
+  ArrowRightIcon,
   ArrowUpRightIcon,
+  DownloadSimpleIcon,
+  EnvelopeSimpleIcon,
   GithubLogoIcon,
   LinkedinLogoIcon,
   PlayCircleIcon,
@@ -22,15 +25,18 @@ import { parseLoomVideoId } from '@/lib/loom';
 import { formatDate } from '@/lib/format-date';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { LanguageToggle } from '@/components/ui/LanguageToggle';
+import { ThemeToggle } from '@/components/ui/ThemeToggle';
+import { SiteSearch } from '@/components/public/SiteSearch';
 import { splitMetric } from '@/components/public/ProjectCard';
 import { StudyVideo } from '@/components/public/StudyVideo';
-import type { StudyVideo as StudyVideoData } from '@/lib/content/profile';
-import type { Project, ProjectComment, DevlogEntry } from '@/types';
+import { getCaseStudies, type StudyVideo as StudyVideoData } from '@/lib/content/profile';
+import type { DevlogEntry, GlobalSettings, Project, ProjectComment } from '@/types';
 
 type ProjectClientWrapperProps = {
   project: Project;
   comments: ProjectComment[];
   devlogs: DevlogEntry[];
+  settings: GlobalSettings | null;
   /** False for static case studies that exist only as curated copy, not as CMS records. */
   canInteract?: boolean;
 };
@@ -45,9 +51,14 @@ export function ProjectClientWrapper({
   project,
   comments,
   devlogs,
+  settings,
   canInteract = false,
 }: ProjectClientWrapperProps) {
-  const { t } = useLocale();
+  const { locale, t } = useLocale();
+  const cvUrl = settings?.cv_file_url?.trim();
+  const studies = getCaseStudies(locale);
+  const position = studies.findIndex((study) => study.slug === project.slug);
+  const next = position >= 0 ? studies[(position + 1) % studies.length] : studies[0];
   const [demoModalOpen, setDemoModalOpen] = useState(false);
   const loomVideoId =
     parseLoomVideoId(project.loom_video_id_demo) ?? parseLoomVideoId(project.loom_video_id_arch);
@@ -83,7 +94,7 @@ export function ProjectClientWrapper({
         <MarkdownRenderer content={project.full_description} className="max-w-[68ch]" />
       </div>
       <aside className="lg:col-span-4">
-        <dl className="space-y-6 border-t border-[var(--ds-border-strong)] pt-5">
+        <dl className="glass space-y-6 p-6 sm:p-7">
           <div>
             <dt className="type-label">{t('projectPage.status')}</dt>
             <dd className="mt-1.5 text-[0.9375rem] capitalize text-on-surface">
@@ -98,7 +109,7 @@ export function ProjectClientWrapper({
           ) : null}
           {(project.tech_stack || []).length > 0 ? (
             <div>
-              <dt className="type-label">Stack</dt>
+              <dt className="type-label">{t('projectPage.stack')}</dt>
               <dd className="mt-2.5">
                 <ul className="flex flex-wrap gap-1.5">
                   {(project.tech_stack || []).map((tech) => (
@@ -166,24 +177,50 @@ export function ProjectClientWrapper({
 
   return (
     <div className="public-page">
-      <nav className="public-page-nav">
-        <div className="page-container flex h-16 items-center justify-between gap-3">
-          <Link
-            href="/#projects"
-            className="group inline-flex items-center gap-2 text-sm text-on-surface-variant transition-colors hover:text-on-surface"
+      <header className="fixed inset-x-0 top-0 z-50 pt-[max(0.75rem,env(safe-area-inset-top))]">
+        <span className="nav-fade" aria-hidden="true" />
+        <span className="scroll-progress" aria-hidden="true" />
+        <div className="page-container">
+          <nav
+            className="glass glass-bar flex h-14 items-center justify-between gap-3 rounded-full pr-2 pl-5"
+            aria-label={t('a11y.mainNav')}
           >
-            <ArrowLeftIcon
-              size={16}
-              className="transition-transform group-hover:-translate-x-0.5"
-            />
-            {t('projectPage.back')}
-          </Link>
-          <LanguageToggle />
+            <Link
+              href="/#projects"
+              className="group inline-flex items-center gap-2 text-[0.9375rem] font-semibold whitespace-nowrap text-on-surface"
+            >
+              <ArrowLeftIcon
+                size={16}
+                className="transition-transform group-hover:-translate-x-0.5"
+              />
+              {t('projectPage.back')}
+            </Link>
+            <div className="flex items-center gap-0.5 sm:gap-1">
+              <SiteSearch settings={settings} />
+              <div className="hidden sm:block">
+                <LanguageToggle />
+              </div>
+              <ThemeToggle />
+              {cvUrl ? (
+                <a
+                  href={cvUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={t('common.downloadCv')}
+                  className="btn-primary inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold"
+                >
+                  <DownloadSimpleIcon size={16} weight="bold" />
+                  <span className="sm:hidden">{t('common.cv')}</span>
+                  <span className="hidden sm:inline">{t('common.downloadCv')}</span>
+                </a>
+              ) : null}
+            </div>
+          </nav>
         </div>
-      </nav>
+      </header>
 
-      <main id="main-content" className="flex-1 pb-24">
-        <header className="page-container pt-14 sm:pt-20">
+      <main id="main-content" className="flex-1 pb-12">
+        <header className="page-container pt-[calc(var(--ds-nav-h)+2.5rem)] sm:pt-[calc(var(--ds-nav-h)+4rem)]">
           <FadeIn immediate>
             {project.is_ongoing ? (
               <p className="type-label mb-4 flex items-center gap-2 text-secondary">
@@ -191,7 +228,7 @@ export function ProjectClientWrapper({
                 {t('projects.inProgress')}
               </p>
             ) : null}
-            <h1 className="type-hero max-w-[18ch] text-[clamp(2.25rem,5vw,3.75rem)]">
+            <h1 className="type-hero max-w-[18ch] text-[clamp(2.25rem,4.6vw,4rem)]">
               <ViewTransition name={`study-title-${project.slug}`} share="morph">
                 <span className="inline-block">{project.title}</span>
               </ViewTransition>
@@ -204,7 +241,7 @@ export function ProjectClientWrapper({
                   <button
                     type="button"
                     onClick={() => setDemoModalOpen(true)}
-                    className="btn-primary inline-flex h-11 items-center gap-2 rounded-md px-5 text-sm font-medium"
+                    className="btn-primary inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold"
                   >
                     <PlayCircleIcon size={18} />
                     {t('projectPage.requestDemo')}
@@ -218,7 +255,7 @@ export function ProjectClientWrapper({
                     rel="noopener noreferrer"
                     className={`${
                       i === 0 && !canInteract ? 'btn-primary' : 'btn-secondary'
-                    } inline-flex h-11 items-center gap-2 rounded-md px-5 text-sm font-medium`}
+                    } inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold`}
                   >
                     <Icon size={17} />
                     {label}
@@ -230,20 +267,22 @@ export function ProjectClientWrapper({
         </header>
 
         {metrics.length > 0 ? (
-          <section className="page-container mt-14" aria-label="Results">
-            <FadeIn>
-              <ul className="instrument grid grid-cols-1 gap-px overflow-hidden bg-[var(--ds-panel-rule)] md:grid-cols-2">
+          <section className="page-container mt-14" aria-label={t('projectPage.results')}>
+            <FadeIn immediate>
+              <ul className="glass glass-lit grid grid-cols-1 gap-x-12 px-6 py-2 sm:px-10 md:grid-cols-2">
                 {metrics.map((metric) => {
                   const { label, text } = splitMetric(metric);
                   return (
                     <li
                       key={metric}
-                      className="bg-[var(--ds-panel)] px-6 py-5 sm:px-7 sm:py-6 md:[&:last-child:nth-child(odd)]:col-span-2"
+                      className="border-t border-[var(--ds-border)] py-5 first:border-t-0 md:[&:nth-child(2)]:border-t-0"
                     >
                       {label ? (
-                        <span className="type-label block text-[var(--ds-signal)]">{label}</span>
+                        <span className="block text-[0.9375rem] font-semibold text-primary">
+                          {label}
+                        </span>
                       ) : null}
-                      <span className="mt-1.5 block text-[1rem] leading-snug text-[var(--ds-panel-ink)] text-pretty">
+                      <span className="mt-1 block text-[1.0625rem] leading-snug text-on-surface text-pretty">
                         {text}
                       </span>
                     </li>
@@ -282,6 +321,34 @@ export function ProjectClientWrapper({
         <section className="page-container mt-16">
           {tabs.length > 1 ? <Tabs defaultTab="overview" tabs={tabs} /> : overview}
         </section>
+
+        <nav
+          className="page-container mt-20 flex flex-col gap-4 sm:flex-row sm:items-stretch"
+          aria-label={t('projectPage.next')}
+        >
+          {next ? (
+            <Link
+              href={`/projects/${next.slug}`}
+              className="glass glass-lit group flex flex-1 items-center justify-between gap-6 p-6 sm:p-8"
+            >
+              <span className="min-w-0">
+                <span className="type-label block">{t('projectPage.next')}</span>
+                <span className="type-card-title mt-1.5 block">{next.title}</span>
+              </span>
+              <ArrowRightIcon
+                size={24}
+                className="shrink-0 text-primary transition-transform duration-300 ease-[var(--ds-ease-out)] group-hover:translate-x-1.5"
+              />
+            </Link>
+          ) : null}
+          <Link
+            href="/#contact"
+            className="btn-secondary inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl px-8 text-[0.9375rem] font-semibold"
+          >
+            <EnvelopeSimpleIcon size={18} />
+            {t('projectPage.getInTouch')}
+          </Link>
+        </nav>
       </main>
 
       {canInteract ? (

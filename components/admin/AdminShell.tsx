@@ -73,7 +73,7 @@ function SidebarBrand() {
       <div className="min-w-0">
         <p className="admin-sidebar__title">
           {t('admin.consoleBefore')}{' '}
-          <span className="type-accent-serif">{t('admin.consoleAccent')}</span>
+          <span className="text-primary">{t('admin.consoleAccent')}</span>
         </p>
         <p className="admin-sidebar__subtitle">{t('admin.subtitle')}</p>
       </div>
@@ -156,7 +156,7 @@ export function AdminShell({ children, pendingComments, unreadInbox }: AdminShel
           <div className="min-w-0">
             <p className="admin-sidebar__title truncate">
               {t('admin.consoleBefore')}{' '}
-              <span className="type-accent-serif">{t('admin.consoleAccent')}</span>
+              <span className="text-primary">{t('admin.consoleAccent')}</span>
             </p>
             <p className="admin-sidebar__subtitle">{t('admin.subtitle')}</p>
           </div>

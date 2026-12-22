@@ -43,7 +43,7 @@ export function Tabs({ tabs, defaultTab, className = '' }: TabsProps) {
       <div
         role="tablist"
         aria-label={t('a11y.tabs')}
-        className="ds-tabs flex border-b border-white/5 gap-1 overflow-x-auto no-scrollbar -mx-1 px-1"
+        className="ds-tabs flex border-b border-[var(--ds-border)] gap-1 overflow-x-auto no-scrollbar -mx-1 px-1"
       >
         {tabs.map((tab, i) => (
           <button
@@ -59,7 +59,7 @@ export function Tabs({ tabs, defaultTab, className = '' }: TabsProps) {
             className={`shrink-0 px-3 sm:px-4 py-3 text-sm font-medium transition-[color,border-color] duration-200 border-b-2 -mb-px focus-ring rounded-t-lg whitespace-nowrap ${
               activeId === tab.id
                 ? 'border-primary text-primary'
-                : 'border-transparent text-on-surface-variant hover:text-on-surface hover:border-white/20'
+                : 'border-transparent text-on-surface-variant hover:text-on-surface hover:border-[var(--ds-border-strong)]'
             }`}
           >
             {tab.label}

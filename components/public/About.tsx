@@ -15,11 +15,11 @@ export function About() {
 
   return (
     <section className="page-container section-block" id="about">
-      <div className="grid grid-cols-1 gap-x-10 gap-y-8 border-t border-[var(--ds-border-strong)] pt-6 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-x-10 gap-y-8 lg:grid-cols-12">
         <div className="lg:col-span-6">
           <h2 className="type-section">{pick(about.title, locale)}</h2>
           <FadeIn>
-            <p className="mt-10 max-w-[34ch] text-[1.375rem] leading-[1.45] font-medium text-on-surface text-pretty sm:text-[1.625rem]">
+            <p className="mt-8 max-w-[34ch] text-[1.375rem] leading-[1.45] font-medium text-on-surface text-pretty sm:text-[1.625rem]">
               {opening}
             </p>
           </FadeIn>
