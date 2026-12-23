@@ -1,18 +1,9 @@
-import { RevealText } from '@/components/motion/RevealText';
-
-type SectionHeaderProps = {
-  title: string;
-  lead?: string;
-  /** No space below, for a header that shares its line with something else. */
-  flush?: boolean;
-};
-
-/** A section opens with its title alone; the lines rise once as it scrolls in. */
-export function SectionHeader({ title, lead, flush = false }: SectionHeaderProps) {
+/** A section opens with its title, and one line where the title alone is not enough. */
+export function SectionHeader({ title, lead }: { title: string; lead?: string }) {
   return (
-    <header className={flush ? '' : 'mb-8 sm:mb-10'}>
-      <RevealText className="type-section">{title}</RevealText>
-      {lead ? <p className="type-lead mt-4">{lead}</p> : null}
+    <header className="mb-8 sm:mb-10">
+      <h2 className="type-section">{title}</h2>
+      {lead ? <p className="mt-2 text-pretty">{lead}</p> : null}
     </header>
   );
 }

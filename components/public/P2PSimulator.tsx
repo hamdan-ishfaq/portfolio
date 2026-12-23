@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useMemo, useState } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { useReducedMotion } from '@/lib/hooks/use-reduced-motion';
 import { Modal } from '@/components/ui/Modal';
 import { DepotWorld } from '@/components/public/DepotWorld';
 import { SimulationScene } from '@/components/public/SimulationScene';

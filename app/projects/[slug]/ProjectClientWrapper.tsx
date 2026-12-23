@@ -1,35 +1,22 @@
 'use client';
 
 import Link from 'next/link';
-import { useState, ViewTransition } from 'react';
-import {
-  ArrowLeftIcon,
-  ArrowRightIcon,
-  ArrowUpRightIcon,
-  DownloadSimpleIcon,
-  EnvelopeSimpleIcon,
-  GithubLogoIcon,
-  LinkedinLogoIcon,
-  PlayCircleIcon,
-} from '@phosphor-icons/react';
+import { useState, ViewTransition, type ReactNode } from 'react';
+import { ArrowLeftIcon } from '@phosphor-icons/react';
 import { MarkdownRenderer } from '@/components/ui/MarkdownRenderer';
 import { DevlogBadge } from '@/components/ui/Badge';
-import { Tabs } from '@/components/ui/Tabs';
 import { DemoRequestModal } from '@/components/public/DemoRequestModal';
 import { ProjectCommentForm } from '@/components/public/ProjectCommentForm';
 import { LoomVideo } from '@/components/public/LoomVideo';
-import { FadeIn } from '@/components/ui/FadeIn';
+import { Navbar } from '@/components/public/Navbar';
+import { ProjectLink } from '@/components/public/ProjectLink';
+import { StudyFigure } from '@/components/public/StudyFigure';
+import { StudyMedia } from '@/components/public/StudyMedia';
+import { useLocale } from '@/components/providers/LocaleProvider';
 import { ensureExternalUrl } from '@/lib/format-url';
 import { parseLoomVideoId } from '@/lib/loom';
 import { formatDate } from '@/lib/format-date';
-import { useLocale } from '@/components/providers/LocaleProvider';
-import { LanguageToggle } from '@/components/ui/LanguageToggle';
-import { ThemeToggle } from '@/components/ui/ThemeToggle';
-import { SiteSearch } from '@/components/public/SiteSearch';
-import { splitMetric } from '@/components/public/ProjectCard';
-import { EvidenceChart } from '@/components/public/EvidenceChart';
-import { StudyMedia } from '@/components/public/StudyMedia';
-import { getCaseStudies, pick, PROFILE } from '@/lib/content/profile';
+import { getCaseStudies } from '@/lib/content/profile';
 import type { DevlogEntry, GlobalSettings, Project, ProjectComment } from '@/types';
 
 type ProjectClientWrapperProps = {
@@ -41,10 +28,25 @@ type ProjectClientWrapperProps = {
   canInteract?: boolean;
 };
 
-/** Static case studies carry benchmark lines; CMS projects do not. */
-function getMetrics(project: Project): string[] {
-  const metrics = (project as Project & { metrics?: unknown }).metrics;
-  return Array.isArray(metrics) ? metrics.filter((m): m is string => typeof m === 'string') : [];
+/** Splits a write-up at its `## ` headings. Text before the first one has no heading. */
+function toSections(markdown: string) {
+  return markdown
+    .split(/^## /m)
+    .map((part, i) => {
+      if (i === 0) return { heading: '', body: part.trim() };
+      const end = part.indexOf('\n');
+      return { heading: part.slice(0, end).trim(), body: part.slice(end).trim() };
+    })
+    .filter((section) => section.body);
+}
+
+function Section({ heading, children }: { heading: string; children: ReactNode }) {
+  return (
+    <section className="entry">
+      {heading ? <h2 className="type-card-title">{heading}</h2> : <span />}
+      <div className="min-w-0 max-w-[46rem]">{children}</div>
+    </section>
+  );
 }
 
 export function ProjectClientWrapper({
@@ -55,308 +57,183 @@ export function ProjectClientWrapper({
   canInteract = false,
 }: ProjectClientWrapperProps) {
   const { locale, t } = useLocale();
-  const cvUrl = settings?.cv_file_url?.trim();
-  const studies = getCaseStudies(locale);
-  const position = studies.findIndex((study) => study.slug === project.slug);
-  const next = position >= 0 ? studies[(position + 1) % studies.length] : studies[0];
   const [demoModalOpen, setDemoModalOpen] = useState(false);
+  const studies = getCaseStudies(locale);
+  const position = studies.findIndex((item) => item.slug === project.slug);
+  const study = position >= 0 ? studies[position] : null;
+  const next = studies[(position + 1) % studies.length];
   const loomVideoId =
     parseLoomVideoId(project.loom_video_id_demo) ?? parseLoomVideoId(project.loom_video_id_arch);
-  const metrics = getMetrics(project);
-  const study = position >= 0 ? studies[position] : null;
-  const media = { ...project, video: study?.video, stage: study?.stage };
-  const hasMedia = Boolean(media.video || media.stage || media.cover_image_url);
-  const limits = PROFILE.notes.items.filter((note) => note.slug === project.slug);
+  const email = settings?.email?.trim();
+  const tools = (project.tech_stack ?? []).map((tech) => tech.tag).join(', ');
 
   const links = [
-    project.live_demo_url
-      ? { label: t('projectPage.liveDemo'), href: project.live_demo_url, icon: ArrowUpRightIcon }
-      : null,
-    project.github_repo
-      ? { label: t('common.github'), href: project.github_repo, icon: GithubLogoIcon }
-      : null,
-    project.linkedin_url
-      ? { label: t('common.linkedin'), href: project.linkedin_url, icon: LinkedinLogoIcon }
-      : null,
+    project.live_demo_url ? { label: t('projects.liveDemo'), href: project.live_demo_url } : null,
+    project.github_repo ? { label: t('projects.code'), href: project.github_repo } : null,
+    project.linkedin_url ? { label: t('common.linkedin'), href: project.linkedin_url } : null,
   ].filter((link): link is NonNullable<typeof link> => link !== null);
 
-  const timeline = [
-    project.project_start_date ? formatDate(project.project_start_date) : null,
-    project.is_ongoing
-      ? t('common.present')
-      : project.project_end_date
-        ? formatDate(project.project_end_date)
-        : null,
-  ]
-    .filter(Boolean)
-    .join(' - ');
-
-  const overview = (
-    <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
-      <div className="min-w-0 lg:col-span-8">
-        <MarkdownRenderer content={project.full_description} className="max-w-[68ch]" />
-      </div>
-      <aside className="lg:col-span-4">
-        <dl className="glass space-y-6 p-6 sm:p-7">
-          <div>
-            <dt className="type-label">{t('projectPage.status')}</dt>
-            <dd className="mt-1.5 text-[0.9375rem] capitalize text-on-surface">
-              {project.is_ongoing ? t('projects.inProgress') : project.project_status}
-            </dd>
-          </div>
-          {timeline ? (
-            <div>
-              <dt className="type-label">{t('projectPage.timeline')}</dt>
-              <dd className="mt-1.5 text-[0.9375rem] text-on-surface">{timeline}</dd>
-            </div>
-          ) : null}
-          {(project.tech_stack || []).length > 0 ? (
-            <div>
-              <dt className="type-label">{t('projectPage.stack')}</dt>
-              <dd className="mt-2.5">
-                <ul className="flex flex-wrap gap-1.5">
-                  {(project.tech_stack || []).map((tech) => (
-                    <li key={tech.tag} className="badge-pill">
-                      {tech.tag}
-                    </li>
-                  ))}
-                </ul>
-              </dd>
-            </div>
-          ) : null}
-        </dl>
-      </aside>
-    </div>
-  );
-
-  const devlog = (
-    <ol className="max-w-3xl space-y-8">
-      {devlogs.map((update) => (
-        <li key={update.id} className="border-l border-[var(--ds-border-strong)] pl-6">
-          <div className="flex flex-wrap items-center gap-3">
-            <DevlogBadge type={update.type} />
-            <span className="type-label">{formatDate(update.entry_date || update.created_at)}</span>
-          </div>
-          <h3 className="mt-3 text-base font-semibold text-on-surface">{update.title}</h3>
-          <MarkdownRenderer content={update.content} className="mt-2 text-on-surface-variant" />
-        </li>
-      ))}
-    </ol>
-  );
-
-  const discussion = (
-    <div className="max-w-3xl space-y-8">
-      <ProjectCommentForm projectId={project.id} />
-      {comments.length === 0 ? (
-        <p className="text-on-surface-variant">{t('projectPage.noComments')}</p>
-      ) : (
-        <ul className="divide-y divide-[var(--ds-border)] border-y border-[var(--ds-border)]">
-          {comments.map((comment) => (
-            <li key={comment.id} className="py-5">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <span className="text-sm font-medium text-on-surface">{comment.author_name}</span>
-                <span className="type-label">{formatDate(comment.created_at)}</span>
-              </div>
-              <p className="mt-2 break-words text-[0.9375rem] text-on-surface-variant">
-                {comment.content}
-              </p>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
-
-  // Tabs only earn their place when there is more than the write-up to show.
-  const tabs = [
-    { id: 'overview', label: t('projectPage.overview'), content: overview },
-    ...(devlogs.length > 0
-      ? [{ id: 'devlog', label: t('projectPage.devlog'), content: devlog }]
-      : []),
-    ...(canInteract
-      ? [{ id: 'discussion', label: t('projectPage.discussion'), content: discussion }]
-      : []),
-  ];
-
   return (
-    <div className="public-page">
-      <header className="site-header on-green sticky top-0 z-50 pt-[env(safe-area-inset-top)]">
-        <div className="page-container">
-          <nav
-            className="flex h-16 items-center justify-between gap-3"
-            aria-label={t('a11y.mainNav')}
-          >
-            <Link
-              href="/#projects"
-              className="group inline-flex items-center gap-2 font-semibold whitespace-nowrap text-on-surface"
-            >
-              <ArrowLeftIcon
-                size={16}
-                className="transition-transform group-hover:-translate-x-0.5"
-              />
-              {t('projectPage.back')}
-            </Link>
-            <div className="flex items-center gap-0.5 sm:gap-1">
-              <SiteSearch settings={settings} />
-              <div className="hidden sm:block">
-                <LanguageToggle />
-              </div>
-              <ThemeToggle />
-              {cvUrl ? (
-                <a
-                  href={cvUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={t('common.downloadCv')}
-                  className="btn-primary ml-1 inline-flex h-10 items-center gap-2 rounded-lg px-4 text-[0.9375rem] font-semibold"
-                >
-                  <DownloadSimpleIcon size={16} weight="bold" />
-                  <span className="sm:hidden">{t('common.cv')}</span>
-                  <span className="hidden sm:inline">{t('common.downloadCv')}</span>
-                </a>
-              ) : null}
-            </div>
-          </nav>
-        </div>
-      </header>
+    <>
+      <Navbar settings={settings} />
 
       <ViewTransition enter="page-in" exit="page-out" default="none">
-        <main id="main-content" className="flex-1 pb-12">
-          <header className="page-container pt-10 sm:pt-16">
-            <FadeIn immediate>
-              {project.is_ongoing ? (
-                <p className="type-label mb-4 flex items-center gap-2 text-secondary">
-                  <span className="size-1.5 rounded-full bg-secondary" aria-hidden="true" />
-                  {t('projects.inProgress')}
-                </p>
-              ) : null}
-              <h1 className="type-hero max-w-[18ch] text-[clamp(2.25rem,4.6vw,4rem)]">
-                <ViewTransition name={`study-title-${project.slug}`} share="morph" default="none">
-                  <span className="inline-block">{project.title}</span>
-                </ViewTransition>
-              </h1>
-              <p className="type-lead mt-6 max-w-[64ch]">{project.short_description}</p>
-
-              {links.length > 0 || canInteract ? (
-                <div className="mt-8 flex flex-wrap gap-3">
-                  {canInteract ? (
-                    <button
-                      type="button"
-                      onClick={() => setDemoModalOpen(true)}
-                      className="btn-primary btn"
-                    >
-                      <PlayCircleIcon size={18} />
-                      {t('projectPage.requestDemo')}
-                    </button>
-                  ) : null}
-                  {links.map(({ label, href, icon: Icon }, i) => (
-                    <a
-                      key={href}
-                      href={ensureExternalUrl(href)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`${i === 0 && !canInteract ? 'btn-primary' : 'btn-secondary'} btn`}
-                    >
-                      <Icon size={17} />
-                      {label}
-                    </a>
-                  ))}
-                </div>
-              ) : null}
-            </FadeIn>
+        <main id="main-content" className="flex-1">
+          <header className="page-container pt-5 sm:pt-7">
+            <Link
+              href={study ? `/#project-${project.slug}` : '/#projects'}
+              className="text-link gap-2"
+            >
+              <ArrowLeftIcon size={18} weight="bold" aria-hidden="true" />
+              {t('projectPage.back')}
+            </Link>
+            <h1 className="type-hero mt-4">{project.title}</h1>
+            <div className="mt-6 grid gap-x-16 gap-y-7 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+              <div>
+                <p className="type-claim max-w-[31em]">{project.short_description}</p>
+                {links.length > 0 || canInteract ? (
+                  <div className="mt-5 flex flex-wrap items-center gap-x-7 gap-y-2">
+                    {links.map(({ label, href }, i) => (
+                      <a
+                        key={href}
+                        href={ensureExternalUrl(href)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={i === 0 ? 'btn-primary btn' : 'text-link'}
+                      >
+                        {label}
+                      </a>
+                    ))}
+                    {canInteract ? (
+                      <button
+                        type="button"
+                        onClick={() => setDemoModalOpen(true)}
+                        className="text-link cursor-pointer"
+                      >
+                        {t('projectPage.requestDemo')}
+                      </button>
+                    ) : null}
+                  </div>
+                ) : null}
+              </div>
+              <div className="space-y-3 lg:pt-1">
+                {study ? <p className="text-pretty">{study.standing}</p> : null}
+                {tools ? (
+                  <p className="text-pretty">
+                    <span className="font-bold">{t('projectPage.stack')}</span> {tools}
+                  </p>
+                ) : null}
+              </div>
+            </div>
           </header>
 
-          {loomVideoId ? (
-            <section className="page-container mt-12">
-              <LoomVideo videoId={loomVideoId} title={`${project.title} demo`} />
-            </section>
-          ) : hasMedia ? (
-            <section className="page-container mt-12">
-              <div className="glass overflow-hidden">
-                <StudyMedia project={media} preload />
+          {study?.figure ? (
+            <div
+              className={`mt-12 sm:mt-14 ${study.figure === 'clauses' ? 'on-marker py-10 sm:py-14' : ''}`}
+            >
+              <div className="page-container">
+                <StudyFigure slug={study.slug} figure={study.figure} />
+                {study.proof.length > 0 ? (
+                  <p className="mt-6 flex flex-wrap items-center gap-x-7">
+                    <span>{t('projectPage.proof')}</span>
+                    {study.proof.map(({ label, href }) => (
+                      <a
+                        key={href}
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-link"
+                      >
+                        {label}
+                      </a>
+                    ))}
+                  </p>
+                ) : null}
               </div>
-            </section>
+            </div>
           ) : null}
 
-          {metrics.length > 0 ? (
-            <section className="page-container mt-14" aria-label={t('projectPage.results')}>
-              <FadeIn immediate>
-                {project.slug === PROFILE.hero.evidence.slug ? (
-                  <EvidenceChart />
+          <div className="page-container mt-14 space-y-12 sm:mt-20 sm:space-y-14">
+            {toSections(project.full_description).map(({ heading, body }) => (
+              <Section key={heading || body.slice(0, 40)} heading={heading}>
+                <MarkdownRenderer content={body} />
+              </Section>
+            ))}
+
+            {loomVideoId || study?.video || project.cover_image_url ? (
+              <section className="entry">
+                <h2 className="type-card-title">{t('projectPage.recording')}</h2>
+                <div className="min-w-0 lg:col-span-2">
+                  {loomVideoId ? (
+                    <LoomVideo videoId={loomVideoId} title={`${project.title} demo`} />
+                  ) : (
+                    <StudyMedia project={{ ...project, video: study?.video }} />
+                  )}
+                </div>
+              </section>
+            ) : null}
+
+            {devlogs.length > 0 ? (
+              <Section heading={t('projectPage.devlog')}>
+                <ol className="space-y-8">
+                  {devlogs.map((update) => (
+                    <li key={update.id}>
+                      <p className="flex flex-wrap items-center gap-3">
+                        <DevlogBadge type={update.type} />
+                        <span className="type-label">
+                          {formatDate(update.entry_date || update.created_at)}
+                        </span>
+                      </p>
+                      <h3 className="mt-2 font-bold">{update.title}</h3>
+                      <MarkdownRenderer content={update.content} className="mt-1" />
+                    </li>
+                  ))}
+                </ol>
+              </Section>
+            ) : null}
+
+            {canInteract ? (
+              <Section heading={t('projectPage.discussion')}>
+                {comments.length === 0 ? (
+                  <p>{t('projectPage.noComments')}</p>
                 ) : (
-                  <ul className="glass grid grid-cols-1 gap-x-12 px-6 py-2 sm:px-10 md:grid-cols-2">
-                    {metrics.map((metric) => {
-                      const { label, text } = splitMetric(metric);
-                      return (
-                        <li
-                          key={metric}
-                          className="border-t border-[var(--ds-border)] py-5 first:border-t-0 md:[&:nth-child(2)]:border-t-0"
-                        >
-                          {label ? (
-                            <span className="block text-[0.9375rem] font-semibold text-primary">
-                              {label}
-                            </span>
-                          ) : null}
-                          <span className="mt-1 block text-[1.0625rem] leading-snug text-on-surface text-pretty">
-                            {text}
-                          </span>
-                        </li>
-                      );
-                    })}
+                  <ul className="space-y-6">
+                    {comments.map((comment) => (
+                      <li key={comment.id}>
+                        <p>
+                          <span className="font-bold">{comment.author_name}</span>{' '}
+                          <span className="type-label">{formatDate(comment.created_at)}</span>
+                        </p>
+                        <p className="mt-1 break-words">{comment.content}</p>
+                      </li>
+                    ))}
                   </ul>
                 )}
-              </FadeIn>
-            </section>
-          ) : null}
-
-          <section className="page-container mt-16">
-            {tabs.length > 1 ? <Tabs defaultTab="overview" tabs={tabs} /> : overview}
-          </section>
-
-          {limits.length > 0 ? (
-            <section className="page-container mt-20">
-              <h2 className="type-section text-[clamp(1.75rem,3vw,2.5rem)]">
-                {t('projectPage.limits')}
-              </h2>
-              <ul className="mt-6 max-w-[62ch] space-y-5">
-                {limits.map((note) => (
-                  <li
-                    key={note.id}
-                    className="border-t border-[var(--ds-border-strong)] pt-5 text-[1.125rem] leading-[1.55] text-on-surface text-pretty"
-                  >
-                    {pick(note.text, locale)}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
-
-          <nav
-            className="page-container mt-20 flex flex-col gap-4 sm:flex-row sm:items-stretch"
-            aria-label={t('projectPage.next')}
-          >
-            {next ? (
-              <Link
-                href={`/projects/${next.slug}`}
-                className="glass group flex flex-1 items-center justify-between gap-6 p-6 sm:p-8"
-              >
-                <span className="min-w-0">
-                  <span className="type-label block">{t('projectPage.next')}</span>
-                  <span className="type-card-title mt-1.5 block">{next.title}</span>
-                </span>
-                <ArrowRightIcon
-                  size={24}
-                  className="shrink-0 text-primary transition-transform duration-300 ease-[var(--ds-ease-out)] group-hover:translate-x-1.5"
-                />
-              </Link>
+                <div className="mt-6">
+                  <ProjectCommentForm projectId={project.id} />
+                </div>
+              </Section>
             ) : null}
-            <Link
-              href="/#contact"
-              className="btn-secondary inline-flex min-h-14 items-center justify-center gap-2 rounded-lg px-8 text-[0.9375rem] font-semibold"
-            >
-              <EnvelopeSimpleIcon size={18} />
-              {t('projectPage.getInTouch')}
-            </Link>
+          </div>
+
+          <nav className="bg-row mt-16 sm:mt-24" aria-label={t('projectPage.next')}>
+            <div className="page-container entry py-12 sm:py-14">
+              <p>{t('projectPage.next')}</p>
+              <div>
+                <p className="type-section">{next.title}</p>
+                <p className="mt-2 max-w-[46rem] text-[1.1875rem] text-pretty">{next.line}</p>
+              </div>
+              <div className="flex flex-wrap items-center gap-x-7 gap-y-2 lg:justify-end">
+                <ProjectLink slug={next.slug} title={next.title} className="btn-primary btn">
+                  {t('projects.viewCaseStudy')}
+                </ProjectLink>
+                {email ? (
+                  <a href={`mailto:${email}`} className="text-link">
+                    {t('projectPage.getInTouch')}
+                  </a>
+                ) : null}
+              </div>
+            </div>
           </nav>
         </main>
       </ViewTransition>
@@ -369,6 +246,6 @@ export function ProjectClientWrapper({
           projectTitle={project.title}
         />
       ) : null}
-    </div>
+    </>
   );
 }

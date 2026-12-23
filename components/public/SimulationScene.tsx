@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { useReducedMotion } from '@/lib/hooks/use-reduced-motion';
 import * as THREE from 'three';
 import { useIsDark } from '@/lib/hooks/use-is-dark';
 import { getParticleTexture, getRendererPixelRatio } from '@/lib/three/particle-texture';

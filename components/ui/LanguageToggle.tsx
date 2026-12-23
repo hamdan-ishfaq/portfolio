@@ -24,7 +24,7 @@ export function LanguageToggle({ className = '' }: { className?: string }) {
           onClick={() => setLocale(opt.id)}
           aria-pressed={locale === opt.id}
           aria-label={`${opt.id === 'en' ? t('common.switchToEn') : t('common.switchToDe')} (${opt.label})`}
-          className={`h-8 min-w-9 rounded-lg px-2 text-xs font-semibold transition-colors ${
+          className={`h-9 min-w-10 rounded-lg px-2 text-sm font-semibold transition-colors ${
             locale === opt.id
               ? 'bg-[var(--ds-chip-bg)] text-on-surface'
               : 'text-on-surface-variant hover:text-on-surface'

@@ -1,40 +1,38 @@
 /**
  * Portfolio design system: single source of truth for UI tokens and shared classes.
  *
- * Identity: a result shown in full. Bottle green carries the opening, white carries the reading,
- * and orange marks what went wrong, what is current and where to write. Surfaces are flat: no
- * blur, no glow, no gradients. One corner radius for controls and pictures: 0.5rem.
+ * Identity: a highlighter on a contract. Marker yellow fills the person, the flagship result and
+ * the way to write; everything read at length is ink on white. Red means one thing, wrong.
+ * Surfaces are flat: no blur, no glow, no gradients.
  */
 
 /* ─── Palette ─── */
 
 :root {
-  --page: #141b17;
-  --surface: #1c2620;
-  --panel: #22302a;
-  --row: #1c2620;
-  --ink: #eef3e8;
-  --soft: #b3c0b5;
-  --link: #a9d6b4;
-  --bar: #8fc7a0;
-  --note: #f0a06b;
-  --fault: #ffa391;
-  --signal: #f08a4b;
-  --month: rgb(238 243 232 / 0.12);
+  --page: #231d13;
+  --surface: #2b2418;
+  --row: #30281b;
+  --ink: #f6efe0;
+  --soft: #c2b69e;
+  --link: #f7cb55;
+  --bar: #f7cb55;
+  --fault: #ff9c82;
+  --marker: #e0a526;
+  --on-marker: #231c10;
+  --wrong: #a3201a;
 }
 
 html:not(.dark) {
   --page: #ffffff;
   --surface: #ffffff;
-  --panel: #e3eadb;
-  --row: #f1f5ec;
-  --ink: #17231c;
-  --soft: #4c5a51;
-  --link: #17613f;
-  --bar: #17613f;
-  --note: #a8430f;
-  --fault: #a32014;
-  --month: rgb(23 35 28 / 0.09);
+  --row: #f4f2ee;
+  --ink: #231c10;
+  --soft: #5f5747;
+  --link: #231c10;
+  --bar: #231c10;
+  --fault: #b3261a;
+  --marker: #f5bc2c;
+  --wrong: #b3261a;
 }
 
 /* ─── Semantic tokens ─── */
@@ -66,56 +64,43 @@ html:not(.dark) {
   --ds-accent-from: var(--color-primary);
   --ds-accent-to: var(--color-primary);
 
-  --ds-shadow-sm: 0 1px 2px rgb(10 20 14 / 0.1);
-  --ds-shadow-md: 0 18px 48px -20px rgb(10 20 14 / 0.45);
+  --ds-shadow-sm: 0 1px 2px rgb(35 28 16 / 0.1);
+  --ds-shadow-md: 0 18px 48px -20px rgb(35 28 16 / 0.45);
   --ds-shadow-inset-top: 0 0 transparent;
 
-  --ds-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ds-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ds-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ds-ease-move: cubic-bezier(0.32, 0.72, 0, 1);
 
   --ds-radius-sm: 0.25rem;
-  --ds-radius-md: 0.375rem;
-  --ds-radius-lg: 0.5rem;
-  --ds-radius-xl: 0.5rem;
-  --ds-radius-2xl: 0.5rem;
+  --ds-radius-md: 0.25rem;
+  --ds-radius-lg: 0.25rem;
+  --ds-radius-xl: 0.25rem;
+  --ds-radius-2xl: 0.25rem;
 
   --ds-container-max: 112rem;
-  --ds-gutter: clamp(1.25rem, 4.5vw, 4rem);
-  --ds-section-py: clamp(3.5rem, 6vw, 5rem);
+  --ds-gutter: clamp(1.25rem, 4.45vw, 5rem);
+  --ds-section-py: clamp(3rem, 5vw, 5rem);
   --ds-nav-h: 4rem;
 }
 
 /*
- * Coloured grounds re-point the ink tokens, so every control inside reads correctly in both
- * themes without its own variant.
+ * The marker re-points the ink tokens, so every control inside reads correctly in both themes
+ * without its own variant.
  */
-.on-green {
-  --color-on-surface: #f2f6ea;
-  --color-on-surface-variant: #d3e0cd;
-  --color-primary: #f2f6ea;
-  --btn-on: #123f2e;
-  background: #123f2e;
-  color: #f2f6ea;
-}
-
-.on-orange {
-  --color-on-surface: #17231c;
-  --color-on-surface-variant: #2b2a1c;
-  --color-primary: #17231c;
-  --color-error: #6b0f0f;
-  --btn-on: #ffffff;
+.on-marker {
+  --color-on-surface: var(--on-marker);
+  --color-on-surface-variant: var(--on-marker);
+  --color-primary: var(--on-marker);
+  --color-error: #7a120b;
+  --btn-on: var(--marker);
   --ds-input-bg: #ffffff;
   --ds-input-bg-focus: #ffffff;
-  background: #f08a4b;
-  color: #17231c;
-}
-
-.on-green,
-.on-orange {
-  --ds-border: color-mix(in srgb, var(--color-on-surface) 24%, transparent);
-  --ds-border-strong: color-mix(in srgb, var(--color-on-surface) 55%, transparent);
-  --ds-chip-bg: color-mix(in srgb, var(--color-on-surface) 12%, transparent);
-  --ds-accent-muted: color-mix(in srgb, var(--color-on-surface) 14%, transparent);
+  --ds-border: color-mix(in srgb, var(--on-marker) 24%, transparent);
+  --ds-border-strong: color-mix(in srgb, var(--on-marker) 60%, transparent);
+  --ds-chip-bg: color-mix(in srgb, var(--on-marker) 11%, transparent);
+  --ds-accent-muted: color-mix(in srgb, var(--on-marker) 14%, transparent);
+  background: var(--marker);
+  color: var(--on-marker);
 }
 
 /* ─── App shell ─── */
@@ -198,12 +183,6 @@ html:not(.dark) {
     border-radius: var(--ds-radius-lg);
   }
 
-  /* Masked lines produced by RevealText (SplitText). */
-  .reveal-line {
-    padding-bottom: 0.08em;
-    margin-bottom: -0.08em;
-  }
-
   /* ─── Typography ─── */
 
   /* Metadata: dates, issuers, units. Never uppercase. */
@@ -223,11 +202,10 @@ html:not(.dark) {
   }
 
   .type-hero {
-    font-family: var(--font-display);
-    font-size: clamp(2.75rem, 5.6vw, 5.5rem);
-    font-weight: 750;
-    line-height: 0.98;
-    letter-spacing: -0.035em;
+    font-size: clamp(2.5rem, 5.4vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
     color: var(--color-on-surface);
     text-wrap: balance;
   }
@@ -236,54 +214,65 @@ html:not(.dark) {
     container-type: inline-size;
   }
 
-  /* The name: three stacked words on a phone, one line to the margin on anything wider. */
+  /* The name runs margin to margin: one line, or two on a phone. */
   .type-name {
-    font-size: max(3.1rem, 7.5cqw);
-    font-weight: 750;
-    line-height: 0.98;
+    height: 1.95em;
+    font-size: 13.1cqw;
+    font-weight: 700;
+    line-height: 0.975;
     letter-spacing: -0.035em;
+    white-space: nowrap;
   }
 
-  .name-word {
-    display: inline-block;
-    overflow: hidden;
-    padding: 0.04em 0.05em 0.2em 0;
-    margin: -0.04em -0.05em -0.2em 0;
-    vertical-align: top;
+  .type-name > span {
+    display: block;
+  }
+
+  @media (min-width: 640px) {
+    .type-name {
+      height: 1.1em;
+      font-size: 8cqw;
+      line-height: 1.1;
+    }
+
+    .type-name > span {
+      display: inline;
+    }
   }
 
   .type-section {
-    font-family: var(--font-display);
-    font-size: clamp(2.25rem, 4vw, 3.5rem);
+    font-size: clamp(2rem, 3.4vw, 3.25rem);
     font-weight: 700;
     line-height: 1.06;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.025em;
     color: var(--color-on-surface);
     text-wrap: balance;
   }
 
   .type-card-title {
-    font-family: var(--font-display);
     font-size: clamp(1.25rem, 2.2vw, 1.625rem);
     font-weight: 700;
-    line-height: 1.12;
-    letter-spacing: -0.018em;
+    line-height: 1.15;
+    letter-spacing: -0.012em;
     color: var(--color-on-surface);
     text-wrap: balance;
   }
 
-  .type-study {
-    font-size: clamp(1.75rem, 2.6vw, 2.5rem);
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-  }
-
+  /* An employer or a project: the first thing read in its row. */
   .type-row {
-    font-size: 1.375rem;
-    font-weight: 650;
+    font-size: 1.3125rem;
+    font-weight: 700;
     line-height: 1.25;
     letter-spacing: -0.01em;
+  }
+
+  /* What was done, in one sentence. */
+  .type-claim {
+    font-size: clamp(1.3125rem, 1.75vw, 1.875rem);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.014em;
+    text-wrap: pretty;
   }
 
   .type-lead {
@@ -362,69 +351,11 @@ html:not(.dark) {
   }
 }
 
-/* ─── Scroll reveals ─── */
-
-/*
- * Content is fully visible by default. Where the browser supports view timelines
- * and the reader allows motion, elements settle in as they enter the viewport.
- * Nothing waits on JavaScript, so a headless render or a paused tab is never blank.
- */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    [data-reveal] {
-      animation: var(--reveal-name, reveal-rise) linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry var(--reveal-end, 55%);
-    }
-
-    [data-reveal='fade'] {
-      --reveal-name: reveal-fade;
-    }
-
-    [data-reveal='wipe'] {
-      --reveal-name: reveal-wipe;
-    }
-
-    /* A measured bar draws itself from zero as its row scrolls in. */
-    [data-reveal='bar'] {
-      --reveal-name: reveal-bar;
-      --reveal-end: 90%;
-      transform-origin: left center;
-    }
-  }
-}
-
-@keyframes reveal-rise {
-  from {
-    opacity: 0.001;
-    transform: translateY(var(--reveal-shift, 24px));
-  }
-}
-
-@keyframes reveal-fade {
-  from {
-    opacity: 0.001;
-  }
-}
-
-@keyframes reveal-wipe {
-  from {
-    opacity: 0.001;
-    transform: translateX(-16px);
-  }
-}
-
-@keyframes reveal-bar {
-  from {
-    transform: scaleX(0);
-  }
-}
-
 /* ─── Page transitions ─── */
 
 /*
- * A route change: the old page leaves quickly, the new one rises into place, and the picture
- * and title of the project that was opened travel between them. The nav stays put.
+ * A route change: the page cross-fades, and the figure of the project that was opened travels
+ * between the two. The nav stays put.
  */
 .site-header {
   view-transition-name: site-header;
@@ -449,31 +380,29 @@ html:not(.dark) {
 }
 
 ::view-transition-old(.page-out) {
-  animation: page-out 160ms ease-in both;
+  animation: page-out 120ms ease-in both;
 }
 
 ::view-transition-new(.page-in) {
-  animation: page-in 380ms var(--ds-ease-out) 120ms both;
+  animation: page-in 260ms var(--ds-ease-out) 90ms both;
 }
 
 @keyframes page-out {
   to {
     opacity: 0;
-    transform: translateY(-12px);
   }
 }
 
 @keyframes page-in {
   from {
     opacity: 0;
-    transform: translateY(28px);
   }
 }
 
 ::view-transition-group(.morph) {
   z-index: 10;
-  animation-duration: 460ms;
-  animation-timing-function: var(--ds-ease-in-out);
+  animation-duration: 400ms;
+  animation-timing-function: var(--ds-ease-move);
 }
 
 /* Both ends of a morph are cropped to the travelling frame, never squashed. */
@@ -490,7 +419,7 @@ html[data-sweep]::view-transition-old(root) {
 }
 
 html[data-sweep]::view-transition-new(root) {
-  animation: theme-sweep 520ms var(--ds-ease-in-out) both;
+  animation: theme-sweep 520ms var(--ds-ease-move) both;
 }
 
 @keyframes theme-sweep {
@@ -510,238 +439,244 @@ html[data-sweep]::view-transition-new(root) {
   }
 }
 
-/* ─── The clause field ─── */
+/* ─── The shared grid: who, what, with what ─── */
 
-/* 1,000 squares filled column by column: 10 rows on a wide screen, 25 on a phone. */
-.clause-field {
+/* Roles, projects and case-study sections all sit on these three columns. */
+.entry {
   display: grid;
-  grid-auto-flow: column;
-  grid-template-rows: repeat(25, auto);
-  grid-auto-columns: 1fr;
-  gap: clamp(2px, 0.28vw, 4px);
-}
-
-@media (min-width: 761px) {
-  .clause-field {
-    grid-template-rows: repeat(10, auto);
-  }
-}
-
-.clause-field > i {
-  aspect-ratio: 1;
-  border-radius: 2px;
-  background: #dce8cf;
-  transition:
-    background-color 300ms,
-    transform 500ms var(--ds-ease-out);
-  transition-delay: var(--w, 0ms);
-}
-
-.clause-field > .wrong {
-  background: var(--signal);
-  transform: scale(0.55);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .clause-field > .gained {
-    animation: clause-won 500ms var(--ds-ease-out) backwards;
-    animation-delay: calc(500ms + var(--w, 0ms));
-  }
-}
-
-@keyframes clause-won {
-  from {
-    background: var(--signal);
-    transform: scale(0.55);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .clause-field > i {
-    transition: none;
-  }
-}
-
-/* ─── Rows (roles, projects) ─── */
-
-/* The tint reaches past the text on both sides; the text stays on the page margin. */
-.row {
-  margin-inline: -1.25rem;
-  padding-inline: 1.25rem;
-  border-radius: var(--ds-radius-lg);
-  transition: background-color 200ms;
-}
-
-.row:hover,
-.row[data-open='true'] {
-  background: var(--row);
-}
-
-.role-grid {
-  display: grid;
-  gap: 0.375rem 2rem;
-}
-
-.months {
-  display: none;
-  grid-template-columns: repeat(var(--months), minmax(0, 1fr));
+  gap: 0.625rem 2.5rem;
 }
 
 @media (min-width: 1024px) {
-  .role-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .months {
-    display: grid;
+  .entry {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr);
   }
 }
 
-.month-lines {
-  background: repeating-linear-gradient(
-    90deg,
-    var(--month) 0 1px,
-    transparent 1px calc(100% / var(--months))
-  );
+/* ─── Figures ─── */
+
+/* A choice between states of one figure. */
+.switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+  font-size: 0.9375rem;
 }
 
-.role-bar {
-  height: 0.875rem;
-  border-radius: 3px;
-  transform-origin: left center;
-  transition: height 350ms var(--ds-ease-out);
+@media (min-width: 640px) {
+  .switch {
+    gap: 0 1.5rem;
+    font-size: inherit;
+  }
 }
 
-.row[data-open='true'] .role-bar {
-  height: 1.75rem;
-}
-
-.study-picture {
-  box-shadow: 0 0 0 1px var(--ds-border);
-}
-
-.rank-doc {
-  width: 100%;
+.switch > button {
   min-height: 2.75rem;
-  padding: 0 0.875rem;
-  border-radius: 0.375rem;
-  background: var(--page);
-  color: var(--ink);
+  border-block: 3px solid transparent;
   font-weight: 600;
-  text-align: left;
   cursor: pointer;
-  transition:
-    background-color 200ms,
-    color 200ms;
 }
 
-.rank-doc:hover {
-  box-shadow: inset 0 0 0 2px var(--bar);
+.switch > button[aria-pressed='true'] {
+  border-bottom-color: currentColor;
 }
 
-.rank-doc[aria-pressed='true'] {
-  background: var(--bar);
+@media (hover: hover) {
+  .switch > button[aria-pressed='false']:hover {
+    border-bottom-color: var(--ds-border-strong);
+  }
+}
+
+.pile-name {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.pile-name > span {
+  min-width: 0;
+}
+
+.piles .pile-name > b {
+  order: 1;
+}
+
+.pile-name > b {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ten named piles. The wide shape, for phones, turns each on its side. */
+.piles {
+  --shape: wide;
+  --right: var(--on-marker);
+  --wrong: #b3261a;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 1.25rem 1.25rem;
+}
+
+html.dark .piles {
+  --wrong: #a3201a;
+}
+
+.pile {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.pile-right {
+  fill: var(--right);
+}
+
+.pile-wrong {
+  fill: var(--wrong);
+}
+
+.pile-tall {
+  display: none;
+}
+
+.pile-wide {
+  margin-top: 0.375rem;
+}
+
+@media (min-width: 1024px) {
+  .piles {
+    --shape: tall;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    align-items: start;
+    gap: clamp(1rem, 1.6vw, 2rem);
+    /* Room for the longest pile of mistakes, shared with the space below the figure. */
+    margin-bottom: -2rem;
+  }
+
+  .piles .pile-name {
+    display: block;
+    min-height: 4.8em;
+    font-size: clamp(0.875rem, 1.12vw, 1rem);
+    margin-block: 0.625rem 0.25rem;
+  }
+
+  .piles .pile-name > b {
+    display: block;
+  }
+
+  .pile-tall {
+    display: block;
+  }
+
+  .pile-wide {
+    display: none;
+  }
+}
+
+/* One canvas stands in for the squares while they travel. */
+.piles-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.piles[data-moving] .pile {
+  visibility: hidden;
+}
+
+.piles[data-moving] ~ .piles-canvas {
+  visibility: visible;
+}
+
+/* HaulRank's loads: the board on top, the piles it is sorted into below. */
+.load-board {
+  display: grid;
+  align-content: start;
+  gap: 1.75rem 2.5rem;
+}
+
+.load-pile {
+  transition: opacity 200ms;
+}
+
+.load-pile[data-empty='true'] {
+  opacity: 0.45;
+}
+
+.load-pile > .pile-name {
+  justify-content: start;
+}
+
+.load-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  min-height: 2.25rem;
+  margin-top: 0.5rem;
+}
+
+.load {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  background: var(--ink);
   color: var(--page);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    /* Each role draws its months as the row scrolls in. */
-    .role-bar {
-      animation: reveal-bar linear both;
-      animation-timeline: view();
-      animation-range: entry 0px entry 72px;
-    }
+.at-trailer .load,
+.at-hours .load {
+  background: var(--row);
+  color: var(--ink);
+}
 
-    .study-picture {
-      animation: picture-open linear both;
-      animation-timeline: view();
-      animation-range: entry 0px entry 320px;
-    }
+.at-pair .load {
+  background: var(--marker);
+  color: var(--on-marker);
+}
 
-    /* The diagram on the HERMES case study draws in reading order. */
-    .draw-in {
-      animation: draw-in linear both;
-      animation-timeline: --diagram;
-      animation-range: entry calc(20% + var(--step) * 9%) entry calc(48% + var(--step) * 9%);
-    }
+@media (min-width: 1024px) {
+  .load-board {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 3fr);
+    min-height: 15.5rem;
+  }
 
-    .draw-wire {
-      stroke-dasharray: 1;
-      animation: draw-wire linear both;
-      animation-timeline: --diagram;
-      animation-range: entry calc(20% + var(--step) * 9%) entry calc(50% + var(--step) * 9%);
-    }
+  .load-board > .at-board {
+    grid-column: 1 / -1;
+  }
 
-    .study-media {
-      view-timeline: --diagram block;
-    }
+  .load {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .load-tiles {
+    min-height: 2.75rem;
   }
 }
 
-@keyframes picture-open {
-  from {
-    clip-path: inset(0 0 45% 0 round 0.5rem);
-  }
-  to {
-    clip-path: inset(0 round 0.5rem);
-  }
-}
+/* ─── First load ─── */
 
-@keyframes draw-in {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-}
-
-@keyframes draw-wire {
-  from {
-    stroke-dashoffset: 1;
-  }
-}
-
-/* ─── First load (hero) ─── */
-
-/*
- * One orchestrated entrance, CSS only: the server render is already the final
- * frame, so nothing depends on hydration. `--d` staggers each piece.
- */
+/* The name opens from condensed to full width, once. Its box is reserved, so nothing moves. */
 @media (prefers-reduced-motion: no-preference) {
-  .hero-word {
-    animation: hero-word 0.9s var(--ds-ease-out) both;
-    animation-delay: var(--d, 0s);
-  }
-
-  .hero-in {
-    animation: hero-in 0.9s var(--ds-ease-out) both;
-    animation-delay: var(--d, 0s);
-  }
-
-  .meter-grow {
-    transform-origin: left center;
-    animation: meter-grow 1.3s var(--ds-ease-out) both;
-    animation-delay: var(--d, 0s);
+  .type-name {
+    animation: name-open 700ms var(--ds-ease-out) both;
   }
 }
 
-@keyframes hero-word {
+@keyframes name-open {
   from {
-    transform: translateY(105%);
-  }
-}
-
-@keyframes hero-in {
-  from {
-    opacity: 0.001;
-    transform: translateY(12px);
-    filter: blur(4px);
-  }
-}
-
-@keyframes meter-grow {
-  from {
-    transform: scaleX(0);
+    font-stretch: 75%;
   }
 }
 
@@ -778,7 +713,7 @@ html[data-sweep]::view-transition-new(root) {
 
 .btn-secondary {
   color: var(--color-on-surface);
-  box-shadow: inset 0 0 0 1.5px currentColor;
+  box-shadow: inset 0 0 0 2px currentColor;
 }
 
 .btn-secondary:hover {
@@ -798,11 +733,22 @@ html[data-sweep]::view-transition-new(root) {
   font-size: 1.0625rem;
   font-weight: 600;
   text-decoration: underline;
+  text-decoration-thickness: 1.5px;
   text-underline-offset: 5px;
 }
 
 .text-link:hover {
   text-decoration-thickness: 3px;
+}
+
+.inline-link {
+  color: var(--color-on-surface);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.inline-link:hover {
+  text-decoration-thickness: 2px;
 }
 
 .btn-ghost {
@@ -888,11 +834,11 @@ body select:focus {
   outline: none;
   border-color: var(--ds-border-focus);
   background: var(--ds-input-bg-focus);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 18%, transparent);
+  box-shadow: 0 0 0 2px var(--color-primary);
 }
 
 body label {
-  color: var(--color-on-surface-variant);
+  color: var(--color-on-surface);
 }
 
 /* The dialog frames this field, so it opts out of the boxed control style above. */
@@ -973,8 +919,8 @@ body .search-dialog input.search-input:focus {
 /* ─── Prose ─── */
 
 .prose-portfolio {
-  color: var(--color-on-surface-variant);
-  line-height: 1.75;
+  color: var(--color-on-surface);
+  line-height: 1.6;
 }
 
 .prose-portfolio h1,
@@ -1022,6 +968,27 @@ body .search-dialog input.search-input:focus {
 
 .prose-portfolio a {
   color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.prose-portfolio table {
+  width: 100%;
+  max-width: 36rem;
+  border-collapse: collapse;
+}
+
+.prose-portfolio :is(th, td) {
+  padding: 0.625rem 1rem 0.625rem 0;
+  border-bottom: 1px solid var(--ds-border);
+  color: var(--color-on-surface);
+  text-align: left;
+}
+
+.prose-portfolio :is(th, td):last-child {
+  padding-right: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
 .prose-portfolio code {
@@ -1056,8 +1023,8 @@ body .search-dialog input.search-input:focus {
 }
 
 ::selection {
-  background: var(--signal);
-  color: #17231c;
+  background: var(--marker);
+  color: var(--on-marker);
 }
 
 :focus-visible {
@@ -1121,7 +1088,7 @@ body .search-dialog input.search-input:focus {
   padding: 0;
   overflow: hidden;
   border-radius: var(--ds-radius-lg);
-  /* It opens from the green bar, so it takes the page's own ink back. */
+  /* It opens from the yellow bar, so it takes the page's own ink back. */
   --color-on-surface: var(--ink);
   --color-on-surface-variant: var(--soft);
   --color-primary: var(--link);
@@ -1132,35 +1099,21 @@ body .search-dialog input.search-input:focus {
 }
 
 .search-dialog::backdrop {
-  background: rgb(10 20 14 / 0.55);
+  background: rgb(35 28 16 / 0.55);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .search-dialog[open] {
-    animation: dialog-in 260ms var(--ds-ease-out);
-  }
-
-  .search-dialog[open]::backdrop {
-    animation: fade-in 200ms ease-out;
-  }
-
-  /* Arriving at a role from search or a skill: the row lights once, so the eye finds it. */
-  .arrive:target {
-    animation: arrive 1.8s var(--ds-ease-out);
-  }
-}
-
-@keyframes dialog-in {
-  from {
-    opacity: 0;
-    transform: translateY(-12px) scale(0.97);
+  /* Arriving at a role from search or a skill: it is marked once, so the eye finds it. */
+  .arrived {
+    animation: arrive 1.6s var(--ds-ease-out);
   }
 }
 
 @keyframes arrive {
   0%,
-  35% {
-    background-color: var(--ds-accent-muted);
+  45% {
+    background-color: color-mix(in srgb, var(--marker) 45%, transparent);
+    box-shadow: 0 0 0 1rem color-mix(in srgb, var(--marker) 45%, transparent);
   }
 }
 
@@ -1190,15 +1143,13 @@ body .search-dialog input.search-input:focus {
 
 @media (prefers-contrast: more) {
   :root {
-    --soft: #dfe7dc;
-    --month: rgb(238 243 232 / 0.35);
+    --soft: #efe6d3;
     --ds-border: color-mix(in srgb, var(--color-on-surface) 45%, transparent);
     --ds-border-strong: color-mix(in srgb, var(--color-on-surface) 70%, transparent);
   }
 
   html:not(.dark) {
-    --soft: #2c3a31;
-    --month: rgb(23 35 28 / 0.35);
+    --soft: #3b3426;
   }
 }
 

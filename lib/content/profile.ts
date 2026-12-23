@@ -25,9 +25,12 @@ export type ExperienceItem = {
   endDate: string | null;
   isPresent: boolean;
   type: 'corporate' | 'academic' | 'achievement';
-  /** One line a reader can scan without opening the role. */
+  /** What was done, in one sentence; set large. */
   summary: L10n;
   bullets: L10nList;
+  tools: string[];
+  /** Public work that belongs to this role. */
+  project?: string;
 };
 
 export type CapabilityGroup = {
@@ -59,16 +62,20 @@ export type CaseStudyData = {
   id: string;
   slug: string;
   title: string;
-  /** One plain sentence for the home page. */
+  /** One plain sentence for the home page list. */
   line: L10n;
-  /** A second fact for the home page: a result, or a limit. */
-  aside?: L10n;
-  /** How a featured project is laid out on the home page; the others are listed as rows. */
-  view?: 'side' | 'close' | 'tool';
+  /** The home page paragraph of the two projects shown in full. */
+  pitch?: L10n;
+  /** What it does, in one sentence. Opens the case study and describes the page to search engines. */
   short: L10n;
+  /** The write-up, in sections that start with `## `. */
   full: L10n;
-  metrics: L10nList;
-  credit: L10nNullable;
+  /** Team, status: what a reader should know before the claims. */
+  standing: L10n;
+  /** The files behind the numbers. */
+  proof?: { label: L10n; href: string }[];
+  /** The figure that shows the result, drawn from the project's own data. */
+  figure?: 'clauses' | 'loads' | 'retrieval';
   tech: TechStackItem[];
   githubRepo: string | null;
   liveDemoUrl: string | null;
@@ -76,8 +83,6 @@ export type CaseStudyData = {
   coverImage: string | null;
   /** A real screen recording under /public, with a still from it as the poster. */
   video?: { src: string; poster: string; caption: L10n };
-  /** The case study opens with the HERMES diagram instead of a picture. */
-  stage?: 'retrieval';
   tier: 0 | 1 | 2 | 3;
   order: number;
   featured: boolean;
@@ -94,232 +99,177 @@ export const PROFILE = {
   name: 'Muhammad Hamdan Ishfaq',
   hero: {
     statement: {
-      en: "I build data pipelines and AI systems that run on your own hardware. I'm a Data Engineer Intern at Victreat Health Tech, and I'm open to remote roles.",
-      de: 'Ich baue Datenpipelines und KI-Systeme, die auf eigener Hardware laufen. Ich bin Data Engineer Intern bei Victreat Health Tech und offen für Remote-Rollen.', // TODO(review DE)
-    },
-    /** Benchmark figures from the JurisGuard V2 LinkedIn write-up; drawn on its case study. */
-    evidence: {
-      slug: 'jurisguard-v2',
-      title: 'JurisGuard V2',
-      caption: {
-        en: 'On-premise legal research assistant. One 6 GB laptop GPU, no cloud services.',
-        de: 'On-Premise-Rechtsrechercheassistent. Eine 6-GB-Laptop-GPU, keine Cloud-Dienste.', // TODO(review DE)
-      },
-      figures: [
-        {
-          value: { en: '83.5%', de: '83,5 %' },
-          label: {
-            en: 'of 1,000 clause checks correct, across 100 real contracts',
-            de: 'von 1.000 Klauselprüfungen korrekt, über 100 echte Verträge', // TODO(review DE)
-          },
-          compare: {
-            en: 'A single AI call gets 62% right. Higher is better.',
-            de: 'Ein einzelner KI-Aufruf liegt bei 62 %. Höher ist besser.', // TODO(review DE)
-          },
-          meter: { value: 83.5, reference: 62, max: 100, better: 'higher' },
-        },
-        {
-          value: { en: '48.5%', de: '48,5 %' },
-          label: {
-            en: 'of the correct passages found in the top 8 search results',
-            de: 'der richtigen Passagen unter den Top-8-Suchergebnissen gefunden', // TODO(review DE)
-          },
-          compare: {
-            en: 'Recall@8 on the public LegalBench-RAG benchmark, 13 points above its baseline.',
-            de: 'Recall@8 auf dem öffentlichen LegalBench-RAG-Benchmark, 13 Punkte über der Baseline.', // TODO(review DE)
-          },
-          meter: { value: 48.5, reference: 35.5, max: 100, better: 'higher' },
-        },
-        {
-          value: { en: '0.8%', de: '0,8 %' },
-          label: {
-            en: 'of malicious instructions hidden in documents were obeyed',
-            de: 'der in Dokumenten versteckten bösartigen Anweisungen wurden befolgt', // TODO(review DE)
-          },
-          compare: {
-            en: '19.2% without the security layer. Lower is better.',
-            de: '19,2 % ohne Sicherheitsschicht. Niedriger ist besser.', // TODO(review DE)
-          },
-          meter: { value: 0.8, reference: 19.2, max: 25, better: 'lower' },
-        },
-        {
-          value: { en: '8.5 s', de: '8,5 s' },
-          label: {
-            en: 'typical time to a sourced answer, on a laptop GPU',
-            de: 'typische Zeit bis zur belegten Antwort, auf einer Laptop-GPU', // TODO(review DE)
-          },
-          compare: {
-            en: '19 in 20 answers arrive within 16.8 s, over 50 questions.',
-            de: '19 von 20 Antworten kommen innerhalb von 16,8 s, über 50 Fragen.', // TODO(review DE)
-          },
-          meter: { value: 8.5, reference: 16.8, max: 20, better: 'range' },
-        },
-      ],
+      en: "I build data pipelines and local AI systems. I'm finishing a data science degree and looking for remote data or AI engineering roles.",
+      de: 'Ich baue Datenpipelines und lokale KI-Systeme. Ich schließe gerade mein Data-Science-Studium ab und suche Remote-Stellen im Data oder AI Engineering.', // TODO(review DE)
     },
   },
   about: {
     title: { en: 'About', de: 'Über mich' },
+    /** The about page, after the statement. */
     paragraphs: {
       en: [
-        "I'm a final-year Data Science student at NUST SEECS (graduating June 2027). I build data pipelines and AI systems that can run on-premise, where the data has to stay on the organisation's own hardware.",
-        "I'm currently a part-time Data Engineer Intern at Victreat Health Tech, working on ETL pipelines, data cleaning and pipeline reliability. Before that I was on the founding engineering team at ASCEND Tower (agentic AI, multi-agent reinforcement learning, digital twins), built a VRAM-aware GPU inference gateway at NUST, and worked on an edge-AI vehicle-inspection system on NVIDIA Jetson at NexPred.",
+        "I'm currently a part-time Data Engineer Intern at Victreat Health Tech, working on ETL pipelines, data cleaning and pipeline reliability. Before that I was on the founding engineering team at ASCEND Tower (agent workflows, reinforcement learning, digital twins), built a gateway at NUST that places machine learning jobs by free GPU memory, and worked on an edge-AI vehicle-inspection system on NVIDIA Jetson at NexPred.",
         "At Fauji Fertilizer Company I analysed ten years of urea and DAP sales to support demand planning. I'm available remotely, with flexible hours for US time zones.",
       ],
       de: [
-        'Ich bin Data-Science-Student im Abschlussjahr an der NUST SEECS (Abschluss Juni 2027). Ich baue Datenpipelines und KI-Systeme, die On-Premise laufen können, wenn die Daten auf der eigenen Hardware der Organisation bleiben müssen.', // TODO(review DE)
-        'Derzeit bin ich Data Engineer Intern in Teilzeit bei Victreat Health Tech und arbeite an ETL-Pipelines, Datenbereinigung und Pipeline-Zuverlässigkeit. Davor war ich im Gründungs-Engineering-Team bei ASCEND Tower (agentische KI, Multi-Agent-Reinforcement-Learning, digitale Zwillinge), habe an der NUST ein VRAM-bewusstes GPU-Inferenz-Gateway gebaut und bei NexPred an einem Edge-AI-System zur Fahrzeuginspektion auf NVIDIA Jetson gearbeitet.', // TODO(review DE)
+        'Derzeit bin ich Data Engineer Intern in Teilzeit bei Victreat Health Tech und arbeite an ETL-Pipelines, Datenbereinigung und Pipeline-Zuverlässigkeit. Davor war ich im Gründungs-Engineering-Team bei ASCEND Tower (Agenten-Workflows, Reinforcement Learning, digitale Zwillinge), habe an der NUST ein Gateway gebaut, das Machine-Learning-Jobs nach freiem GPU-Speicher verteilt, und bei NexPred an einem Edge-AI-System zur Fahrzeuginspektion auf NVIDIA Jetson gearbeitet.', // TODO(review DE)
         'Bei Fauji Fertilizer Company habe ich zehn Jahre Harnstoff- und DAP-Absatzdaten analysiert, um die Bedarfsplanung zu unterstützen. Ich bin remote verfügbar, mit flexiblen Zeiten für US-Zeitzonen.', // TODO(review DE)
       ],
     },
-    /** The home page version: one paragraph, then a link to the full page. */
+    /** The home page paragraph, and the opening of the about page. */
     statement: {
-      en: "I'm a final-year Data Science student at NUST in Islamabad, graduating in June 2027. I build for places where the data has to stay on the organisation's own hardware, and I publish the runs that failed next to the ones that worked.",
-      de: 'Ich studiere Data Science im Abschlussjahr an der NUST in Islamabad, Abschluss im Juni 2027. Ich baue für Umgebungen, in denen die Daten auf der eigenen Hardware der Organisation bleiben müssen, und veröffentliche die gescheiterten Läufe neben den gelungenen.', // TODO(review DE)
+      en: 'I study data science at NUST in Islamabad and graduate in June 2027. My own projects include a legal research assistant that runs on one laptop GPU, and I publish its failed runs too.',
+      de: 'Ich studiere Data Science an der NUST in Islamabad und schließe im Juni 2027 ab. Zu meinen eigenen Projekten gehört ein Rechtsrecherche-Assistent, der auf einer Laptop-GPU läuft. Auch seine gescheiterten Läufe veröffentliche ich.', // TODO(review DE)
     },
-    /** What the home page names, by area; the full list is on the about page. */
+    /** Tools by area, each beside the work that used them. */
     core: [
       {
         label: { en: 'Data', de: 'Daten' },
-        value: {
-          en: 'Python, SQL, PostgreSQL, Apache Airflow, Redis, Celery, Power BI',
-          de: 'Python, SQL, PostgreSQL, Apache Airflow, Redis, Celery, Power BI',
-        },
-      },
-      {
-        label: { en: 'AI', de: 'KI' },
-        value: {
-          en: 'LangGraph, RAG and GraphRAG, MCP servers, on-premise LLM inference, YOLOv8',
-          de: 'LangGraph, RAG und GraphRAG, MCP-Server, On-Premise-LLM-Inferenz, YOLOv8', // TODO(review DE)
-        },
+        tools: 'Python, SQL, PostgreSQL, Redis, Celery, Apache Airflow',
+        used: [
+          { label: 'NUST', href: '/#role-nust-ai-infra' },
+          { label: 'TALASH', href: '/projects/talash' },
+        ],
       },
       {
         label: { en: 'Backend', de: 'Backend' },
-        value: { en: 'FastAPI, Django REST, Docker', de: 'FastAPI, Django REST, Docker' },
+        tools: 'FastAPI, Django REST, Docker',
+        used: [
+          { label: 'NUST', href: '/#role-nust-ai-infra' },
+          { label: 'TALASH', href: '/projects/talash' },
+          { label: 'HaulRank', href: '/projects/haulrank' },
+        ],
+      },
+      {
+        label: { en: 'Local AI', de: 'Lokale KI' },
+        tools: 'LLM inference, RAG, MCP servers',
+        used: [
+          { label: 'JurisGuard V2', href: '/projects/jurisguard-v2' },
+          { label: 'HERMES', href: '/projects/hermes' },
+        ],
+      },
+      {
+        label: { en: 'Computer vision', de: 'Computer Vision' },
+        tools: 'YOLOv8, NVIDIA DeepStream, NVIDIA Jetson',
+        used: [{ label: 'NexPred', href: '/#role-nexpred-ai' }],
+      },
+      {
+        label: { en: 'Analytics', de: 'Analyse' },
+        tools: 'Power BI, Plotly Dash',
+        used: [{ label: 'FFC', href: '/#role-ffc-ict' }],
       },
       {
         label: { en: 'SAP', de: 'SAP' },
-        value: {
-          en: 'S/4HANA procurement, sales and logistics, with four SAP Learning badges',
-          de: 'S/4HANA: Beschaffung, Vertrieb und Logistik, mit vier SAP-Learning-Badges', // TODO(review DE)
-        },
-      },
-      {
-        label: { en: 'Working hours', de: 'Arbeitszeiten' }, // TODO(review DE)
-        value: {
-          en: 'Remote, with flexible hours for US time zones',
-          de: 'Remote, mit flexiblen Zeiten für US-Zeitzonen', // TODO(review DE)
-        },
+        tools: 'S/4HANA, SAP Learning badges',
+        used: [{ label: 'FFC', href: '/#role-ffc-ict' }],
       },
     ],
+    /** What a recruiter checks first; shown beside the name and on the about page. */
     facts: [
       {
-        label: { en: 'Education', de: 'Studium' },
-        value: { en: 'BS Data Science, NUST SEECS', de: 'BS Data Science, NUST SEECS' },
+        label: { en: 'Now', de: 'Aktuell' },
+        value: {
+          en: 'Data Engineer Intern, Victreat Health Tech',
+          de: 'Data Engineer Intern, Victreat Health Tech',
+        },
       },
       {
-        label: { en: 'Graduating', de: 'Abschluss' },
-        value: { en: 'June 2027', de: 'Juni 2027' },
+        label: { en: 'Degree', de: 'Studium' },
+        value: { en: 'BS Data Science, NUST, June 2027', de: 'BS Data Science, NUST, Juni 2027' },
       },
       {
         label: { en: 'Based in', de: 'Standort' },
         value: { en: 'Islamabad, Pakistan', de: 'Islamabad, Pakistan' },
       },
       {
-        label: { en: 'Availability', de: 'Verfügbarkeit' },
+        label: { en: 'Hours', de: 'Arbeitszeit' },
         value: {
-          en: 'Remote, flexible hours for US time zones',
-          de: 'Remote, flexible Zeiten für US-Zeitzonen', // TODO(review DE)
+          en: 'Remote, flexible for US time zones',
+          de: 'Remote, flexibel für US-Zeitzonen',
         },
       },
     ],
   },
   experience: {
     title: { en: 'Experience', de: 'Erfahrung' },
+    lead: {
+      en: 'Five internships since April 2026, alongside my degree.',
+      de: 'Fünf Praktika seit April 2026, neben dem Studium.', // TODO(review DE)
+    },
     items: [
       {
         id: 'victreat',
         title: { en: 'Data Engineer Intern (part-time)', de: 'Data Engineer Intern (Teilzeit)' }, // TODO(review DE)
         organization: 'Victreat Health Tech',
         location: { en: 'Islamabad, Pakistan', de: 'Islamabad, Pakistan' },
-        dateRange: { en: 'Dec 2026 - Present', de: 'Dez. 2026 - Heute' },
+        dateRange: { en: 'Dec 2026 to now', de: 'Seit Dez. 2026' },
         startDate: '2026-12-01',
         endDate: null,
         isPresent: true,
         type: 'corporate',
         summary: {
-          en: 'ETL pipelines, data cleaning and pipeline reliability.',
-          de: 'ETL-Pipelines, Datenbereinigung und Pipeline-Zuverlässigkeit.', // TODO(review DE)
+          en: 'Building ETL pipelines that clean data from different sources and combine it.',
+          de: 'Ich baue ETL-Pipelines, die Daten aus verschiedenen Quellen bereinigen und zusammenführen.', // TODO(review DE)
         },
-        bullets: {
-          en: [
-            'Developing ETL pipelines covering data extraction, transformation and loading.',
-            'Building data workflows that process, clean and integrate data from different sources.',
-            'Focusing on data quality, pipeline reliability and efficient data processing.',
-          ],
-          de: [
-            'Entwicklung von ETL-Pipelines für Datenextraktion, -transformation und -laden.', // TODO(review DE)
-            'Aufbau von Daten-Workflows, die Daten aus verschiedenen Quellen verarbeiten, bereinigen und integrieren.', // TODO(review DE)
-            'Schwerpunkt auf Datenqualität, Pipeline-Zuverlässigkeit und effizienter Datenverarbeitung.', // TODO(review DE)
-          ],
-        },
+        bullets: { en: [], de: [] },
+        tools: ['ETL', 'data cleaning'],
       },
       {
         id: 'ascend-tower',
         title: { en: 'AI Engineer Intern', de: 'AI Engineer Intern' },
         organization: 'ASCEND Tower',
         location: { en: 'Islamabad, Pakistan', de: 'Islamabad, Pakistan' },
-        dateRange: { en: 'Sep 2026 - Dec 2026', de: 'Sep. 2026 - Dez. 2026' },
+        dateRange: { en: 'Sep to Dec 2026', de: 'Sep. bis Dez. 2026' },
         startDate: '2026-09-01',
         endDate: '2026-12-31',
         isPresent: false,
         type: 'corporate',
         summary: {
-          en: 'Founding engineering team: agentic workflows, reinforcement learning and digital twins.',
-          de: 'Gründungs-Engineering-Team: agentische Workflows, Reinforcement Learning und digitale Zwillinge.', // TODO(review DE)
+          en: 'Built agent workflows as part of the founding engineering team on a proprietary AI engineering platform.',
+          de: 'Agenten-Workflows gebaut, im Gründungsteam der Entwicklung einer proprietären KI-Engineering-Plattform.', // TODO(review DE)
         },
         bullets: {
           en: [
-            'Founding engineering team member on a proprietary AI engineering platform, contributing to its early technical architecture, system design and engineering direction.',
-            'Agentic AI: designed and developed agentic workflows and intelligent system components.',
-            'Reinforcement learning and multi-agent systems: learning-based decision policies, coordination and decision-making across autonomous agents.',
-            'Digital twin and 3D modelling: digital-twin architecture, 3D environment modelling and simulation-oriented systems, plus system-level hardware integration.',
+            'Worked on reinforcement learning policies that help autonomous agents coordinate and make decisions.',
+            "Contributed to the platform's early architecture, its digital twin and its 3D environment models.",
           ],
           de: [
-            'Mitglied des Gründungs-Engineering-Teams einer proprietären KI-Engineering-Plattform; Beiträge zu früher technischer Architektur, Systemdesign und technischer Ausrichtung.', // TODO(review DE)
-            'Agentische KI: Entwurf und Entwicklung agentischer Workflows und intelligenter Systemkomponenten.', // TODO(review DE)
-            'Reinforcement Learning und Multi-Agent-Systeme: lernbasierte Entscheidungsstrategien, Koordination und Entscheidungsfindung autonomer Agenten.', // TODO(review DE)
-            'Digitaler Zwilling und 3D-Modellierung: Digital-Twin-Architektur, 3D-Umgebungsmodellierung und simulationsorientierte Systeme sowie Hardware-Integration auf Systemebene.', // TODO(review DE)
+            'An Reinforcement-Learning-Strategien gearbeitet, mit denen sich autonome Agenten abstimmen und Entscheidungen treffen.',
+            'Zur frühen Architektur der Plattform, zu ihrem digitalen Zwilling und ihren 3D-Umgebungsmodellen beigetragen.',
           ],
         },
+        tools: [
+          'Agent workflows',
+          'reinforcement learning',
+          'multi-agent systems',
+          'digital twins',
+        ],
       },
       {
         id: 'nust-ai-infra',
         title: { en: 'AI Infrastructure Engineer Intern', de: 'AI Infrastructure Engineer Intern' },
         organization: 'National University of Sciences and Technology (NUST)',
         location: { en: 'Islamabad, Pakistan', de: 'Islamabad, Pakistan' },
-        dateRange: { en: 'Aug 2026 - Sep 2026', de: 'Aug. 2026 - Sep. 2026' },
+        dateRange: { en: 'Aug to Sep 2026', de: 'Aug. bis Sep. 2026' },
         startDate: '2026-08-01',
         endDate: '2026-09-30',
         isPresent: false,
         type: 'corporate',
         summary: {
-          en: 'A GPU gateway that sends each ML job to whichever GPU has memory free.',
-          de: 'Ein GPU-Gateway, das jeden ML-Job an die GPU mit freiem Speicher schickt.', // TODO(review DE)
+          en: 'Built a gateway that sends each machine learning job to a GPU with memory free.',
+          de: 'Ein Gateway gebaut, das jeden Machine-Learning-Job an eine GPU mit freiem Speicher schickt.', // TODO(review DE)
         },
         bullets: {
           en: [
-            'Designed and implemented a VRAM-aware GPU task router and inference gateway that allocates ML workloads by real-time GPU memory availability.',
-            'Built an asynchronous FastAPI gateway that routes workloads dynamically instead of relying on static GPU assignment.',
-            'Integrated Redis- and PostgreSQL-backed infrastructure with distributed task execution (Celery, Apache Airflow).',
-            'Owned the system architecture, backend implementation and deployment.',
+            'Designed the router and an asynchronous FastAPI gateway that place jobs by the GPU memory free at that moment, with no fixed assignment.',
+            'Owned the architecture, backend and deployment.',
           ],
           de: [
-            'Einen VRAM-bewussten GPU-Task-Router und ein Inferenz-Gateway entworfen und umgesetzt, das ML-Workloads nach dem verfügbaren GPU-Speicher in Echtzeit zuweist.', // TODO(review DE)
-            'Ein asynchrones FastAPI-Gateway gebaut, das Workloads dynamisch verteilt statt fester GPU-Zuweisung.', // TODO(review DE)
-            'Redis- und PostgreSQL-gestützte Infrastruktur mit verteilter Task-Ausführung (Celery, Apache Airflow) integriert.', // TODO(review DE)
-            'Verantwortung für Systemarchitektur, Backend-Implementierung und Deployment.', // TODO(review DE)
+            'Router und asynchrones FastAPI-Gateway entworfen, die Jobs nach dem gerade freien GPU-Speicher verteilen, ohne feste Zuordnung.',
+            'Architektur, Backend und Deployment verantwortet.',
           ],
         },
+        tools: ['FastAPI', 'Redis', 'PostgreSQL', 'Celery', 'Apache Airflow'],
       },
       {
         id: 'ffc-ict',
@@ -327,65 +277,56 @@ export const PROFILE = {
           en: 'ICT Intern, SAP and Data Analytics',
           de: 'ICT-Praktikant, SAP und Datenanalyse',
         },
-        organization: 'Fauji Fertilizer Company Limited (FFC)',
+        organization: 'Fauji Fertilizer Company (FFC)',
         location: { en: 'Lahore, Pakistan', de: 'Lahore, Pakistan' },
-        dateRange: { en: 'Jun 2026 - Jul 2026', de: 'Jun. 2026 - Jul. 2026' },
+        dateRange: { en: 'Jun to Jul 2026', de: 'Jun. bis Jul. 2026' },
         startDate: '2026-06-01',
         endDate: '2026-07-31',
         isPresent: false,
         type: 'corporate',
         summary: {
-          en: 'SAP S/4HANA process work, and ten years of sales analysed for demand planning.',
-          de: 'SAP-S/4HANA-Prozessarbeit und zehn Jahre Absatzdaten, analysiert für die Bedarfsplanung.', // TODO(review DE)
+          en: 'Analysed ten years of urea and DAP sales to recommend how regional warehouses should be stocked.',
+          de: 'Zehn Jahre Harnstoff- und DAP-Absatz analysiert und daraus Empfehlungen für die Bestückung regionaler Lager abgeleitet.', // TODO(review DE)
         },
         bullets: {
           en: [
-            'Worked in a live SAP S/4HANA environment across Materials Management, Sales & Distribution and Logistics Execution: delivery-block diagnosis, document-flow analysis and master-data validation across Procure-to-Pay and Order-to-Cash.',
-            "Provided baseline current-state documentation supporting FFC's ‘RISE with SAP’ transformation.",
-            'Wrote a 14-document SAP S/4HANA knowledge base covering procurement, order-to-cash, shipping and receiving, turning undocumented know-how into onboarding material.',
-            'Analysed 10 years of company urea and DAP sales by period, region and company: seasonality, market-share movements and a forecast of which regions and periods would peak, turned into recommendations for demand planning and regional warehouse stocking.',
-            'Built a market-intelligence dashboard (Plotly Dash prototype, Power BI final deliverable).',
+            'Built the market dashboard, and a small model that forecasts which regions and periods will peak.',
+            'Diagnosed delivery blocks and checked master data in a live SAP S/4HANA system, and wrote a 14-document knowledge base for onboarding.',
           ],
           de: [
-            'In einer live SAP S/4HANA-Umgebung über Materials Management, Sales & Distribution und Logistics Execution gearbeitet: Diagnose von Liefersperren, Belegflussanalyse und Stammdatenprüfung in Procure-to-Pay und Order-to-Cash.', // TODO(review DE)
-            'Basisdokumentation des Ist-Zustands als Unterstützung für FFCs „RISE with SAP“-Transformation bereitgestellt.', // TODO(review DE)
-            'Eine SAP-S/4HANA-Wissensbasis aus 14 Dokumenten zu Beschaffung, Order-to-Cash, Versand und Wareneingang verfasst, die undokumentiertes Wissen in Onboarding-Material überführt.', // TODO(review DE)
-            '10 Jahre Harnstoff- und DAP-Absatzdaten des Unternehmens nach Zeitraum, Region und Gesellschaft analysiert: Saisonalität, Marktanteilsbewegungen und eine Prognose, welche Regionen und Zeiträume ihren Höhepunkt erreichen, übersetzt in Empfehlungen für Bedarfsplanung und regionale Lagerbestückung.', // TODO(review DE)
-            'Ein Marktintelligenz-Dashboard erstellt (Plotly-Dash-Prototyp, Power BI als finales Deliverable).', // TODO(review DE)
+            'Das Markt-Dashboard gebaut, dazu ein kleines Modell, das vorhersagt, welche Regionen und Zeiträume Spitzen erreichen.',
+            'In einem produktiven SAP-S/4HANA-System Liefersperren untersucht und Stammdaten geprüft sowie eine Wissensbasis aus 14 Dokumenten für die Einarbeitung geschrieben.',
           ],
         },
+        tools: ['Power BI', 'Plotly Dash', 'SAP S/4HANA'],
+        project: 'ffc-demand-analysis',
       },
       {
         id: 'nexpred-ai',
         title: { en: 'Applied AI Engineer Intern', de: 'Applied AI Engineer Intern' },
         organization: 'NexPred Solutions',
         location: { en: 'Lahore, Pakistan (remote)', de: 'Lahore, Pakistan (remote)' },
-        dateRange: { en: 'Apr 2026 - May 2026', de: 'Apr. 2026 - Mai 2026' },
+        dateRange: { en: 'Apr to May 2026', de: 'Apr. bis Mai 2026' },
         startDate: '2026-04-01',
         endDate: '2026-05-31',
         isPresent: false,
         type: 'corporate',
         summary: {
-          en: 'Computer vision on NVIDIA Jetson for automated vehicle inspection.',
-          de: 'Computer Vision auf NVIDIA Jetson für die automatisierte Fahrzeuginspektion.', // TODO(review DE)
+          en: 'Worked on a camera system that inspects vehicles, from camera input to a prediction for each wheel.',
+          de: 'An einem Kamerasystem zur Fahrzeuginspektion gearbeitet, vom Kamerabild bis zur Vorhersage für jedes Rad.', // TODO(review DE)
         },
         bullets: {
-          en: [
-            'Contributed to an edge-AI computer vision system for automated vehicle inspection (Truck Checker, truckchecker.ai) on NVIDIA Jetson with YOLOv8 and NVIDIA DeepStream.',
-            'Worked on the vision pipeline from camera ingestion to per-wheel model predictions, including wheel-nut status detection and red-indicator confirmation.',
-            'Contributed NLP components and integrated them into broader AI application workflows.',
-          ],
+          en: ['Worked on detecting wheel-nut status and confirming red indicators.'],
           de: [
-            'An einem Edge-AI-Computer-Vision-System zur automatisierten Fahrzeuginspektion (Truck Checker, truckchecker.ai) auf NVIDIA Jetson mit YOLOv8 und NVIDIA DeepStream mitgearbeitet.', // TODO(review DE)
-            'An der Vision-Pipeline von der Kameraerfassung bis zu Modellvorhersagen pro Rad gearbeitet, einschließlich Erkennung des Radmutternstatus und Bestätigung roter Indikatoren.', // TODO(review DE)
-            'NLP-Komponenten beigetragen und in übergreifende KI-Anwendungs-Workflows integriert.', // TODO(review DE)
+            'An der Erkennung des Radmutternstatus und der Bestätigung roter Indikatoren gearbeitet.',
           ],
         },
+        tools: ['YOLOv8', 'NVIDIA Jetson', 'NVIDIA DeepStream'],
       },
     ] satisfies ExperienceItem[],
   },
   capabilities: {
-    title: { en: 'Capabilities', de: 'Kompetenzen' },
+    title: { en: 'Skills', de: 'Kenntnisse' },
     lead: {
       en: 'AI systems, data engineering, AI infrastructure, computer vision and supply chain analytics.',
       de: 'KI-Systeme, Data Engineering, KI-Infrastruktur, Computer Vision und Supply-Chain-Analytik.', // TODO(review DE)
@@ -449,10 +390,7 @@ export const PROFILE = {
     ] satisfies CapabilityGroup[],
   },
   credentials: {
-    title: {
-      en: 'Credentials & Professional Development',
-      de: 'Nachweise & berufliche Weiterbildung', // TODO(review DE)
-    },
+    title: { en: 'Credentials', de: 'Nachweise' },
     lead: {
       en: 'SAP Learning course badges, then specializations and verified coursework.',
       de: 'SAP-Lernkurs-Badges, danach Spezialisierungen und verifizierte Kursarbeit.', // TODO(review DE)
@@ -563,42 +501,6 @@ export const PROFILE = {
       },
     ] satisfies CredentialItem[],
   },
-  /**
-   * Honest notes: limits and failures stated in the LinkedIn posts and case studies, shown
-   * on the case study each one is about.
-   * Every line must trace to a real source; nothing here is invented for tone.
-   */
-  notes: {
-    items: [
-      {
-        id: 'jurisguard-check',
-        source: 'JurisGuard V2',
-        slug: 'jurisguard-v2',
-        text: {
-          en: "I built a check for unsupported answers. It didn't work well enough to ship, so the interface says what it checks and what it doesn't.",
-          de: 'Ich habe eine Prüfung auf nicht belegte Antworten gebaut. Sie war nicht gut genug für den Einsatz, daher sagt die Oberfläche, was sie prüft und was nicht.', // TODO(review DE)
-        },
-      },
-      {
-        id: 'jurisguard-retrieval',
-        source: 'JurisGuard V2',
-        slug: 'jurisguard-v2',
-        text: {
-          en: 'The 48.5% Recall@8 on LegalBench-RAG only holds when the question names its contract. I publish the failed runs next to the good ones.',
-          de: 'Die 48,5 % Recall@8 auf LegalBench-RAG gelten nur, wenn die Frage ihren Vertrag nennt. Die fehlgeschlagenen Läufe veröffentliche ich neben den guten.', // TODO(review DE)
-        },
-      },
-      {
-        id: 'hermes-gold-set',
-        source: 'HERMES',
-        slug: 'hermes',
-        text: {
-          en: 'The RAGAS scores come from a 20-question gold set I wrote myself. It is small and self-authored, so read them as direction, not as a benchmark.',
-          de: 'Die RAGAS-Werte stammen aus einem selbst geschriebenen Gold-Set mit 20 Fragen. Es ist klein und selbst erstellt, daher sind die Werte eine Richtung, keine Benchmark.', // TODO(review DE)
-        },
-      },
-    ],
-  },
   caseStudies: {
     title: { en: 'Projects', de: 'Projekte' },
     items: [
@@ -607,34 +509,36 @@ export const PROFILE = {
         slug: 'haulrank',
         title: 'HaulRank',
         line: {
-          en: 'Ranks freight loads for small carriers with a score you can reproduce. The AI explains the number and never sets it.',
-          de: 'Bewertet Frachten für kleine Speditionen mit einem reproduzierbaren Score. Die KI erklärt die Zahl, sie setzt sie nie.', // TODO(review DE)
+          en: 'Shows a small trucking company which load to take, and why.',
+          de: 'Zeigt einer kleinen Spedition, welche Fracht sie nehmen sollte und warum.', // TODO(review DE)
         },
-        aside: {
-          en: 'All 183 of its adversarial end-to-end tests pass.',
-          de: 'Alle 183 adversarialen End-to-End-Tests sind bestanden.', // TODO(review DE)
+        pitch: {
+          en: 'Small carriers weigh pay, empty miles and legal driving hours. HaulRank ranks loads with plain Python, so the same inputs give the same order. A language model explains the result and has no part in the score.',
+          de: 'Kleine Speditionen wägen Bezahlung, Leerkilometer und Lenkzeiten ab. HaulRank sortiert Frachten mit einfachem Python, sodass gleiche Eingaben dieselbe Reihenfolge ergeben. Ein Sprachmodell erklärt das Ergebnis und hat keinen Einfluss auf die Bewertung.', // TODO(review DE)
         },
-        view: 'close',
         short: {
-          en: 'A deterministic load scoring and dispatch ranking system for small carriers. It solves real routing and freight audit bottlenecks with OR-Tools (CP-SAT MIP) and Hungarian algorithms for fleet optimization, with an LLM solely for parsing intent and tool-calling.',
-          // TODO(confirm): previously said "Inspired by live logistics at FFC".
-          de: 'Ein deterministisches Lastbewertungs- und Dispatch-Ranking-System für kleine Frachtführer. Es löst Routing- und Frachtaudit-Engpässe mit OR-Tools (CP-SAT MIP) und Hungarian-Algorithmen zur Flottenoptimierung; ein LLM dient ausschließlich dem Parsen von Absichten und Tool-Calling.', // TODO(review DE)
+          en: 'Shows a small trucking company which load to take, and why.',
+          de: 'Zeigt einer kleinen Spedition, welche Fracht sie nehmen sollte und warum.', // TODO(review DE)
+        },
+        standing: {
+          en: 'Live demo on synthetic loads. No carrier has used it.',
+          de: 'Live-Demo mit synthetischen Frachten. Bisher nutzt es keine Spedition.', // TODO(review DE)
         },
         full: {
-          en: 'HaulRank applies freight discipline to load ranking: every score is reproducible, every assignment has a state, and AI never invents the number. Scoring is deterministic pure Python, with no LLM in the score path. The LLM only parses intent, calls tools, or narrates stored numbers.',
-          de: 'HaulRank wendet Frachtdisziplin auf das Last-Ranking an: jede Bewertung ist reproduzierbar, jede Zuweisung hat einen Status und die KI erfindet niemals die Zahl. Die Bewertung ist deterministisches reines Python ohne LLM im Score-Pfad. Das LLM parst nur Absichten, ruft Tools auf oder erzählt gespeicherte Zahlen.', // TODO(review DE)
+          en: "## The problem\n\nThe best-paid load can be a poor choice. The truck may have to drive hundreds of miles empty to collect it, or the driver may run out of legal hours. A dispatcher at a small carrier has to weigh all of this quickly.\n\n## The decision\n\nI kept the language model out of the ranking. A dispatcher needs to see why one load beats another, and asking twice should give the same answer. The cost is flexibility: the system only considers the factors I wrote into it.\n\n## How it works\n\nHaulRank first removes loads the truck can't carry or the driver can't finish within legal hours. It scores the rest on pay, empty miles and preferred destinations, and looks for a return load. With several trucks it uses OR-Tools to match trucks to loads.\n\nThe model turns a typed request into tool calls and describes the results. If it names a load that isn't in the results, the app replaces its text with a plain template.\n\n## The evidence\n\nIn the demo data, the Dallas truck's top-ranked single load earns about $114 an hour after fuel. Taking a load to Houston and another back earns about $188. I planted that pair in the demo data to test the search.\n\nA scripted run against the live site passed 183 checks on 14 July 2026.\n\n## What didn't work\n\nAn audit of the first version, on 12 July 2026, concluded it wasn't ready to publish. Any user could edit any load, and two trucks could be accepted for the same job. I restricted editing and added a database rule that allows one active truck per load. The audit and the fixes are in the repo.\n\n## Limits\n\nThe loads are synthetic. The app checks load numbers in the model's text, but not dollar amounts.",
+          de: '## Das Problem\n\nDie bestbezahlte Fracht kann eine schlechte Wahl sein. Vielleicht fährt der Lkw Hunderte Meilen leer dorthin, oder dem Fahrer geht die erlaubte Lenkzeit aus. In der Disposition einer kleinen Spedition muss das alles schnell abgewogen werden.\n\n## Die Entscheidung\n\nDas Sprachmodell bleibt aus der Bewertung heraus. In der Disposition muss sichtbar sein, warum eine Fracht besser ist, und zweimal gefragt sollte dieselbe Antwort kommen. Der Preis ist Flexibilität: Das System berücksichtigt nur Faktoren, die ich eingebaut habe.\n\n## So funktioniert es\n\nHaulRank entfernt zuerst Frachten, die der Lkw nicht laden kann oder die nicht in die Lenkzeit passen. Den Rest bewertet es nach Bezahlung, Leerkilometern und bevorzugten Zielen und sucht eine Rückfracht. Bei mehreren Lkw ordnet es Fahrzeuge und Frachten mit OR-Tools zu.\n\nDas Modell übersetzt eine getippte Anfrage in Tool-Aufrufe und beschreibt die Ergebnisse. Nennt es eine Fracht, die nicht in den Ergebnissen steht, ersetzt die App den Text durch eine einfache Vorlage.\n\n## Die Belege\n\nIn den Demodaten bringt die bestplatzierte Einzelfracht des Lkw in Dallas nach Kraftstoff rund 114 $ pro Stunde. Eine Fracht nach Houston und eine zurück bringen rund 188 $. Dieses Paar habe ich in die Demodaten eingebaut, um die Suche zu testen.\n\nEin Skriptlauf gegen die Live-Seite bestand am 14. Juli 2026 183 Prüfungen.\n\n## Was nicht funktioniert hat\n\nEin Audit der ersten Version vom 12. Juli 2026 kam zu dem Schluss, dass sie nicht veröffentlicht werden sollte. Alle Nutzer konnten jede Fracht bearbeiten, und zwei Lkw konnten für denselben Auftrag angenommen werden. Ich habe die Bearbeitung eingeschränkt und eine Datenbankregel ergänzt, die nur einen aktiven Lkw pro Fracht erlaubt. Audit und Korrekturen liegen im Repository.\n\n## Grenzen\n\nDie Frachten sind synthetisch. Die App prüft Frachtnummern im Text des Modells, aber keine Dollarbeträge.', // TODO(review DE)
         },
-        metrics: {
-          en: [
-            '183/183 adversarial E2E tests passed',
-            'Deterministic pure Python engine (no LLM in the score path)',
-          ],
-          de: [
-            '183/183 adversarial E2E-Tests bestanden', // TODO(review DE)
-            'Deterministische reine Python-Engine (kein LLM im Score-Pfad)', // TODO(review DE)
-          ],
-        },
-        credit: null,
+        proof: [
+          {
+            label: { en: 'The audit', de: 'Das Audit' },
+            href: 'https://github.com/hamdan-ishfaq/HAULRANK/blob/HEAD/docs/ADVERSARIAL_AUDIT.md',
+          },
+          {
+            label: { en: 'The scoring code', de: 'Der Bewertungscode' },
+            href: 'https://github.com/hamdan-ishfaq/HAULRANK/blob/HEAD/backend/apps/scoring/engine.py',
+          },
+        ],
+        figure: 'loads',
         tech: [
           tech('Python', 'language'),
           tech('OR-Tools', 'tool'),
@@ -645,7 +549,7 @@ export const PROFILE = {
         ],
         githubRepo: 'https://github.com/hamdan-ishfaq/HAULRANK',
         liveDemoUrl: 'https://haulrank.vercel.app/',
-        coverImage: '/projects/haulrank.png',
+        coverImage: null,
         tier: 0,
         order: 1,
         featured: true,
@@ -660,28 +564,27 @@ export const PROFILE = {
         slug: 'ffc-demand-analysis',
         title: 'FFC Demand Analysis',
         line: {
-          en: 'Ten years of fertilizer sales, analysed to plan regional warehouse stock.',
-          de: 'Zehn Jahre Düngemittelabsatz, analysiert für die regionale Lagerplanung.', // TODO(review DE)
+          en: 'Ten years of fertilizer sales, analysed to plan warehouse stock. Internship work; the data is confidential.',
+          de: 'Zehn Jahre Düngemittelabsatz, analysiert für die Lagerplanung. Praktikumsarbeit; die Daten sind vertraulich.', // TODO(review DE)
         },
         short: {
-          en: 'Descriptive and lightly predictive analysis of 10 years of company urea and DAP sales by period, region and company, plus a market-intelligence dashboard, to support regional warehouse stocking. Company data not published for confidentiality.',
-          de: 'Deskriptive und leicht prädiktive Analyse von 10 Jahren Harnstoff- und DAP-Absatzdaten des Unternehmens nach Zeitraum, Region und Gesellschaft, plus ein Marktintelligenz-Dashboard zur Unterstützung der regionalen Lagerbestückung. Unternehmensdaten aus Vertraulichkeitsgründen nicht veröffentlicht.', // TODO(review DE)
+          en: 'Analysed ten years of fertilizer sales to show when and where demand peaks.',
+          de: 'Zehn Jahre Düngemittelabsatz, analysiert, um zu zeigen, wann und wo die Nachfrage Spitzen erreicht.', // TODO(review DE)
+        },
+        standing: {
+          en: "Internship work at FFC. The company's data is confidential, so there are no figures here.",
+          de: 'Praktikumsarbeit bei FFC. Die Unternehmensdaten sind vertraulich, deshalb stehen hier keine Zahlen.', // TODO(review DE)
         },
         full: {
-          en: 'Method (company data not disclosed):\n\n- Source: 10 years of company urea and DAP sales by period, region and company.\n- Descriptive analysis: seasonality by fertilizer type, and market-share peaks.\n- Predictive part: a small model forecasting which regions and periods would peak.\n- Dashboard: Plotly Dash prototype, then a Power BI final deliverable.\n\nPurpose: supply chain planning for regional warehouse stocking.\n\nCompany data not published for confidentiality.',
-          de: 'Methode (Unternehmensdaten nicht offengelegt):\n\n- Quelle: 10 Jahre Harnstoff- und DAP-Absatzdaten des Unternehmens nach Zeitraum, Region und Gesellschaft.\n- Deskriptive Analyse: Saisonalität nach Düngemitteltyp und Marktanteilsspitzen.\n- Prädiktiver Teil: ein kleines Modell, das prognostiziert, welche Regionen und Zeiträume ihren Höhepunkt erreichen.\n- Dashboard: Plotly-Dash-Prototyp, danach ein Power-BI-Deliverable.\n\nZweck: Supply-Chain-Planung für die regionale Lagerbestückung.\n\nUnternehmensdaten aus Vertraulichkeitsgründen nicht veröffentlicht.', // TODO(review DE)
+          en: '## The question\n\nWhen and where does demand for urea and DAP peak, so that regional warehouses hold the right stock?\n\n## The method\n\nI looked at ten years of company sales by period, region and company. First came the seasonality of each fertilizer and how market shares moved. Then I built a small model that forecasts which regions and periods will peak.\n\n## What I delivered\n\nRecommendations for stocking the regional warehouses, and a market dashboard. I prototyped it in Plotly Dash and delivered it in Power BI.',
+          de: '## Die Frage\n\nWann und wo erreicht die Nachfrage nach Harnstoff und DAP ihre Spitzen, damit regionale Lager richtig bestückt sind?\n\n## Die Methode\n\nIch habe zehn Jahre Unternehmensabsatz nach Zeitraum, Region und Gesellschaft untersucht: zuerst die Saisonalität jedes Düngemittels und die Bewegung der Marktanteile. Danach habe ich ein kleines Modell gebaut, das vorhersagt, welche Regionen und Zeiträume Spitzen erreichen.\n\n## Was ich geliefert habe\n\nEmpfehlungen für die Bestückung der regionalen Lager und ein Markt-Dashboard, als Prototyp in Plotly Dash und als fertige Version in Power BI.', // TODO(review DE)
         },
-        metrics: {
-          en: ['Company data not published for confidentiality.'],
-          de: ['Unternehmensdaten aus Vertraulichkeitsgründen nicht veröffentlicht.'], // TODO(review DE)
-        },
-        credit: null,
         tech: [tech('Python', 'language'), tech('Plotly Dash', 'tool'), tech('Power BI', 'tool')],
         githubRepo: null,
         liveDemoUrl: null,
         coverImage: null,
         tier: 1,
-        order: 3,
+        order: 4,
         featured: true,
         published: true,
         isOngoing: false,
@@ -694,36 +597,28 @@ export const PROFILE = {
         slug: 'hermes',
         title: 'HERMES',
         line: {
-          en: 'Searches documents by meaning and by keyword, merges the two rankings, then reranks before answering.',
-          de: 'Durchsucht Dokumente nach Bedeutung und nach Stichwort, führt beide Ranglisten zusammen und sortiert sie vor der Antwort neu.', // TODO(review DE)
+          en: 'Answers questions from PDFs, web pages and videos, and links each source.',
+          de: 'Beantwortet Fragen aus PDFs, Webseiten und Videos und verlinkt jede Quelle.', // TODO(review DE)
         },
-        view: 'tool',
-        stage: 'retrieval',
         short: {
-          en: 'Hybrid retrieval-augmented generation: BGE-m3 dense retrieval, BM25 lexical search, reciprocal rank fusion (RRF) and a cross-encoder, exposed through an MCP server.',
-          de: 'Hybride Retrieval-Augmented Generation: dichte BGE-m3-Suche, lexikalische BM25-Suche, Reciprocal Rank Fusion (RRF) und ein Cross-Encoder, bereitgestellt über einen MCP-Server.', // TODO(review DE)
+          en: 'Answers questions from your PDFs, web pages and videos, and links each source.',
+          de: 'Beantwortet Fragen aus PDFs, Webseiten und Videos und verlinkt jede Quelle.', // TODO(review DE)
+        },
+        standing: {
+          en: 'Prototype, tested on a small question set I wrote myself.',
+          de: 'Prototyp, getestet mit einem kleinen, selbst geschriebenen Fragensatz.', // TODO(review DE)
         },
         full: {
-          en: 'HERMES is a hybrid retrieval-augmented generation system combining BGE-m3 dense retrieval, BM25 lexical search, reciprocal rank fusion (RRF) and a cross-encoder reranker, exposed through an MCP server. Evaluated with RAGAS on a 20-question gold set I wrote: the set is small and self-authored, so the scores are directional rather than a formal benchmark.',
-          de: 'HERMES ist ein hybrides Retrieval-Augmented-Generation-System, das dichte BGE-m3-Suche, lexikalische BM25-Suche, Reciprocal Rank Fusion (RRF) und einen Cross-Encoder-Reranker kombiniert und über einen MCP-Server bereitgestellt wird. Mit RAGAS auf einem von mir erstellten 20-Fragen-Gold-Set bewertet: Das Set ist klein und selbst erstellt, daher sind die Werte richtungsweisend und keine formale Benchmark.', // TODO(review DE)
+          en: "## The problem\n\nResearch material is spread over PDFs, web pages and videos. HERMES puts them in one place, answers questions about them, and links each answer to the page, URL or moment in the video it came from.\n\n## How it works\n\nSearching by meaning can miss exact terms. Searching by keyword can miss rephrased ones. HERMES runs both (BGE-m3 and BM25), merges the two rankings, and uses a second model to reorder the results before an answer is written. Other AI tools can use the same search through an MCP server.\n\n## The decision\n\nI scored HERMES on 20 questions. The share of needed information it found was stuck near 0.65, and tuning didn't move it. So I took the language model out and tested search alone.\n\n## The evidence\n\nSeven of the 20 questions found none of the expected text, and four of those returned no passages at all. \"What is BM25 in information retrieval?\" was one of them.\n\nI then rebuilt the test, added a reference page I wrote, switched to different search models and loosened a filter that could discard every result. After that, search found the expected text for all 20 questions.\n\n## What this doesn't show\n\nI changed the test and the system together, so I can't say how much each one helped. With four sources, and one written for the test, a perfect score only tells me the parts work together. The scored setup was also slow, averaging about 30 seconds a search.",
+          de: '## Das Problem\n\nRecherchematerial verteilt sich auf PDFs, Webseiten und Videos. HERMES führt es zusammen, beantwortet Fragen dazu und verlinkt jede Antwort mit der Seite, der URL oder der Stelle im Video, aus der sie stammt.\n\n## So funktioniert es\n\nEine Suche nach Bedeutung kann genaue Begriffe übersehen, eine Stichwortsuche umformulierte. HERMES nutzt beide (BGE-m3 und BM25), führt die Ranglisten zusammen und lässt ein zweites Modell die Ergebnisse neu ordnen, bevor eine Antwort entsteht. Andere KI-Werkzeuge können dieselbe Suche über einen MCP-Server nutzen.\n\n## Die Entscheidung\n\nIch habe HERMES mit 20 Fragen bewertet. Der Anteil der gefundenen nötigen Informationen blieb bei rund 0,65, und Feinabstimmung änderte daran nichts. Also habe ich das Sprachmodell herausgenommen und nur die Suche getestet.\n\n## Die Belege\n\nSieben der 20 Fragen fanden nichts vom erwarteten Text, vier davon lieferten gar keine Passagen. „What is BM25 in information retrieval?“ war eine davon.\n\nDanach habe ich den Test neu aufgebaut, eine selbst geschriebene Referenzseite ergänzt, andere Suchmodelle eingesetzt und einen Filter gelockert, der alle Ergebnisse verwerfen konnte. Seitdem fand die Suche den erwarteten Text für alle 20 Fragen.\n\n## Was das nicht zeigt\n\nIch habe Test und System gleichzeitig geändert und kann deshalb nicht sagen, was wie viel gebracht hat. Bei vier Quellen, davon eine für den Test geschrieben, zeigt ein perfekter Wert nur, dass die Teile zusammenspielen. Der bewertete Aufbau war außerdem langsam, im Schnitt rund 30 Sekunden pro Suche.', // TODO(review DE)
         },
-        metrics: {
-          en: [
-            'Faithfulness: 1.00',
-            'Answer relevancy: 0.87',
-            'Context precision: 0.83',
-            'Context recall: 1.00',
-            'RAGAS on a 20-question gold set I authored (small, self-authored).',
-          ],
-          de: [
-            'Treue (Faithfulness): 1.00', // TODO(review DE)
-            'Antwortrelevanz: 0.87', // TODO(review DE)
-            'Kontextpräzision: 0.83', // TODO(review DE)
-            'Kontextabdeckung (Recall): 1.00', // TODO(review DE)
-            'RAGAS auf einem von mir erstellten 20-Fragen-Gold-Set (klein, selbst erstellt).', // TODO(review DE)
-          ],
-        },
-        credit: null,
+        proof: [
+          {
+            label: { en: 'The search-only run', de: 'Der Lauf nur mit Suche' },
+            href: 'https://github.com/hamdan-ishfaq/HERMES/blob/HEAD/backend/eval/experiments/retrieval_baseline.json',
+          },
+        ],
+        figure: 'retrieval',
         tech: [
           tech('BGE-m3', 'tool'),
           tech('BM25', 'tool'),
@@ -737,7 +632,7 @@ export const PROFILE = {
         liveDemoUrl: null,
         coverImage: null,
         tier: 1,
-        order: 2,
+        order: 3,
         featured: true,
         published: true,
         isOngoing: false,
@@ -750,33 +645,31 @@ export const PROFILE = {
         slug: 'nexus',
         title: 'NEXUS',
         line: {
-          en: 'A six-node agent pipeline and MCP server that works with a Gmail inbox.',
-          de: 'Eine Agenten-Pipeline mit sechs Knoten und MCP-Server für ein Gmail-Postfach.', // TODO(review DE)
+          en: 'A prototype that sorts incoming email, drafts a reply and queues it for a person to approve.',
+          de: 'Ein Prototyp, der eingehende E-Mails sortiert, eine Antwort entwirft und sie zur Freigabe vorlegt.', // TODO(review DE)
         },
         short: {
-          en: '6-node LangGraph pipeline and MCP server with Gmail integration for structured agentic workflows.',
-          de: '6-Knoten-LangGraph-Pipeline und MCP-Server mit Gmail-Integration für strukturierte agentische Workflows.', // TODO(review DE)
+          en: 'A prototype that sorts incoming email, drafts a reply and queues it for a person to approve.',
+          de: 'Ein Prototyp, der eingehende E-Mails sortiert, eine Antwort entwirft und sie zur Freigabe vorlegt.', // TODO(review DE)
+        },
+        standing: {
+          en: 'Prototype, with no automated tests or accuracy figures yet.',
+          de: 'Prototyp, noch ohne automatisierte Tests oder Genauigkeitswerte.', // TODO(review DE)
         },
         full: {
-          en: 'NEXUS is a 6-node LangGraph pipeline and MCP server with Gmail integration. Verified with component checks, unit tests, and end-to-end coverage.',
-          de: 'NEXUS ist eine 6-Knoten-LangGraph-Pipeline und ein MCP-Server mit Gmail-Integration. Verifiziert mit Komponenten-Checks, Unit-Tests und End-to-End-Abdeckung.', // TODO(review DE)
+          en: "## How it works\n\nSix LangGraph steps handle each email: sort it, gather context, look things up, draft a reply, score the draft and decide where it goes. A draft that scores badly is rewritten with written criticism, up to a limit.\n\n## The decision\n\nA reply should only leave without review if it scores well and belongs to a routine category. In the current version every draft waits for a person.\n\n## Limits\n\nOrder lookups use three made-up orders. The quality score is one model judging another's draft, and I haven't measured how often it is right.",
+          de: '## So funktioniert es\n\nSechs LangGraph-Schritte bearbeiten jede E-Mail: einordnen, Kontext sammeln, nachschlagen, Antwort entwerfen, Entwurf bewerten und entscheiden, wohin er geht. Ein schlecht bewerteter Entwurf wird mit schriftlicher Kritik neu geschrieben, bis zu einer Obergrenze.\n\n## Die Entscheidung\n\nEine Antwort soll nur dann ohne Prüfung hinausgehen, wenn sie gut bewertet ist und in eine Routinekategorie fällt. In der aktuellen Version wartet jeder Entwurf auf einen Menschen.\n\n## Grenzen\n\nBestellabfragen nutzen drei erfundene Bestellungen. Bei der Qualitätsbewertung beurteilt ein Modell den Entwurf eines anderen, und ich habe nicht gemessen, wie oft es richtig liegt.', // TODO(review DE)
         },
-        metrics: {
-          en: ['25/25 component checks', '36 unit tests', '19/19 E2E tests'],
-          de: ['25/25 Komponenten-Checks', '36 Unit-Tests', '19/19 E2E-Tests'], // TODO(review DE)
-        },
-        credit: null,
         tech: [
           tech('LangGraph', 'framework'),
           tech('Python', 'language'),
-          tech('MCP', 'tool'),
-          tech('Gmail API', 'cloud'),
+          tech('Gmail (IMAP and SMTP)', 'cloud'),
         ],
         githubRepo: 'https://github.com/hamdan-ishfaq/NEXUS',
         liveDemoUrl: null,
         coverImage: null,
         tier: 1,
-        order: 4,
+        order: 6,
         featured: true,
         published: true,
         isOngoing: false,
@@ -789,39 +682,36 @@ export const PROFILE = {
         slug: 'jurisguard-v2',
         title: 'JurisGuard V2',
         line: {
-          en: 'Answers questions on EU and German law and checks contracts for missing clauses, on one laptop GPU with no cloud services.',
-          de: 'Beantwortet Fragen zu EU- und deutschem Recht und prüft Verträge auf fehlende Klauseln, auf einer Laptop-GPU ohne Cloud-Dienste.', // TODO(review DE)
+          en: 'Checks contracts for missing clauses on one laptop, without the cloud.',
+          de: 'Prüft Verträge auf fehlende Klauseln, auf einem Laptop und ohne Cloud.', // TODO(review DE)
         },
-        aside: {
-          en: "I also built a check for unsupported answers. It didn't work well enough to ship, and the interface says so.",
-          de: 'Ich habe auch eine Prüfung auf unbelegte Antworten gebaut. Sie war nicht gut genug für den Einsatz, und das steht so in der Oberfläche.', // TODO(review DE)
+        pitch: {
+          en: "Legal teams often can't upload client contracts to a cloud AI. JurisGuard reads them on a single laptop GPU. I tested it on ten clause types in 100 real contracts.",
+          de: 'Kanzleien und Rechtsabteilungen dürfen Mandantenverträge oft nicht in eine Cloud-KI laden. JurisGuard liest sie auf einer einzigen Laptop-GPU. Getestet habe ich es mit zehn Klauseltypen in 100 echten Verträgen.', // TODO(review DE)
         },
-        view: 'side',
         short: {
-          en: 'A legal research assistant that runs on one 6 GB laptop GPU with no cloud services. It answers questions on GDPR, German data protection law and the EU AI Act with the passages it used, and flags missing standard clauses in uploaded contracts.',
-          de: 'Ein Rechtsrechercheassistent, der auf einer einzigen 6-GB-Laptop-GPU ohne Cloud-Dienste läuft. Er beantwortet Fragen zu DSGVO, deutschem Datenschutzrecht und dem EU AI Act mit den verwendeten Passagen und erkennt fehlende Standardklauseln in hochgeladenen Verträgen.', // TODO(review DE)
+          en: 'Checks contracts for missing clauses on one laptop, without sending them to the cloud.',
+          de: 'Prüft Verträge auf fehlende Klauseln, auf einem Laptop und ohne sie in die Cloud zu schicken.', // TODO(review DE)
+        },
+        standing: {
+          en: 'On-premise prototype, not in production use. It holds no compliance certification.',
+          de: 'On-Premise-Prototyp, nicht im produktiven Einsatz und ohne Compliance-Zertifizierung.', // TODO(review DE)
         },
         full: {
-          en: "JurisGuard V2 is an on-premise legal research assistant built for documents that should never go into a cloud chatbot. It runs on a single 6 GB laptop GPU with local inference and no cloud services.\n\n- Questions on GDPR, BDSG and the EU AI Act stream back with the passages used.\n- Contract review: upload a contract and it lists missing standard clauses and quotes the ones it found.\n- Per-matter document workspaces with confidentiality levels, role-based access and an audit log.\n- A graph of how laws cite each other.\n- English and German interface, PDF and Markdown export.\n- A read-only, token-authenticated MCP server so other on-premise systems can query it.\n\nThe design is aligned to GDPR, BDSG and BSI requirements; it is not certified compliant. A check for unsupported answers did not work well enough to ship, so the interface states what it checks and what it doesn't.",
-          de: 'JurisGuard V2 ist ein On-Premise-Rechtsrechercheassistent für Dokumente, die nie in einen Cloud-Chatbot gehören. Er läuft auf einer einzigen 6-GB-Laptop-GPU mit lokaler Inferenz und ohne Cloud-Dienste.\n\n- Fragen zu DSGVO, BDSG und EU AI Act werden mit den verwendeten Passagen gestreamt beantwortet.\n- Vertragsprüfung: Ein hochgeladener Vertrag wird auf fehlende Standardklauseln geprüft; gefundene Klauseln werden zitiert.\n- Dokumenten-Workspaces pro Mandat mit Vertraulichkeitsstufen, rollenbasierter Zugriff und Audit-Log.\n- Ein Graph, wie Gesetze aufeinander verweisen.\n- Oberfläche auf Englisch und Deutsch, Export als PDF und Markdown.\n- Ein schreibgeschützter, tokenauthentifizierter MCP-Server, über den andere On-Premise-Systeme Abfragen stellen können.\n\nDas Design orientiert sich an DSGVO, BDSG und BSI; es ist nicht zertifiziert konform. Eine Prüfung auf nicht belegte Antworten funktionierte nicht gut genug für den Einsatz, daher zeigt die Oberfläche an, was sie prüft und was nicht.', // TODO(review DE)
+          en: '## The problem\n\nLegal teams often can\'t send client documents to a cloud AI service. The alternative is a small model on their own machine, and a small model can\'t read a whole contract at once. Contracts in my test data ran to about 33,000 characters. Roughly 9,000 fit.\n\n## The decision\n\nI gave the model one narrow job at a time. For each clause on a checklist, JurisGuard searches the whole contract, shows the model the best passages and asks for an exact quote.\n\nI considered an agent that chooses its own steps. I rejected it because a legal review needs a predictable number of steps that someone can audit.\n\n## How it works\n\nEvery quote is checked against the contract text. If it isn\'t there, the system tries once more, then marks the item "not verified". Each step goes into an audit log.\n\nThe same system answers questions on GDPR, German data protection law and the EU AI Act, in English or German, and shows the passages it used. Other tools on the same network can query it through a read-only MCP server.\n\n## The evidence\n\nI fixed the test before running it: 100 contracts, ten clause types, scored once.\n\n| Method | Right out of 1,000 |\n| --- | --- |\n| JurisGuard | 835 |\n| Same model, reading only the opening | 623 |\n| Always answering "missing" | 579 |\n| My earlier rule-based version | 567 |\n\nA typical legal question takes 8.5 seconds to answer on a 6 GB laptop GPU. Instructions hidden inside documents affected 1 of 120 test answers, down from 19.2% before I changed how document text is passed to the model.\n\n## What didn\'t work\n\nJurisGuard is too quick to say "missing": 126 of its 165 mistakes were clauses that were there. On exclusivity clauses it does worse than reading the opening alone.\n\nI also tried to flag answers their sources don\'t support. The best fast option caught under half of the contradictions, so I left it out, and the interface says answers aren\'t checked for this.\n\n## Limits\n\nThe test contracts are American, so German contracts are untested. Search across many contracts only works when the question names one. On the contract questions in LegalBench-RAG it found 48.5% of the right text with a name, and 0.8% without.',
+          de: '## Das Problem\n\nMandantendokumente dürfen oft nicht an einen Cloud-KI-Dienst gehen. Die Alternative ist ein kleines Modell auf dem eigenen Rechner, und ein kleines Modell kann keinen ganzen Vertrag auf einmal lesen. Die Verträge in meinen Testdaten hatten rund 33.000 Zeichen. Etwa 9.000 passen hinein.\n\n## Die Entscheidung\n\nDas Modell bekommt immer nur eine eng gefasste Aufgabe. Für jede Klausel einer Checkliste durchsucht JurisGuard den ganzen Vertrag, zeigt dem Modell die besten Passagen und verlangt ein wörtliches Zitat.\n\nIch habe einen Agenten erwogen, der seine Schritte selbst wählt. Dagegen sprach, dass eine rechtliche Prüfung eine vorhersehbare Zahl von Schritten braucht, die jemand nachvollziehen kann.\n\n## So funktioniert es\n\nJedes Zitat wird mit dem Vertragstext abgeglichen. Steht es dort nicht, versucht es das System noch einmal und markiert den Punkt dann als nicht verifiziert. Jeder Schritt landet in einem Audit-Log.\n\nDasselbe System beantwortet Fragen zu DSGVO, deutschem Datenschutzrecht und EU AI Act auf Englisch oder Deutsch und zeigt die verwendeten Passagen. Andere Werkzeuge im selben Netz können es über einen schreibgeschützten MCP-Server abfragen.\n\n## Die Belege\n\nDer Test stand fest, bevor ich ihn ausgeführt habe: 100 Verträge, zehn Klauseltypen, einmal bewertet.\n\n| Methode | Richtig von 1.000 |\n| --- | --- |\n| JurisGuard | 835 |\n| Dasselbe Modell, nur mit dem Vertragsanfang | 623 |\n| Immer mit „fehlt“ antworten | 579 |\n| Meine frühere regelbasierte Version | 567 |\n\nEine typische Rechtsfrage ist auf einer 6-GB-Laptop-GPU in 8,5 Sekunden beantwortet. In Dokumenten versteckte Anweisungen beeinflussten 1 von 120 Testantworten. Vorher waren es 19,2 %, bis ich geändert habe, wie Dokumenttext an das Modell übergeben wird.\n\n## Was nicht funktioniert hat\n\nJurisGuard sagt zu schnell „fehlt“: Bei 126 der 165 Fehler war die Klausel vorhanden. Bei Exklusivitätsklauseln ist es schlechter, als nur den Anfang zu lesen.\n\nIch wollte außerdem Antworten markieren, die ihre Quellen nicht stützen. Die beste schnelle Variante fand weniger als die Hälfte der Widersprüche. Deshalb habe ich sie weggelassen, und die Oberfläche sagt, dass Antworten darauf nicht geprüft werden.\n\n## Grenzen\n\nDie Testverträge sind amerikanisch, deutsche Verträge sind also ungetestet. Die Suche über viele Verträge funktioniert nur, wenn die Frage einen nennt. Bei den Vertragsfragen in LegalBench-RAG fand sie 48,5 % des richtigen Texts mit Namen und 0,8 % ohne.', // TODO(review DE)
         },
-        metrics: {
-          en: [
-            'Clause review: 83.5% of 1,000 checks correct across 100 real contracts, vs 62% for a single LLM call',
-            'Retrieval: 48.5% Recall@8 on LegalBench-RAG, 13 points above the baseline, when the question names its contract',
-            'Hidden instructions in uploaded documents: followed 0.8% of the time with the security layer, vs 19.2% without',
-            'Latency: 8.5 s typical, 16.8 s at the slow end, over 50 questions',
-            '250+ unit, 48 end-to-end and 16 browser tests',
-          ],
-          de: [
-            'Klauselprüfung: 83,5 % von 1.000 Prüfungen korrekt über 100 echte Verträge, gegenüber 62 % mit einem einzelnen LLM-Aufruf', // TODO(review DE)
-            'Retrieval: 48,5 % Recall@8 auf LegalBench-RAG, 13 Punkte über der Baseline, wenn die Frage ihren Vertrag nennt', // TODO(review DE)
-            'Versteckte Anweisungen in hochgeladenen Dokumenten: mit Sicherheitsschicht in 0,8 % der Fälle befolgt, ohne in 19,2 %', // TODO(review DE)
-            'Latenz: typisch 8,5 s, 16,8 s im langsamen Bereich, über 50 Fragen', // TODO(review DE)
-            '250+ Unit-, 48 End-to-End- und 16 Browser-Tests', // TODO(review DE)
-          ],
-        },
-        credit: null,
+        proof: [
+          {
+            label: { en: 'Test method and results', de: 'Testmethode und Ergebnisse' },
+            href: 'https://github.com/hamdan-ishfaq/juris-slm/blob/HEAD/eval/reports/gap_agent_2026-11/README.md',
+          },
+          {
+            label: { en: 'Scores for each clause', de: 'Werte je Klausel' },
+            href: 'https://github.com/hamdan-ishfaq/juris-slm/blob/HEAD/eval/reports/gap_agent_2026-11/cuad_test_per_clause.json',
+          },
+        ],
+        figure: 'clauses',
         tech: [
           tech('Python', 'language'),
           tech('PostgreSQL', 'database'),
@@ -830,7 +720,7 @@ export const PROFILE = {
         ],
         githubRepo: 'https://github.com/hamdan-ishfaq/juris-slm',
         liveDemoUrl: null,
-        coverImage: '/projects/jurisguard/answer.jpg',
+        coverImage: null,
         video: {
           src: '/projects/jurisguard/demo.mp4#t=4',
           poster: '/projects/jurisguard/poster.jpg',
@@ -853,24 +743,20 @@ export const PROFILE = {
         slug: 'talash',
         title: 'TALASH',
         line: {
-          en: 'Parses and matches CVs in bulk. Two-person university project; I built the pipeline.',
-          de: 'Liest und vergleicht Lebensläufe in großer Zahl. Uniprojekt zu zweit; die Pipeline habe ich gebaut.', // TODO(review DE)
+          en: 'Reads CVs in bulk. Two-person university project; I built the pipeline.',
+          de: 'Liest Lebensläufe in großer Zahl. Uniprojekt zu zweit; die Pipeline habe ich gebaut.', // TODO(review DE)
         },
         short: {
-          en: 'Asynchronous CV parsing and matching pipeline for high-volume candidate screening workflows. Two-person university project; I built the pipeline.',
-          de: 'Asynchrone Lebenslauf-Parsing- und Matching-Pipeline für Screening-Workflows mit hohem Volumen. Zwei-Personen-Universitätsprojekt; die Pipeline habe ich gebaut.', // TODO(review DE)
+          en: 'Reads and matches CVs in bulk.',
+          de: 'Liest und vergleicht Lebensläufe in großer Zahl.', // TODO(review DE)
+        },
+        standing: {
+          en: 'Two-person university project. I built the pipeline; the code is private.',
+          de: 'Uniprojekt zu zweit. Die Pipeline habe ich gebaut; der Code ist privat.', // TODO(review DE)
         },
         full: {
-          en: 'TALASH is an asynchronous CV parsing and matching pipeline built with FastAPI, Celery, Redis, Postgres and OpenRouter. It was a two-person university project; I built the pipeline.',
-          de: 'TALASH ist eine asynchrone Lebenslauf-Parsing- und Matching-Pipeline, gebaut mit FastAPI, Celery, Redis, Postgres und OpenRouter. Es war ein Zwei-Personen-Universitätsprojekt; die Pipeline habe ich gebaut.', // TODO(review DE)
-        },
-        metrics: {
-          en: [],
-          de: [],
-        },
-        credit: {
-          en: 'Two-person university project; I built the pipeline.',
-          de: 'Zwei-Personen-Universitätsprojekt; die Pipeline habe ich gebaut.', // TODO(review DE)
+          en: '## How it works\n\nUploaded CVs go into a queue, so many can be processed at once without holding up the app. Celery workers parse each one, a hosted language model extracts the details, and the results are stored in Postgres for matching. FastAPI serves the app and Redis carries the queue.',
+          de: '## So funktioniert es\n\nHochgeladene Lebensläufe landen in einer Warteschlange, sodass viele gleichzeitig verarbeitet werden, ohne die App aufzuhalten. Celery-Worker lesen jeden einzelnen, ein gehostetes Sprachmodell extrahiert die Angaben, und die Ergebnisse liegen für den Abgleich in Postgres. FastAPI stellt die App bereit, Redis die Warteschlange.', // TODO(review DE)
         },
         tech: [
           tech('FastAPI', 'framework'),
@@ -894,21 +780,23 @@ export const PROFILE = {
       {
         id: 'case-final-year-project',
         slug: 'final-year-project',
-        title: 'Offline Judicial AI (Final Year Project)',
+        title: 'Offline Judicial AI',
         line: {
-          en: 'Offline legal research for courts. I lead retrieval in a team of three.',
-          de: 'Offline-Rechtsrecherche für Gerichte. Ich leite das Retrieval in einem Dreierteam.', // TODO(review DE)
+          en: 'Legal research for courts that runs offline. I lead retrieval in a team of three. In progress.',
+          de: 'Rechtsrecherche für Gerichte, die offline läuft. Ich leite das Retrieval in einem Dreierteam. In Arbeit.', // TODO(review DE)
         },
         short: {
-          en: 'Secure, Offline AI System for Legal Research and Workflow Support in Judicial Environments. A three-person team where I lead the GraphRAG and retriever work. In progress.',
-          de: 'Sicheres, Offline-KI-System für juristische Recherche und Workflow-Unterstützung in Justizumgebungen. Ein Drei-Personen-Team, in dem ich die GraphRAG- und Retriever-Arbeit leite. In Arbeit.', // TODO(review DE)
+          en: 'Legal research for courts that runs without an internet connection.',
+          de: 'Rechtsrecherche für Gerichte, die ohne Internetverbindung läuft.', // TODO(review DE)
+        },
+        standing: {
+          en: 'Final-year project in a team of three, in progress. I lead retrieval, the part that finds the right past judgments.',
+          de: 'Abschlussprojekt in einem Dreierteam, in Arbeit. Ich leite das Retrieval, also den Teil, der die passenden früheren Urteile findet.', // TODO(review DE)
         },
         full: {
-          en: 'An in-progress final-year project: a secure, offline AI system for legal research and workflow support in judicial environments. It is a three-person team, and I lead the GraphRAG and retriever work, focused on grounded legal retrieval. No outcome claims yet.',
-          de: 'Ein laufendes Abschlussprojekt: ein sicheres, Offline-KI-System für juristische Recherche und Workflow-Unterstützung in Justizumgebungen. Es ist ein Drei-Personen-Team, und ich leite die GraphRAG- und Retriever-Arbeit mit Fokus auf fundiertes juristisches Retrieval. Noch keine Ergebnisaussagen.', // TODO(review DE)
+          en: "## The problem\n\nA judgment often rests on earlier judgments, and finding them takes time. The system is meant to run entirely on a court's own computers.\n\n## The decision\n\nRunning offline limits the size of the model we can use, so finding the right passages matters more. We link the citations between cases (GraphRAG), so a search can follow one judgment to the next.\n\n## Where it stands\n\nWe have no retrieval results yet. I will publish them here with the test method.",
+          de: '## Das Problem\n\nEin Urteil stützt sich oft auf frühere Urteile, und sie zu finden kostet Zeit. Das System soll vollständig auf den Rechnern eines Gerichts laufen.\n\n## Die Entscheidung\n\nDer Offline-Betrieb begrenzt die Größe des Modells. Umso wichtiger ist es, die richtigen Passagen zu finden. Wir verknüpfen die Zitate zwischen den Fällen (GraphRAG), damit eine Suche von einem Urteil zum nächsten gelangt.\n\n## Stand\n\nEs gibt noch keine Retrieval-Ergebnisse. Ich werde sie hier mit der Testmethode veröffentlichen.', // TODO(review DE)
         },
-        metrics: { en: [], de: [] },
-        credit: null,
         tech: [
           tech('GraphRAG', 'tool'),
           tech('Python', 'language'),
@@ -918,7 +806,7 @@ export const PROFILE = {
         liveDemoUrl: null,
         coverImage: null,
         tier: 1,
-        order: 6,
+        order: 2,
         featured: true,
         published: true,
         isOngoing: true,
@@ -935,12 +823,11 @@ export const PROFILE = {
 export type StudyVideo = { src: string; poster: string; caption: string };
 
 export type ResolvedCaseStudy = Project & {
-  metrics: string[];
   line: string;
-  aside?: string;
-  view?: 'side' | 'close' | 'tool';
-  stage?: 'retrieval';
-  credit?: string;
+  standing: string;
+  pitch?: string;
+  proof: { label: string; href: string }[];
+  figure?: CaseStudyData['figure'];
   video?: StudyVideo;
 };
 
@@ -972,12 +859,11 @@ export function resolveCaseStudy(study: CaseStudyData, locale: Locale): Resolved
     published: study.published,
     created_at: '',
     updated_at: '',
-    metrics: study.metrics[locale],
     line: study.line[locale],
-    ...(study.stage ? { stage: study.stage } : {}),
-    ...(study.aside ? { aside: study.aside[locale] } : {}),
-    ...(study.view ? { view: study.view } : {}),
-    ...(study.credit ? { credit: study.credit[locale] } : {}),
+    standing: study.standing[locale],
+    proof: (study.proof ?? []).map(({ label, href }) => ({ label: label[locale], href })),
+    ...(study.pitch ? { pitch: study.pitch[locale] } : {}),
+    ...(study.figure ? { figure: study.figure } : {}),
     ...(study.video ? { video: { ...study.video, caption: study.video.caption[locale] } } : {}),
   };
 }
@@ -1003,7 +889,7 @@ export function getExperience(locale: Locale): TimelineEvent[] {
     date_range: item.dateRange[locale],
     start_date: item.startDate ?? '',
     end_date: item.endDate,
-    description: item.bullets[locale],
+    description: [item.summary[locale], ...item.bullets[locale], ...item.tools],
     logo_url: null,
     order: index,
   }));

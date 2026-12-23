@@ -88,7 +88,7 @@ export function StudyVideo({ video, title, className = '', fill = false }: Study
             type="button"
             onClick={toggle}
             aria-label={playing ? t('video.pause') : t('video.play')}
-            className="pointer-events-auto flex size-10 items-center justify-center rounded-lg bg-white/90 text-[oklch(0.23_0.055_155)] transition-transform duration-200 active:scale-95"
+            className="pointer-events-auto flex size-10 items-center justify-center rounded-lg bg-white text-[#231c10] transition-transform duration-200 active:scale-95"
           >
             {playing ? <PauseIcon size={16} weight="fill" /> : <PlayIcon size={16} weight="fill" />}
           </button>
@@ -96,7 +96,7 @@ export function StudyVideo({ video, title, className = '', fill = false }: Study
             type="button"
             onClick={fullscreen}
             aria-label={t('video.fullscreen')}
-            className="pointer-events-auto flex size-10 items-center justify-center rounded-lg bg-white/90 text-[oklch(0.23_0.055_155)] transition-transform duration-200 active:scale-95"
+            className="pointer-events-auto flex size-10 items-center justify-center rounded-lg bg-white text-[#231c10] transition-transform duration-200 active:scale-95"
           >
             <ArrowsOutSimpleIcon size={16} weight="bold" />
           </button>

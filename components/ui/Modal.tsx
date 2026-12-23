@@ -87,9 +87,9 @@ export function Modal({ isOpen, onClose, title, children, id, size = 'md' }: Mod
   if (!isOpen || typeof document === 'undefined') return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-[100]" data-lenis-prevent>
+    <div className="fixed inset-0 z-[100]">
       <div
-        className="absolute inset-0 bg-[oklch(0.2_0.05_155/0.45)] backdrop-blur-sm"
+        className="absolute inset-0 bg-[rgb(35_28_16/0.55)]"
         aria-hidden="true"
         onClick={handleBackdropClose}
       />

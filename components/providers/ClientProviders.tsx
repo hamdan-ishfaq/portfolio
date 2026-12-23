@@ -1,6 +1,5 @@
 'use client';
 
-import { MotionConfig } from 'framer-motion';
 import type { Locale } from '@/lib/i18n';
 import { LocaleProvider } from '@/components/providers/LocaleProvider';
 import { ToastProvider } from '@/components/ui/Toast';
@@ -13,9 +12,7 @@ type ClientProvidersProps = {
 export function ClientProviders({ children, initialLocale }: ClientProvidersProps) {
   return (
     <LocaleProvider initialLocale={initialLocale}>
-      <ToastProvider>
-        <MotionConfig reducedMotion="user">{children}</MotionConfig>
-      </ToastProvider>
+      <ToastProvider>{children}</ToastProvider>
     </LocaleProvider>
   );
 }

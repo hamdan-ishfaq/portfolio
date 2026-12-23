@@ -68,7 +68,7 @@ export function Skills() {
                           aria-expanded={isOpen}
                           aria-controls={`evidence-${group.id}`}
                           onClick={() => setSelected(isOpen ? null : skill)}
-                          className={`min-h-10 rounded-lg border px-4 py-1.5 text-left text-[0.9375rem] font-medium transition-colors duration-200 ${
+                          className={`min-h-11 cursor-pointer rounded-lg first-letter:uppercase border px-4 py-1.5 text-left text-[0.9375rem] font-medium transition-colors duration-200 ${
                             isOpen
                               ? 'border-primary bg-primary text-on-primary'
                               : 'border-[var(--ds-border-strong)] bg-[var(--ds-input-bg)] text-on-surface hover:border-primary hover:text-primary'
@@ -91,7 +91,7 @@ export function Skills() {
                             <li key={source.id}>
                               <Link
                                 href={source.href}
-                                className="link-underline inline-block py-1.5 text-[1rem] font-semibold text-primary"
+                                className="inline-link inline-block py-1.5 text-[1rem] font-semibold text-primary"
                               >
                                 {source.title}
                               </Link>

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { cookies } from 'next/headers';
-import { Schibsted_Grotesk } from 'next/font/google';
+import { Encode_Sans } from 'next/font/google';
 import { GeistMono } from 'geist/font/mono';
 import { Analytics } from '@vercel/analytics/react';
 import { ClientProviders } from '@/components/providers/ClientProviders';
@@ -8,35 +8,36 @@ import { SkipLink } from '@/components/ui/SkipLink';
 import { LOCALE_COOKIE, parseLocale, parseTheme, THEME_COOKIE } from '@/lib/preferences';
 import './globals.css';
 
-/** One family for display, text and labels, set apart by weight and size. */
-const schibsted = Schibsted_Grotesk({
+/** One family throughout. The width axis lets the name open to full width on first load. */
+const encode = Encode_Sans({
   subsets: ['latin', 'latin-ext'],
-  variable: '--font-schibsted',
+  axes: ['wdth'],
+  variable: '--font-encode',
   display: 'swap',
 });
 
 export const viewport: Viewport = {
-  themeColor: '#123F2E',
+  themeColor: '#F5BC2C',
 };
 
 export const metadata: Metadata = {
   title: {
-    default: 'Muhammad Hamdan Ishfaq | Data Engineering & AI Systems',
+    default: 'Muhammad Hamdan Ishfaq | Data and AI engineering',
     template: '%s | Muhammad Hamdan Ishfaq',
   },
   description:
-    'Data engineer building agentic AI, on-premise LLM systems and AI infrastructure. Data Engineer Intern @ Victreat Health Tech · Ex-ASCEND Tower · Ex-FFC · BS Data Science, NUST.',
+    'Data engineer intern and final-year data science student at NUST. Builds data pipelines and local AI systems, and shows how each one was tested.',
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
   openGraph: {
     type: 'website',
     locale: 'en_US',
     alternateLocale: 'de_DE',
-    siteName: 'Muhammad Hamdan Ishfaq — Data Engineering & AI Systems',
+    siteName: 'Muhammad Hamdan Ishfaq',
   },
   twitter: {
     card: 'summary_large_image',
     description:
-      'Data engineer building agentic AI, on-premise LLM systems and AI infrastructure. Data Engineer Intern @ Victreat Health Tech · Ex-ASCEND Tower · Ex-FFC · BS Data Science, NUST.',
+      'Data engineer intern and final-year data science student at NUST. Builds data pipelines and local AI systems, and shows how each one was tested.',
   },
   robots: {
     index: true,
@@ -57,7 +58,7 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
-      className={`${schibsted.variable} ${GeistMono.variable}${isDark ? ' dark' : ''}`}
+      className={`${encode.variable} ${GeistMono.variable}${isDark ? ' dark' : ''}`}
       suppressHydrationWarning
     >
       <head>

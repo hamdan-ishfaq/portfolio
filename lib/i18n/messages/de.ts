@@ -56,9 +56,12 @@ export const de: Messages = {
     group: { action: 'Aktion', section: 'Abschnitt', role: 'Station', project: 'Projekt' }, // TODO(review DE)
   },
   about: {
-    more: 'Werdegang, Kompetenzen und Nachweise', // TODO(review DE)
+    more: 'Alle Kenntnisse und Nachweise', // TODO(review DE)
+    usedAt: 'Eingesetzt bei', // TODO(review DE)
   },
   diagram: {
+    caption:
+      'So sucht HERMES, an erfundenen Dokumenten gezeigt: Es sortiert sie zweimal, vereint beide Ranglisten, und ein zweites Modell wählt die besten drei.', // TODO(review DE)
     aria: 'Zwei Ranglisten derselben Dokumente, eine nach Bedeutung und eine nach Stichwort, zusammengeführt und dann auf die besten drei neu sortiert', // TODO(review DE)
     dense: 'Nach Bedeutung', // TODO(review DE)
     lexical: 'Nach Stichwort', // TODO(review DE)
@@ -69,67 +72,61 @@ export const de: Messages = {
     hint: 'Wählen Sie eine Kompetenz, um zu sehen, wo ich sie eingesetzt habe.', // TODO(review DE)
     usedIn: '{skill} kam zum Einsatz bei', // TODO(review DE)
   },
-  hero: {
-    evidenceAria: 'Benchmark-Ergebnisse für JurisGuard V2', // TODO(review DE)
-    measured: 'Gemessen', // TODO(review DE)
-    reference: 'Referenz', // TODO(review DE)
-    readoutNote: 'Jeder Balken hat seine eigene Skala, daneben angegeben.', // TODO(review DE)
-  },
   video: {
     play: 'Aufnahme abspielen', // TODO(review DE)
     pause: 'Aufnahme pausieren', // TODO(review DE)
     fullscreen: 'Im Vollbild mit Ton ansehen', // TODO(review DE)
   },
-  // TODO(review DE): field and rank
-  field: {
-    group: 'Welches System gezeigt wird',
-    jurisName: 'JurisGuard',
-    singleName: 'Ein KI-Aufruf',
-    juris:
-      'Jedes Quadrat ist eine Klauselprüfung an einem echten Vertrag. Mein System JurisGuard lag bei 835 von 1.000 richtig. Die 165 orangefarbenen Prüfungen waren falsch.',
-    single:
-      'Ein einzelner KI-Aufruf löst bei derselben Aufgabe rund 620 von 1.000 richtig. Die orangefarbenen Prüfungen sind falsch.',
-    jurisAria: '1.000 Klauselprüfungen: 835 richtig, 165 falsch',
-    singleAria: '1.000 Klauselprüfungen mit einem KI-Aufruf: rund 620 richtig, 380 falsch',
+  piles: {
+    group: 'Wie die Verträge geprüft wurden', // TODO(review DE)
+    score: '{n} von 1.000 Prüfungen richtig.', // TODO(review DE)
+    agentName: 'JurisGuard', // TODO(review DE)
+    openingName: 'Nur der Anfang', // TODO(review DE)
+    missingName: 'Immer „fehlt“', // TODO(review DE)
+    agent:
+      'JurisGuard durchsucht für jede Klausel den ganzen Vertrag. Die roten Quadrate sind die falschen Prüfungen.', // TODO(review DE)
+    opening:
+      'Dasselbe Modell liest nur die ersten 9.000 Zeichen jedes Vertrags. Klauseln, die später kommen, entgehen ihm.', // TODO(review DE)
+    missing:
+      'Ganz ohne Modell: Jede Klausel gilt als fehlend. Ein brauchbares System muss das übertreffen.', // TODO(review DE)
+    table: 'Richtige Antworten bei 100 Verträgen, je Klausel und Methode', // TODO(review DE)
+    clause: 'Klausel', // TODO(review DE)
   },
-  rank: {
-    group: 'Beispiel-Ranglisten. Wählen Sie ein Dokument, um ihm zu folgen.',
-    meaning: 'Bedeutung',
-    keyword: 'Stichwort',
-    merged: 'Vereint',
-    doc: 'Dok. {doc}',
-    note: 'Im Beispiel steht Dokument {doc} {meaning} und {keyword}. Damit steht es {merged}.',
-    meaningPlace: 'nach Bedeutung auf Platz {n}',
-    meaningOut: 'nach Bedeutung nicht unter den ersten fünf',
-    keywordPlace: 'nach Stichwort auf Platz {n}',
-    keywordOut: 'nach Stichwort nicht unter den ersten fünf',
-    mergedPlace: 'in der vereinten Liste auf Platz {n}',
-    mergedOut: 'nicht unter den ersten fünf der vereinten Liste',
+  loads: {
+    group: 'Schritte der Auswahl', // TODO(review DE)
+    allName: 'Alle Frachten', // TODO(review DE)
+    trailerName: 'Passender Auflieger', // TODO(review DE)
+    hoursName: 'Lenkzeit', // TODO(review DE)
+    pairName: 'Bestes Paar', // TODO(review DE)
+    all: '58 Frachten in der Demo-Börse, für einen Lkw in Dallas.', // TODO(review DE)
+    trailer: '{n} Frachten bleiben übrig. Die anderen brauchen einen anderen Auflieger.', // TODO(review DE)
+    hours: '{n} Frachten bleiben übrig. Die anderen passen nicht in die 14 erlaubten Stunden.', // TODO(review DE)
+    pair: 'Mit einer Fracht nach Houston und mit einer anderen zurück bringt nach Kraftstoff {pair} pro Stunde. Die bestplatzierte Einzelfracht bringt {single}. Die Frachten sind synthetisch, und dieses Paar habe ich zum Testen der Suche eingebaut.', // TODO(review DE)
+    boardPile: 'In der Börse', // TODO(review DE)
+    trailerPile: 'Anderer Auflieger', // TODO(review DE)
+    hoursPile: 'Zu viele Stunden', // TODO(review DE)
+    pairPile: 'Bestes Paar', // TODO(review DE)
   },
   experience: {
-    rolesAria: 'Stationen',
-    current: 'Aktuell',
-    months: '{n} Mon.',
-    openLab: 'P2P-Prozesslabor öffnen',
+    openLab: 'Den SAP-Prozess in 3D durchlaufen', // TODO(review DE)
+    project: 'Mehr zur Absatzanalyse', // TODO(review DE)
+    tools: 'Werkzeuge', // TODO(review DE)
   },
   certifications: {
     verify: 'Nachweis anzeigen',
   },
   projects: {
-    featured: 'Flaggschiff',
-    caseStudy: 'Fallstudie',
-    caseStudies: 'Fallstudien',
     more: 'Weitere Projekte', // TODO(review DE)
-    viewCaseStudy: 'Fallstudie lesen',
-    liveDemo: 'Live-Demo ausprobieren',
-    code: 'Code ansehen',
-    inProgress: 'In Arbeit',
+    viewCaseStudy: 'Fallstudie lesen', // TODO(review DE)
+    opening: 'Wird geöffnet …', // TODO(review DE)
+    liveDemo: 'Live-Demo ausprobieren', // TODO(review DE)
+    demoNote: 'Der erste Aufruf kann eine Minute dauern.', // TODO(review DE)
+    code: 'Code ansehen', // TODO(review DE)
+    private: 'Code ist privat', // TODO(review DE)
   },
   contact: {
     title: 'Sie suchen Verstärkung für Data oder AI Engineering?', // TODO(review DE)
     lead: 'Erzählen Sie mir von der Rolle. Ich antworte meist innerhalb von 48 Stunden.', // TODO(review DE)
-    direct: 'Oder direkt erreichen',
-    write: 'Nachricht schreiben', // TODO(review DE)
     copyEmail: 'E-Mail-Adresse kopieren', // TODO(review DE)
     emailCopied: 'E-Mail-Adresse kopiert', // TODO(review DE)
     name: 'Name',
@@ -141,10 +138,9 @@ export const de: Messages = {
     message: 'Nachricht',
     messagePlaceholder: 'Rolle, Team und Zeitplan',
     send: 'Nachricht senden',
-    success: 'Nachricht gesendet. Ich melde mich bald bei Ihnen.',
+    success: 'Nachricht gesendet. Ich antworte per E-Mail.', // TODO(review DE)
     rateLimited: 'Sie senden Nachrichten zu schnell. Bitte versuchen Sie es später erneut.',
-    failed: 'Nachricht konnte nicht gesendet werden. Bitte erneut versuchen.',
-    unexpected: 'Ein unerwarteter Fehler ist aufgetreten.',
+    failed: 'Ihre Nachricht wurde nicht gesendet. Bitte schreiben Sie an {email}.', // TODO(review DE)
     validation: {
       nameRequired: 'Name ist erforderlich',
       emailRequired: 'Gültige E-Mail ist erforderlich',
@@ -166,19 +162,16 @@ export const de: Messages = {
   },
   projectPage: {
     back: 'Alle Projekte', // TODO(review DE)
-    next: 'Nächste Fallstudie', // TODO(review DE)
-    results: 'Ergebnisse',
-    limits: 'Grenzen', // TODO(review DE)
-    stack: 'Technologien',
-    getInTouch: 'Kontakt aufnehmen', // TODO(review DE)
-    requestDemo: 'Live-Demo anfragen',
-    liveDemo: 'Live-Demo',
-    overview: 'Überblick',
-    devlog: 'Devlog',
-    discussion: 'Diskussion',
-    status: 'Status',
-    timeline: 'Zeitraum',
-    noComments: 'Noch keine Kommentare.',
+    next: 'Nächstes Projekt', // TODO(review DE)
+    proof: 'Quellen', // TODO(review DE)
+    stack: 'Gebaut mit', // TODO(review DE)
+    recording: 'Aufnahme', // TODO(review DE)
+    getInTouch: 'E-Mail schreiben', // TODO(review DE)
+    requestDemo: 'Vorführung anfragen', // TODO(review DE)
+    writeUp: 'Überblick', // TODO(review DE)
+    devlog: 'Entwicklungstagebuch', // TODO(review DE)
+    discussion: 'Kommentare', // TODO(review DE)
+    noComments: 'Noch keine Kommentare.', // TODO(review DE)
   },
   comments: {
     nameLabel: 'Ihr Name',

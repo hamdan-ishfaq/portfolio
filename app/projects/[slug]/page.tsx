@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
 import { notFound } from 'next/navigation';
-import { getPublicProject, getPublicSettings } from '@/lib/content/public-data';
+import { getPublicProject, getPublicSettings, type PublicProject } from '@/lib/content/public-data';
 import { adminSupabase } from '@/lib/supabase/admin';
 import { Footer } from '@/components/public/Footer';
 import { ProjectClientWrapper } from './ProjectClientWrapper';
@@ -28,10 +28,21 @@ function getStaticCase(slug: string, locale: Locale): Project | null {
   return study && study.published ? resolveCaseStudy(study, locale) : null;
 }
 
+/**
+ * The copy in `profile.ts` is the checked version, so it wins over an older database record of the
+ * same project. The record still supplies the id, which comments and requests are filed under.
+ */
+function chooseProject(record: PublicProject | null, slug: string, locale: Locale): Project | null {
+  const curated = getStaticCase(slug, locale);
+  if (!curated || !record) return curated ?? record?.project ?? null;
+  const { id, loom_video_id_demo, loom_video_id_arch } = record.project;
+  return { ...curated, id, loom_video_id_demo, loom_video_id_arch };
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const [locale, record] = await Promise.all([getLocale(), getPublicProject(slug)]);
-  const resolved = record?.project ?? getStaticCase(slug, locale);
+  const resolved = chooseProject(record, slug, locale);
 
   if (!resolved) {
     return { title: 'Project Not Found' };
@@ -100,7 +111,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
     getPublicProject(slug),
   ]);
   const siteUrl = getSiteUrl();
-  const project = record?.project ?? getStaticCase(slug, locale);
+  const project = chooseProject(record, slug, locale);
 
   if (!project) {
     notFound();

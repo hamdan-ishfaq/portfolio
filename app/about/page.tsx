@@ -9,7 +9,7 @@ import { PROFILE } from '@/lib/content/profile';
 
 export const metadata: Metadata = {
   title: 'About',
-  description: PROFILE.about.paragraphs.en[0],
+  description: PROFILE.about.statement.en,
   alternates: { canonical: '/about' },
 };
 
@@ -25,7 +25,7 @@ export default async function About() {
           <ContactForm settings={settings} />
         </main>
       </ViewTransition>
-      <Footer settings={settings} onOrange />
+      <Footer settings={settings} onMarker />
     </>
   );
 }
