@@ -33,6 +33,8 @@ function getStaticCase(slug: string, locale: Locale): Project | null {
  * same project. The record still supplies the id, which comments and requests are filed under.
  */
 function chooseProject(record: PublicProject | null, slug: string, locale: Locale): Project | null {
+  // A project hidden in `profile.ts` stays hidden, whatever an older record says.
+  if (getStaticCaseStudy(slug)?.published === false) return null;
   const curated = getStaticCase(slug, locale);
   if (!curated || !record) return curated ?? record?.project ?? null;
   const { id, loom_video_id_demo, loom_video_id_arch } = record.project;

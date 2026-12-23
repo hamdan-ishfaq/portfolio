@@ -151,7 +151,7 @@ export function ClausePiles() {
     surface.width = box.width * ratio;
     surface.height = box.height * ratio;
     const style = getComputedStyle(ul);
-    const colors = [style.getPropertyValue('--good'), style.getPropertyValue('--wrong')];
+    const colors = [style.getPropertyValue('--right'), style.getPropertyValue('--wrong')];
     ul.dataset.moving = '';
 
     const draw = (time: number) => {

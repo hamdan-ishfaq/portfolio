@@ -64,7 +64,7 @@ export type CaseStudyData = {
   title: string;
   /** One plain sentence for the home page list. */
   line: L10n;
-  /** The home page paragraph of the two projects shown in full. */
+  /** The home page paragraph of the projects shown in full. */
   pitch?: L10n;
   /** What it does, in one sentence. Opens the case study and describes the page to search engines. */
   short: L10n;
@@ -75,7 +75,7 @@ export type CaseStudyData = {
   /** The files behind the numbers. */
   proof?: { label: L10n; href: string }[];
   /** The figure that shows the result, drawn from the project's own data. */
-  figure?: 'clauses' | 'loads' | 'retrieval';
+  figure?: 'clauses' | 'loads' | 'matches' | 'retrieval';
   tech: TechStackItem[];
   githubRepo: string | null;
   liveDemoUrl: string | null;
@@ -125,8 +125,9 @@ export const PROFILE = {
     core: [
       {
         label: { en: 'Data', de: 'Daten' },
-        tools: 'Python, SQL, PostgreSQL, Redis, Celery, Apache Airflow',
+        tools: 'Python, SQL, dbt, DuckDB, PostgreSQL, Redis, Celery, Apache Airflow',
         used: [
+          { label: 'DocFlow', href: '/projects/docflow' },
           { label: 'NUST', href: '/#role-nust-ai-infra' },
           { label: 'TALASH', href: '/projects/talash' },
         ],
@@ -291,11 +292,11 @@ export const PROFILE = {
         bullets: {
           en: [
             'Built the market dashboard, and a small model that forecasts which regions and periods will peak.',
-            'Diagnosed delivery blocks and checked master data in a live SAP S/4HANA system, and wrote a 14-document knowledge base for onboarding.',
+            'Diagnosed delivery blocks and checked master data in a live SAP S/4HANA system, and compiled a 14-document knowledge base for onboarding.',
           ],
           de: [
             'Das Markt-Dashboard gebaut, dazu ein kleines Modell, das vorhersagt, welche Regionen und Zeiträume Spitzen erreichen.',
-            'In einem produktiven SAP-S/4HANA-System Liefersperren untersucht und Stammdaten geprüft sowie eine Wissensbasis aus 14 Dokumenten für die Einarbeitung geschrieben.',
+            'In einem produktiven SAP-S/4HANA-System Liefersperren untersucht und Stammdaten geprüft sowie eine Wissensbasis aus 14 Dokumenten für die Einarbeitung zusammengestellt.',
           ],
         },
         tools: ['Power BI', 'Plotly Dash', 'SAP S/4HANA'],
@@ -351,6 +352,8 @@ export const PROFILE = {
         title: { en: 'Data Engineering', de: 'Data Engineering' },
         items: [
           'ETL pipelines',
+          'dbt',
+          'DuckDB',
           'Data cleaning',
           'Python',
           'SQL',
@@ -505,6 +508,129 @@ export const PROFILE = {
     title: { en: 'Projects', de: 'Projekte' },
     items: [
       {
+        // TODO(review DE)
+        id: 'case-docflow',
+        slug: 'docflow',
+        title: 'DocFlow',
+        line: {
+          en: 'Shows which of 251,734 real purchase order items went wrong.',
+          de: 'Zeigt, bei welchen von 251.734 echten Bestellpositionen es gehakt hat.',
+        },
+        pitch: {
+          en: 'When a company buys something, the order, the delivery and the invoice should agree. DocFlow rebuilds 1.6 million real purchasing events into clean tables and gives every order item one status, with the events that explain it.',
+          de: 'Beim Einkauf sollten Bestellung, Lieferung und Rechnung zusammenpassen. DocFlow baut 1,6 Millionen echte Einkaufsereignisse zu sauberen Tabellen um und gibt jeder Bestellposition einen Status, samt den Ereignissen, die ihn erklären.',
+        },
+        short: {
+          en: 'Rebuilds a real purchasing log into clean tables and shows where orders, deliveries and invoices disagree.',
+          de: 'Baut ein echtes Einkaufsprotokoll zu sauberen Tabellen um und zeigt, wo Bestellung, Lieferung und Rechnung nicht zusammenpassen.',
+        },
+        standing: {
+          en: 'My own study on public data, without a client. The code is not public yet.',
+          de: 'Eigene Studie mit öffentlichen Daten, ohne Auftraggeber. Der Code ist noch nicht öffentlich.',
+        },
+        full: {
+          en: "## The problem\n\nA company pays an invoice when it agrees with the order and the delivery. When it doesn't, someone has to look into it. The events that explain why are spread over a long log.\n\n## How it works\n\nThe data is the public BPI Challenge 2019 log from a real, anonymised company: 1,595,923 events for 251,734 order items. DocFlow streams it into DuckDB and uses dbt to rebuild it as tables shaped like SAP's. Python rules then give each item one status and keep the ids of the events behind it. A read-only API and an Excel export serve the results.\n\n## The decision\n\nI first wrote a rule that flagged invoices above the order value. It found 102 items. When I checked them, the logged value turned out to be per delivery, not per order, so the invoices were normal. I removed the rule and wrote down why.\n\n## The evidence\n\nOf the items that were invoiced and resolved, 78.3% matched the first time. Another 39,741 items were blocked and later released. Blocked invoices took a median of 50.8 days to clear, against 38.8 for matched ones. That is an association, not proof that the block caused the delay.\n\n654 items were paid before the goods arrived.\n\n## Limits\n\nI haven't measured how often the rules are right. A sample of 200 items is set aside to be labelled by hand. The tables are shaped like SAP's, but no SAP system was involved.",
+          de: '## Das Problem\n\nEin Unternehmen bezahlt eine Rechnung, wenn sie zu Bestellung und Lieferung passt. Passt sie nicht, muss jemand nachsehen. Die Ereignisse, die den Grund zeigen, verteilen sich über ein langes Protokoll.\n\n## So funktioniert es\n\nDie Daten stammen aus dem öffentlichen Protokoll der BPI Challenge 2019, von einem echten, anonymisierten Unternehmen: 1.595.923 Ereignisse zu 251.734 Bestellpositionen. DocFlow lädt sie in DuckDB und baut sie mit dbt zu Tabellen in SAP-Form um. Python-Regeln geben dann jeder Position einen Status und speichern die Ereignisse dahinter. Eine API mit reinem Lesezugriff und ein Excel-Export liefern die Ergebnisse.\n\n## Die Entscheidung\n\nZuerst gab es eine Regel für Rechnungen über dem Bestellwert. Sie fand 102 Positionen. Bei der Prüfung zeigte sich, dass der protokollierte Wert pro Lieferung gilt und nicht pro Bestellung. Die Rechnungen waren also normal. Ich habe die Regel entfernt und den Grund festgehalten.\n\n## Die Belege\n\nVon den abgerechneten und abgeschlossenen Positionen passten 78,3 % beim ersten Mal. Weitere 39.741 wurden gesperrt und später freigegeben. Gesperrte Rechnungen brauchten im Median 50,8 Tage bis zum Ausgleich, passende 38,8. Das ist ein Zusammenhang und kein Beweis, dass die Sperre die Verzögerung verursacht hat.\n\n654 Positionen wurden bezahlt, bevor die Ware da war.\n\n## Grenzen\n\nWie oft die Regeln richtig liegen, habe ich noch nicht gemessen. Eine Stichprobe von 200 Positionen liegt zum Labeln von Hand bereit. Die Tabellen haben SAP-Form, ein SAP-System war nicht beteiligt.',
+        },
+        figure: 'matches',
+        tech: [
+          tech('Python', 'language'),
+          tech('SQL', 'language'),
+          tech('dbt', 'tool'),
+          tech('DuckDB', 'database'),
+          tech('FastAPI', 'framework'),
+        ],
+        githubRepo: null,
+        liveDemoUrl: null,
+        coverImage: null,
+        tier: 0,
+        order: 1,
+        featured: true,
+        published: true,
+        isOngoing: false,
+        projectStatus: 'completed',
+        projectStartDate: null,
+        projectEndDate: null,
+      },
+      {
+        // Hidden until both co-authors have agreed in writing: it is graded coursework.
+        // TODO(review DE)
+        id: 'case-route-planner',
+        slug: 'route-planner',
+        title: 'Route Planner',
+        line: {
+          en: "Plans parcel routes 4.9% shorter than the real drivers' order, on 300 Amazon routes. University project in a team of three.",
+          de: 'Plant Paketrouten, die 4,9 % kürzer sind als die Reihenfolge der Fahrer, auf 300 Amazon-Routen. Uniprojekt zu dritt.',
+        },
+        short: {
+          en: 'Plans delivery routes within van capacity, time windows and working hours.',
+          de: 'Plant Lieferrouten unter Beachtung von Ladevolumen, Zeitfenstern und Arbeitszeit.',
+        },
+        standing: {
+          en: 'University project in a team of three. I later added the planning site.',
+          de: 'Uniprojekt zu dritt. Die Planungsseite habe ich später ergänzt.',
+        },
+        full: {
+          en: "## How it works\n\nThe solver builds routes, then improves them with local search and exact reordering of short stretches. A separate checker confirms every plan. It is plain Python and also runs in the browser.\n\n## The evidence\n\nOn 300 single routes from Amazon's public 2021 data, plans were 4.9% shorter than the drivers' own order, about 24 minutes a van. On 40 days with several vans they were 5.6% shorter. On 30 single routes the result was level with PyVRP, an established solver.\n\n## Limits\n\nWe aimed for 10% and missed it. All times are modelled from average travel times, without live traffic or breaks. The data is licensed for non-commercial use.",
+          de: '## So funktioniert es\n\nDer Solver baut Routen und verbessert sie dann mit lokaler Suche und exakter Neuordnung kurzer Abschnitte. Ein getrennter Prüfer bestätigt jeden Plan. Alles ist reines Python und läuft auch im Browser.\n\n## Die Belege\n\nAuf 300 Einzelrouten aus Amazons öffentlichen Daten von 2021 waren die Pläne 4,9 % kürzer als die Reihenfolge der Fahrer, rund 24 Minuten pro Wagen. An 40 Tagen mit mehreren Wagen waren es 5,6 %. Auf 30 Einzelrouten lag das Ergebnis gleichauf mit PyVRP, einem etablierten Solver.\n\n## Grenzen\n\nDas Ziel von 10 % haben wir verfehlt. Alle Zeiten sind aus durchschnittlichen Fahrzeiten berechnet, ohne Verkehr oder Pausen. Die Daten sind nur für nichtkommerzielle Nutzung lizenziert.',
+        },
+        tech: [
+          tech('Python', 'language'),
+          tech('JavaScript', 'language'),
+          tech('MapLibre', 'tool'),
+        ],
+        githubRepo: null,
+        liveDemoUrl: null,
+        coverImage: null,
+        tier: 1,
+        order: 5,
+        featured: true,
+        published: false,
+        isOngoing: false,
+        projectStatus: 'completed',
+        projectStartDate: null,
+        projectEndDate: null,
+      },
+      {
+        // TODO(review DE)
+        id: 'case-wanderland',
+        slug: 'wanderland',
+        title: 'Wanderland',
+        line: {
+          en: 'A travel app for planning trips, splitting costs and chatting, also offline. I am the lead author.',
+          de: 'Eine Reise-App für Planung, Kostenteilung und Chat, auch offline. Ich bin Hauptautor.',
+        },
+        short: {
+          en: 'A travel app that plans trips, splits costs and keeps working without a connection.',
+          de: 'Eine Reise-App, die Reisen plant, Kosten teilt und auch ohne Verbindung funktioniert.',
+        },
+        standing: {
+          en: 'Android app, version 2.3. I am the lead author; an early version had a second contributor. The code is private.',
+          de: 'Android-App, Version 2.3. Ich bin Hauptautor; an einer frühen Version hat eine zweite Person mitgearbeitet. Der Code ist privat.',
+        },
+        full: {
+          en: "## How it works\n\nThe phone's own database is the source of truth, so every screen opens without a connection. Changes wait in a queue and go to Supabase when the network returns. Places, weather and exchange rates come from live services. A hosted language model drafts the itineraries.\n\n## The decision\n\nA chat message is saved on the phone before it is sent. Delivery can repeat a message, so the receiver drops copies by their id. Push notifications use the same id, so nothing shows twice.\n\n## Limits\n\nThe itineraries are a model's suggestions, and I haven't measured their quality. Chat runs over a public message broker without access control, so it isn't ready for private conversations.",
+          de: '## So funktioniert es\n\nMaßgeblich ist die Datenbank auf dem Telefon, deshalb öffnet sich jeder Bildschirm ohne Verbindung. Änderungen warten in einer Schlange und gehen an Supabase, sobald wieder Netz da ist. Orte, Wetter und Wechselkurse kommen von Live-Diensten. Ein gehostetes Sprachmodell entwirft die Reisepläne.\n\n## Die Entscheidung\n\nEine Chatnachricht wird auf dem Telefon gespeichert, bevor sie gesendet wird. Nachrichten können doppelt ankommen, deshalb verwirft das empfangende Gerät Kopien anhand ihrer ID. Push-Mitteilungen nutzen dieselbe ID, sodass nichts doppelt erscheint.\n\n## Grenzen\n\nDie Reisepläne sind Vorschläge eines Modells, und ihre Qualität habe ich nicht gemessen. Der Chat läuft über einen öffentlichen Broker ohne Zugriffsschutz und eignet sich deshalb nicht für private Gespräche.',
+        },
+        tech: [
+          tech('Flutter', 'framework'),
+          tech('SQLite', 'database'),
+          tech('Supabase', 'database'),
+          tech('MQTT', 'tool'),
+        ],
+        githubRepo: null,
+        liveDemoUrl: null,
+        coverImage: null,
+        tier: 1,
+        order: 7,
+        featured: true,
+        published: true,
+        isOngoing: false,
+        projectStatus: 'completed',
+        projectStartDate: null,
+        projectEndDate: null,
+      },
+      {
         id: 'case-haulrank',
         slug: 'haulrank',
         title: 'HaulRank',
@@ -525,8 +651,8 @@ export const PROFILE = {
           de: 'Live-Demo mit synthetischen Frachten. Bisher nutzt es keine Spedition.', // TODO(review DE)
         },
         full: {
-          en: "## The problem\n\nThe best-paid load can be a poor choice. The truck may have to drive hundreds of miles empty to collect it, or the driver may run out of legal hours. A dispatcher at a small carrier has to weigh all of this quickly.\n\n## The decision\n\nI kept the language model out of the ranking. A dispatcher needs to see why one load beats another, and asking twice should give the same answer. The cost is flexibility: the system only considers the factors I wrote into it.\n\n## How it works\n\nHaulRank first removes loads the truck can't carry or the driver can't finish within legal hours. It scores the rest on pay, empty miles and preferred destinations, and looks for a return load. With several trucks it uses OR-Tools to match trucks to loads.\n\nThe model turns a typed request into tool calls and describes the results. If it names a load that isn't in the results, the app replaces its text with a plain template.\n\n## The evidence\n\nIn the demo data, the Dallas truck's top-ranked single load earns about $114 an hour after fuel. Taking a load to Houston and another back earns about $188. I planted that pair in the demo data to test the search.\n\nA scripted run against the live site passed 183 checks on 14 July 2026.\n\n## What didn't work\n\nAn audit of the first version, on 12 July 2026, concluded it wasn't ready to publish. Any user could edit any load, and two trucks could be accepted for the same job. I restricted editing and added a database rule that allows one active truck per load. The audit and the fixes are in the repo.\n\n## Limits\n\nThe loads are synthetic. The app checks load numbers in the model's text, but not dollar amounts.",
-          de: '## Das Problem\n\nDie bestbezahlte Fracht kann eine schlechte Wahl sein. Vielleicht fährt der Lkw Hunderte Meilen leer dorthin, oder dem Fahrer geht die erlaubte Lenkzeit aus. In der Disposition einer kleinen Spedition muss das alles schnell abgewogen werden.\n\n## Die Entscheidung\n\nDas Sprachmodell bleibt aus der Bewertung heraus. In der Disposition muss sichtbar sein, warum eine Fracht besser ist, und zweimal gefragt sollte dieselbe Antwort kommen. Der Preis ist Flexibilität: Das System berücksichtigt nur Faktoren, die ich eingebaut habe.\n\n## So funktioniert es\n\nHaulRank entfernt zuerst Frachten, die der Lkw nicht laden kann oder die nicht in die Lenkzeit passen. Den Rest bewertet es nach Bezahlung, Leerkilometern und bevorzugten Zielen und sucht eine Rückfracht. Bei mehreren Lkw ordnet es Fahrzeuge und Frachten mit OR-Tools zu.\n\nDas Modell übersetzt eine getippte Anfrage in Tool-Aufrufe und beschreibt die Ergebnisse. Nennt es eine Fracht, die nicht in den Ergebnissen steht, ersetzt die App den Text durch eine einfache Vorlage.\n\n## Die Belege\n\nIn den Demodaten bringt die bestplatzierte Einzelfracht des Lkw in Dallas nach Kraftstoff rund 114 $ pro Stunde. Eine Fracht nach Houston und eine zurück bringen rund 188 $. Dieses Paar habe ich in die Demodaten eingebaut, um die Suche zu testen.\n\nEin Skriptlauf gegen die Live-Seite bestand am 14. Juli 2026 183 Prüfungen.\n\n## Was nicht funktioniert hat\n\nEin Audit der ersten Version vom 12. Juli 2026 kam zu dem Schluss, dass sie nicht veröffentlicht werden sollte. Alle Nutzer konnten jede Fracht bearbeiten, und zwei Lkw konnten für denselben Auftrag angenommen werden. Ich habe die Bearbeitung eingeschränkt und eine Datenbankregel ergänzt, die nur einen aktiven Lkw pro Fracht erlaubt. Audit und Korrekturen liegen im Repository.\n\n## Grenzen\n\nDie Frachten sind synthetisch. Die App prüft Frachtnummern im Text des Modells, aber keine Dollarbeträge.', // TODO(review DE)
+          en: "## The problem\n\nThe best-paid load can be a poor choice. The truck may have to drive hundreds of miles empty to collect it, or the driver may run out of legal hours. A dispatcher at a small carrier has to weigh all of this quickly.\n\n## The decision\n\nI kept the language model out of the ranking. A dispatcher needs to see why one load beats another, and asking twice should give the same answer. The cost is flexibility: the system only considers the factors I wrote into it.\n\n## How it works\n\nHaulRank first removes loads the truck can't carry or the driver can't finish within legal hours. It scores the rest on pay, empty miles and preferred destinations, and looks for a return load. With several trucks it uses OR-Tools to match trucks to loads.\n\nThe model turns a typed request into search filters and describes the results. In the copilot, if it names a load that isn't in the results, the app replaces its text with a plain template.\n\n## The evidence\n\nIn the demo data, the Dallas truck's top-ranked single load earns about $114 an hour after fuel. The best single load by the hour earns about $129. Taking a load to Houston and another back earns about $188. I planted that pair in the demo data to test the search.\n\n## What didn't work\n\nAn audit of the first version, on 12 July 2026, concluded it wasn't ready to publish. Any user could edit any load, and two trucks could be accepted for the same job. I restricted editing and added a database rule that allows one active truck per load. The audit and the fixes are in the repo.\n\n## Limits\n\nThe loads are synthetic. The app checks load numbers in the model's text, but not dollar amounts.",
+          de: '## Das Problem\n\nDie bestbezahlte Fracht kann eine schlechte Wahl sein. Vielleicht fährt der Lkw Hunderte Meilen leer dorthin, oder dem Fahrer geht die erlaubte Lenkzeit aus. In der Disposition einer kleinen Spedition muss das alles schnell abgewogen werden.\n\n## Die Entscheidung\n\nDas Sprachmodell bleibt aus der Bewertung heraus. In der Disposition muss sichtbar sein, warum eine Fracht besser ist, und zweimal gefragt sollte dieselbe Antwort kommen. Der Preis ist Flexibilität: Das System berücksichtigt nur Faktoren, die ich eingebaut habe.\n\n## So funktioniert es\n\nHaulRank entfernt zuerst Frachten, die der Lkw nicht laden kann oder die nicht in die Lenkzeit passen. Den Rest bewertet es nach Bezahlung, Leerkilometern und bevorzugten Zielen und sucht eine Rückfracht. Bei mehreren Lkw ordnet es Fahrzeuge und Frachten mit OR-Tools zu.\n\nDas Modell übersetzt eine getippte Anfrage in Suchfilter und beschreibt die Ergebnisse. Nennt es im Copilot eine Fracht, die nicht in den Ergebnissen steht, ersetzt die App den Text durch eine einfache Vorlage.\n\n## Die Belege\n\nIn den Demodaten bringt die bestplatzierte Einzelfracht des Lkw in Dallas nach Kraftstoff rund 114 $ pro Stunde. Die beste Einzelfracht pro Stunde bringt rund 129 $. Eine Fracht nach Houston und eine zurück bringen rund 188 $. Dieses Paar habe ich in die Demodaten eingebaut, um die Suche zu testen.\n\n## Was nicht funktioniert hat\n\nEin Audit der ersten Version vom 12. Juli 2026 kam zu dem Schluss, dass sie nicht veröffentlicht werden sollte. Alle Nutzer konnten jede Fracht bearbeiten, und zwei Lkw konnten für denselben Auftrag angenommen werden. Ich habe die Bearbeitung eingeschränkt und eine Datenbankregel ergänzt, die nur einen aktiven Lkw pro Fracht erlaubt. Audit und Korrekturen liegen im Repository.\n\n## Grenzen\n\nDie Frachten sind synthetisch. Die App prüft Frachtnummern im Text des Modells, aber keine Dollarbeträge.', // TODO(review DE)
         },
         proof: [
           {
@@ -551,7 +677,7 @@ export const PROFILE = {
         liveDemoUrl: 'https://haulrank.vercel.app/',
         coverImage: null,
         tier: 0,
-        order: 1,
+        order: 2,
         featured: true,
         published: true,
         isOngoing: false,
@@ -584,7 +710,7 @@ export const PROFILE = {
         liveDemoUrl: null,
         coverImage: null,
         tier: 1,
-        order: 4,
+        order: 6,
         featured: true,
         published: true,
         isOngoing: false,
@@ -597,20 +723,20 @@ export const PROFILE = {
         slug: 'hermes',
         title: 'HERMES',
         line: {
-          en: 'Answers questions from PDFs, web pages and videos, and links each source.',
-          de: 'Beantwortet Fragen aus PDFs, Webseiten und Videos und verlinkt jede Quelle.', // TODO(review DE)
+          en: 'Answers questions from PDFs, web pages and videos, and shows its sources.',
+          de: 'Beantwortet Fragen aus PDFs, Webseiten und Videos und zeigt seine Quellen.', // TODO(review DE)
         },
         short: {
-          en: 'Answers questions from your PDFs, web pages and videos, and links each source.',
-          de: 'Beantwortet Fragen aus PDFs, Webseiten und Videos und verlinkt jede Quelle.', // TODO(review DE)
+          en: 'Answers questions from your PDFs, web pages and videos, and shows its sources.',
+          de: 'Beantwortet Fragen aus PDFs, Webseiten und Videos und zeigt seine Quellen.', // TODO(review DE)
         },
         standing: {
           en: 'Prototype, tested on a small question set I wrote myself.',
           de: 'Prototyp, getestet mit einem kleinen, selbst geschriebenen Fragensatz.', // TODO(review DE)
         },
         full: {
-          en: "## The problem\n\nResearch material is spread over PDFs, web pages and videos. HERMES puts them in one place, answers questions about them, and links each answer to the page, URL or moment in the video it came from.\n\n## How it works\n\nSearching by meaning can miss exact terms. Searching by keyword can miss rephrased ones. HERMES runs both (BGE-m3 and BM25), merges the two rankings, and uses a second model to reorder the results before an answer is written. Other AI tools can use the same search through an MCP server.\n\n## The decision\n\nI scored HERMES on 20 questions. The share of needed information it found was stuck near 0.65, and tuning didn't move it. So I took the language model out and tested search alone.\n\n## The evidence\n\nSeven of the 20 questions found none of the expected text, and four of those returned no passages at all. \"What is BM25 in information retrieval?\" was one of them.\n\nI then rebuilt the test, added a reference page I wrote, switched to different search models and loosened a filter that could discard every result. After that, search found the expected text for all 20 questions.\n\n## What this doesn't show\n\nI changed the test and the system together, so I can't say how much each one helped. With four sources, and one written for the test, a perfect score only tells me the parts work together. The scored setup was also slow, averaging about 30 seconds a search.",
-          de: '## Das Problem\n\nRecherchematerial verteilt sich auf PDFs, Webseiten und Videos. HERMES führt es zusammen, beantwortet Fragen dazu und verlinkt jede Antwort mit der Seite, der URL oder der Stelle im Video, aus der sie stammt.\n\n## So funktioniert es\n\nEine Suche nach Bedeutung kann genaue Begriffe übersehen, eine Stichwortsuche umformulierte. HERMES nutzt beide (BGE-m3 und BM25), führt die Ranglisten zusammen und lässt ein zweites Modell die Ergebnisse neu ordnen, bevor eine Antwort entsteht. Andere KI-Werkzeuge können dieselbe Suche über einen MCP-Server nutzen.\n\n## Die Entscheidung\n\nIch habe HERMES mit 20 Fragen bewertet. Der Anteil der gefundenen nötigen Informationen blieb bei rund 0,65, und Feinabstimmung änderte daran nichts. Also habe ich das Sprachmodell herausgenommen und nur die Suche getestet.\n\n## Die Belege\n\nSieben der 20 Fragen fanden nichts vom erwarteten Text, vier davon lieferten gar keine Passagen. „What is BM25 in information retrieval?“ war eine davon.\n\nDanach habe ich den Test neu aufgebaut, eine selbst geschriebene Referenzseite ergänzt, andere Suchmodelle eingesetzt und einen Filter gelockert, der alle Ergebnisse verwerfen konnte. Seitdem fand die Suche den erwarteten Text für alle 20 Fragen.\n\n## Was das nicht zeigt\n\nIch habe Test und System gleichzeitig geändert und kann deshalb nicht sagen, was wie viel gebracht hat. Bei vier Quellen, davon eine für den Test geschrieben, zeigt ein perfekter Wert nur, dass die Teile zusammenspielen. Der bewertete Aufbau war außerdem langsam, im Schnitt rund 30 Sekunden pro Suche.', // TODO(review DE)
+          en: "## The problem\n\nResearch material is spread over PDFs, web pages and videos. HERMES puts them in one place, answers questions about them, and shows the passages it used, with PDF page numbers and links to web pages and video timestamps.\n\n## How it works\n\nSearching by meaning can miss exact terms. Searching by keyword can miss rephrased ones. HERMES runs both (BGE-m3 and BM25), merges the two rankings, and uses a second model to reorder the results before an answer is written. Other AI tools can use the same search through an MCP server.\n\n## The decision\n\nI scored HERMES on 20 questions. The share of needed information it found was stuck near 0.65, and tuning didn't move it. So I took the language model out and tested search alone.\n\n## The evidence\n\nSeven of the 20 questions found none of the expected text, and four of those returned no passages at all. \"What is BM25 in information retrieval?\" was one of them.\n\nI then rebuilt the test, added a reference page I wrote, switched to different search models and loosened a filter that could discard every result. After that, search found the expected text for all 20 questions.\n\n## What this doesn't show\n\nI changed the test and the system together, so I can't say how much each one helped. With four sources, and one written for the test, a perfect score only tells me the parts work together. The final run also used a language model to rephrase each question, which made it slow: about 30 seconds a search.",
+          de: '## Das Problem\n\nRecherchematerial verteilt sich auf PDFs, Webseiten und Videos. HERMES führt es zusammen, beantwortet Fragen dazu und zeigt die verwendeten Passagen, mit Seitenzahlen bei PDFs und Links zu Webseiten und Videostellen.\n\n## So funktioniert es\n\nEine Suche nach Bedeutung kann genaue Begriffe übersehen, eine Stichwortsuche umformulierte. HERMES nutzt beide (BGE-m3 und BM25), führt die Ranglisten zusammen und lässt ein zweites Modell die Ergebnisse neu ordnen, bevor eine Antwort entsteht. Andere KI-Werkzeuge können dieselbe Suche über einen MCP-Server nutzen.\n\n## Die Entscheidung\n\nIch habe HERMES mit 20 Fragen bewertet. Der Anteil der gefundenen nötigen Informationen blieb bei rund 0,65, und Feinabstimmung änderte daran nichts. Also habe ich das Sprachmodell herausgenommen und nur die Suche getestet.\n\n## Die Belege\n\nSieben der 20 Fragen fanden nichts vom erwarteten Text, vier davon lieferten gar keine Passagen. „What is BM25 in information retrieval?“ war eine davon.\n\nDanach habe ich den Test neu aufgebaut, eine selbst geschriebene Referenzseite ergänzt, andere Suchmodelle eingesetzt und einen Filter gelockert, der alle Ergebnisse verwerfen konnte. Seitdem fand die Suche den erwarteten Text für alle 20 Fragen.\n\n## Was das nicht zeigt\n\nIch habe Test und System gleichzeitig geändert und kann deshalb nicht sagen, was wie viel gebracht hat. Bei vier Quellen, davon eine für den Test geschrieben, zeigt ein perfekter Wert nur, dass die Teile zusammenspielen. Im letzten Lauf hat außerdem ein Sprachmodell jede Frage umformuliert. Das machte ihn langsam: rund 30 Sekunden pro Suche.', // TODO(review DE)
         },
         proof: [
           {
@@ -620,6 +746,9 @@ export const PROFILE = {
         ],
         figure: 'retrieval',
         tech: [
+          tech('FastAPI', 'framework'),
+          tech('LangGraph', 'framework'),
+          tech('Qdrant', 'database'),
           tech('BGE-m3', 'tool'),
           tech('BM25', 'tool'),
           tech('RRF', 'tool'),
@@ -632,7 +761,7 @@ export const PROFILE = {
         liveDemoUrl: null,
         coverImage: null,
         tier: 1,
-        order: 3,
+        order: 4,
         featured: true,
         published: true,
         isOngoing: false,
@@ -642,6 +771,7 @@ export const PROFILE = {
       },
       {
         id: 'case-nexus',
+        // Hidden: a routing bug means it can't send a reply. Show it again once that works and is tested.
         slug: 'nexus',
         title: 'NEXUS',
         line: {
@@ -671,7 +801,7 @@ export const PROFILE = {
         tier: 1,
         order: 6,
         featured: true,
-        published: true,
+        published: false,
         isOngoing: false,
         projectStatus: 'completed',
         projectStartDate: null,
@@ -698,8 +828,8 @@ export const PROFILE = {
           de: 'On-Premise-Prototyp, nicht im produktiven Einsatz und ohne Compliance-Zertifizierung.', // TODO(review DE)
         },
         full: {
-          en: '## The problem\n\nLegal teams often can\'t send client documents to a cloud AI service. The alternative is a small model on their own machine, and a small model can\'t read a whole contract at once. Contracts in my test data ran to about 33,000 characters. Roughly 9,000 fit.\n\n## The decision\n\nI gave the model one narrow job at a time. For each clause on a checklist, JurisGuard searches the whole contract, shows the model the best passages and asks for an exact quote.\n\nI considered an agent that chooses its own steps. I rejected it because a legal review needs a predictable number of steps that someone can audit.\n\n## How it works\n\nEvery quote is checked against the contract text. If it isn\'t there, the system tries once more, then marks the item "not verified". Each step goes into an audit log.\n\nThe same system answers questions on GDPR, German data protection law and the EU AI Act, in English or German, and shows the passages it used. Other tools on the same network can query it through a read-only MCP server.\n\n## The evidence\n\nI fixed the test before running it: 100 contracts, ten clause types, scored once.\n\n| Method | Right out of 1,000 |\n| --- | --- |\n| JurisGuard | 835 |\n| Same model, reading only the opening | 623 |\n| Always answering "missing" | 579 |\n| My earlier rule-based version | 567 |\n\nA typical legal question takes 8.5 seconds to answer on a 6 GB laptop GPU. Instructions hidden inside documents affected 1 of 120 test answers, down from 19.2% before I changed how document text is passed to the model.\n\n## What didn\'t work\n\nJurisGuard is too quick to say "missing": 126 of its 165 mistakes were clauses that were there. On exclusivity clauses it does worse than reading the opening alone.\n\nI also tried to flag answers their sources don\'t support. The best fast option caught under half of the contradictions, so I left it out, and the interface says answers aren\'t checked for this.\n\n## Limits\n\nThe test contracts are American, so German contracts are untested. Search across many contracts only works when the question names one. On the contract questions in LegalBench-RAG it found 48.5% of the right text with a name, and 0.8% without.',
-          de: '## Das Problem\n\nMandantendokumente dürfen oft nicht an einen Cloud-KI-Dienst gehen. Die Alternative ist ein kleines Modell auf dem eigenen Rechner, und ein kleines Modell kann keinen ganzen Vertrag auf einmal lesen. Die Verträge in meinen Testdaten hatten rund 33.000 Zeichen. Etwa 9.000 passen hinein.\n\n## Die Entscheidung\n\nDas Modell bekommt immer nur eine eng gefasste Aufgabe. Für jede Klausel einer Checkliste durchsucht JurisGuard den ganzen Vertrag, zeigt dem Modell die besten Passagen und verlangt ein wörtliches Zitat.\n\nIch habe einen Agenten erwogen, der seine Schritte selbst wählt. Dagegen sprach, dass eine rechtliche Prüfung eine vorhersehbare Zahl von Schritten braucht, die jemand nachvollziehen kann.\n\n## So funktioniert es\n\nJedes Zitat wird mit dem Vertragstext abgeglichen. Steht es dort nicht, versucht es das System noch einmal und markiert den Punkt dann als nicht verifiziert. Jeder Schritt landet in einem Audit-Log.\n\nDasselbe System beantwortet Fragen zu DSGVO, deutschem Datenschutzrecht und EU AI Act auf Englisch oder Deutsch und zeigt die verwendeten Passagen. Andere Werkzeuge im selben Netz können es über einen schreibgeschützten MCP-Server abfragen.\n\n## Die Belege\n\nDer Test stand fest, bevor ich ihn ausgeführt habe: 100 Verträge, zehn Klauseltypen, einmal bewertet.\n\n| Methode | Richtig von 1.000 |\n| --- | --- |\n| JurisGuard | 835 |\n| Dasselbe Modell, nur mit dem Vertragsanfang | 623 |\n| Immer mit „fehlt“ antworten | 579 |\n| Meine frühere regelbasierte Version | 567 |\n\nEine typische Rechtsfrage ist auf einer 6-GB-Laptop-GPU in 8,5 Sekunden beantwortet. In Dokumenten versteckte Anweisungen beeinflussten 1 von 120 Testantworten. Vorher waren es 19,2 %, bis ich geändert habe, wie Dokumenttext an das Modell übergeben wird.\n\n## Was nicht funktioniert hat\n\nJurisGuard sagt zu schnell „fehlt“: Bei 126 der 165 Fehler war die Klausel vorhanden. Bei Exklusivitätsklauseln ist es schlechter, als nur den Anfang zu lesen.\n\nIch wollte außerdem Antworten markieren, die ihre Quellen nicht stützen. Die beste schnelle Variante fand weniger als die Hälfte der Widersprüche. Deshalb habe ich sie weggelassen, und die Oberfläche sagt, dass Antworten darauf nicht geprüft werden.\n\n## Grenzen\n\nDie Testverträge sind amerikanisch, deutsche Verträge sind also ungetestet. Die Suche über viele Verträge funktioniert nur, wenn die Frage einen nennt. Bei den Vertragsfragen in LegalBench-RAG fand sie 48,5 % des richtigen Texts mit Namen und 0,8 % ohne.', // TODO(review DE)
+          en: '## The problem\n\nLegal teams often can\'t send client documents to a cloud AI service. The alternative is a small model on their own machine, and a small model can\'t read a whole contract at once. Contracts in my test data ran to about 33,000 characters. Roughly 9,000 fit.\n\n## The decision\n\nI gave the model one narrow job at a time. For each clause on a checklist, JurisGuard searches the whole contract, shows the model the best passages and asks for an exact quote.\n\nI considered an agent that chooses its own steps. I rejected it because a legal review needs a predictable number of steps that someone can audit.\n\n## How it works\n\nEvery quote is checked against the contract text. If it isn\'t there, the system tries once more, then marks the item "not verified". Each step goes into an audit log.\n\nThe same system answers questions on GDPR, the German BDSG and BGB, and the EU AI Act, in English or German, and shows the passages it used. Other tools on the same network can query it through a read-only MCP server.\n\n## The evidence\n\nI fixed the test before running it: 100 contracts, ten clause types, scored once.\n\n| Method | Right out of 1,000 |\n| --- | --- |\n| JurisGuard | 835 |\n| Same model, reading only the opening | 623 |\n| Always answering "missing" | 579 |\n| My earlier rule-based version | 567 |\n\nA typical legal question takes 8.5 seconds to answer on a 6 GB laptop GPU. Instructions hidden inside documents affected 1 of 120 test answers, down from 19.2% before I changed how document text is passed to the model.\n\n## What didn\'t work\n\nJurisGuard is too quick to say "missing": 126 of its 165 mistakes were clauses that were there. On exclusivity clauses it does worse than reading the opening alone.\n\nI also tried to flag answers their sources don\'t support. The best fast option caught under half of the contradictions, so I left it out, and the interface says answers aren\'t checked for this.\n\n## Limits\n\nThe test contracts are American, so German contracts are untested. Search across many contracts only works when the question names one. On 1,209 CUAD contract questions from LegalBench-RAG it found 48.5% of the right text with a name, and 0.8% without.',
+          de: '## Das Problem\n\nMandantendokumente dürfen oft nicht an einen Cloud-KI-Dienst gehen. Die Alternative ist ein kleines Modell auf dem eigenen Rechner, und ein kleines Modell kann keinen ganzen Vertrag auf einmal lesen. Die Verträge in meinen Testdaten hatten rund 33.000 Zeichen. Etwa 9.000 passen hinein.\n\n## Die Entscheidung\n\nDas Modell bekommt immer nur eine eng gefasste Aufgabe. Für jede Klausel einer Checkliste durchsucht JurisGuard den ganzen Vertrag, zeigt dem Modell die besten Passagen und verlangt ein wörtliches Zitat.\n\nIch habe einen Agenten erwogen, der seine Schritte selbst wählt. Dagegen sprach, dass eine rechtliche Prüfung eine vorhersehbare Zahl von Schritten braucht, die jemand nachvollziehen kann.\n\n## So funktioniert es\n\nJedes Zitat wird mit dem Vertragstext abgeglichen. Steht es dort nicht, versucht es das System noch einmal und markiert den Punkt dann als nicht verifiziert. Jeder Schritt landet in einem Audit-Log.\n\nDasselbe System beantwortet Fragen zu DSGVO, BDSG, BGB und EU AI Act auf Englisch oder Deutsch und zeigt die verwendeten Passagen. Andere Werkzeuge im selben Netz können es über einen schreibgeschützten MCP-Server abfragen.\n\n## Die Belege\n\nDer Test stand fest, bevor ich ihn ausgeführt habe: 100 Verträge, zehn Klauseltypen, einmal bewertet.\n\n| Methode | Richtig von 1.000 |\n| --- | --- |\n| JurisGuard | 835 |\n| Dasselbe Modell, nur mit dem Vertragsanfang | 623 |\n| Immer mit „fehlt“ antworten | 579 |\n| Meine frühere regelbasierte Version | 567 |\n\nEine typische Rechtsfrage ist auf einer 6-GB-Laptop-GPU in 8,5 Sekunden beantwortet. In Dokumenten versteckte Anweisungen beeinflussten 1 von 120 Testantworten. Vorher waren es 19,2 %, bis ich geändert habe, wie Dokumenttext an das Modell übergeben wird.\n\n## Was nicht funktioniert hat\n\nJurisGuard sagt zu schnell „fehlt“: Bei 126 der 165 Fehler war die Klausel vorhanden. Bei Exklusivitätsklauseln ist es schlechter, als nur den Anfang zu lesen.\n\nIch wollte außerdem Antworten markieren, die ihre Quellen nicht stützen. Die beste schnelle Variante fand weniger als die Hälfte der Widersprüche. Deshalb habe ich sie weggelassen, und die Oberfläche sagt, dass Antworten darauf nicht geprüft werden.\n\n## Grenzen\n\nDie Testverträge sind amerikanisch, deutsche Verträge sind also ungetestet. Die Suche über viele Verträge funktioniert nur, wenn die Frage einen nennt. Bei 1.209 CUAD-Vertragsfragen aus LegalBench-RAG fand sie 48,5 % des richtigen Texts mit Namen und 0,8 % ohne.', // TODO(review DE)
         },
         proof: [
           {
@@ -714,7 +844,9 @@ export const PROFILE = {
         figure: 'clauses',
         tech: [
           tech('Python', 'language'),
+          tech('FastAPI', 'framework'),
           tech('PostgreSQL', 'database'),
+          tech('Ollama', 'tool'),
           tech('Docker', 'tool'),
           tech('MCP', 'tool'),
         ],
@@ -769,7 +901,7 @@ export const PROFILE = {
         liveDemoUrl: null,
         coverImage: null,
         tier: 1,
-        order: 5,
+        order: 8,
         featured: true,
         published: true,
         isOngoing: false,
@@ -782,31 +914,27 @@ export const PROFILE = {
         slug: 'final-year-project',
         title: 'Offline Judicial AI',
         line: {
-          en: 'Legal research for courts that runs offline. I lead retrieval in a team of three. In progress.',
-          de: 'Rechtsrecherche für Gerichte, die offline läuft. Ich leite das Retrieval in einem Dreierteam. In Arbeit.', // TODO(review DE)
+          en: 'Legal research for courts that runs offline. A citation graph lifted finding the right law from 24% to 69%. Team of three; I build retrieval. In progress.',
+          de: 'Rechtsrecherche für Gerichte, die offline läuft. Ein Zitationsgraph hob die Trefferquote bei Vorschriften von 24 % auf 69 %. Dreierteam; ich baue das Retrieval. In Arbeit.', // TODO(review DE)
         },
         short: {
           en: 'Legal research for courts that runs without an internet connection.',
           de: 'Rechtsrecherche für Gerichte, die ohne Internetverbindung läuft.', // TODO(review DE)
         },
         standing: {
-          en: 'Final-year project in a team of three, in progress. I lead retrieval, the part that finds the right past judgments.',
-          de: 'Abschlussprojekt in einem Dreierteam, in Arbeit. Ich leite das Retrieval, also den Teil, der die passenden früheren Urteile findet.', // TODO(review DE)
+          en: 'Final-year project in a team of three, in progress. I build retrieval, the part that finds the right law and past judgments.',
+          de: 'Abschlussprojekt in einem Dreierteam, in Arbeit. Ich baue das Retrieval, also den Teil, der die passenden Vorschriften und früheren Urteile findet.', // TODO(review DE)
         },
         full: {
-          en: "## The problem\n\nA judgment often rests on earlier judgments, and finding them takes time. The system is meant to run entirely on a court's own computers.\n\n## The decision\n\nRunning offline limits the size of the model we can use, so finding the right passages matters more. We link the citations between cases (GraphRAG), so a search can follow one judgment to the next.\n\n## Where it stands\n\nWe have no retrieval results yet. I will publish them here with the test method.",
-          de: '## Das Problem\n\nEin Urteil stützt sich oft auf frühere Urteile, und sie zu finden kostet Zeit. Das System soll vollständig auf den Rechnern eines Gerichts laufen.\n\n## Die Entscheidung\n\nDer Offline-Betrieb begrenzt die Größe des Modells. Umso wichtiger ist es, die richtigen Passagen zu finden. Wir verknüpfen die Zitate zwischen den Fällen (GraphRAG), damit eine Suche von einem Urteil zum nächsten gelangt.\n\n## Stand\n\nEs gibt noch keine Retrieval-Ergebnisse. Ich werde sie hier mit der Testmethode veröffentlichen.', // TODO(review DE)
+          en: "## The problem\n\nA judgment often rests on earlier judgments, and finding them takes time. The system is meant to run entirely on a court's own computers.\n\n## The decision\n\nRunning offline limits the size of the model we can use, so finding the right passages matters more. We link each judgment to the law it applies and the judgments it cites (GraphRAG), so a search can follow those links. The collection holds 24,113 Pakistani judgments.\n\n## The evidence\n\nThe test asks which provisions a judgment applied, over 2,000 queries, and counts how many appear in the first ten results.\n\n| Method | Found in the top 10 |\n| --- | --- |\n| Keyword and meaning search, with the graph | 69% |\n| Always listing the most common provisions | 55% |\n| Keyword and meaning search | 24% |\n\nThe middle row matters: a few provisions appear in so many judgments that guessing them does well.\n\n## Limits\n\nThe right answers were extracted automatically, and no lawyer has judged the results. Parts of the search were tuned on overlapping data, so a clean test is still to come.",
+          de: '## Das Problem\n\nEin Urteil stützt sich oft auf frühere Urteile, und sie zu finden kostet Zeit. Das System soll vollständig auf den Rechnern eines Gerichts laufen.\n\n## Die Entscheidung\n\nDer Offline-Betrieb begrenzt die Größe des Modells. Umso wichtiger ist es, die richtigen Passagen zu finden. Wir verknüpfen jedes Urteil mit den angewandten Vorschriften und den zitierten Urteilen (GraphRAG), damit eine Suche diesen Verbindungen folgen kann. Die Sammlung umfasst 24.113 pakistanische Urteile.\n\n## Die Belege\n\nDer Test fragt in 2.000 Anfragen, welche Vorschriften ein Urteil angewandt hat, und zählt, wie viele davon in den ersten zehn Treffern stehen.\n\n| Methode | In den ersten 10 gefunden |\n| --- | --- |\n| Stichwort- und Bedeutungssuche mit Graph | 69 % |\n| Immer die häufigsten Vorschriften nennen | 55 % |\n| Stichwort- und Bedeutungssuche | 24 % |\n\nDie mittlere Zeile ist wichtig: Einige Vorschriften kommen in so vielen Urteilen vor, dass Raten gut abschneidet.\n\n## Grenzen\n\nDie richtigen Antworten wurden automatisch extrahiert, und keine juristische Fachperson hat die Ergebnisse beurteilt. Teile der Suche wurden auf überlappenden Daten abgestimmt, ein sauberer Test steht also noch aus.', // TODO(review DE)
         },
-        tech: [
-          tech('GraphRAG', 'tool'),
-          tech('Python', 'language'),
-          tech('PostgreSQL', 'database'),
-        ],
+        tech: [tech('GraphRAG', 'tool'), tech('Python', 'language'), tech('SQLite', 'database')],
         githubRepo: null,
         liveDemoUrl: null,
         coverImage: null,
         tier: 1,
-        order: 2,
+        order: 3,
         featured: true,
         published: true,
         isOngoing: true,

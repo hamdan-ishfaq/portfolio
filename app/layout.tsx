@@ -4,6 +4,7 @@ import { Inter } from 'next/font/google';
 import { GeistMono } from 'geist/font/mono';
 import { Analytics } from '@vercel/analytics/react';
 import { ClientProviders } from '@/components/providers/ClientProviders';
+import { Wallpaper } from '@/components/ui/Wallpaper';
 import { SkipLink } from '@/components/ui/SkipLink';
 import { LOCALE_COOKIE, parseLocale, parseTheme, THEME_COOKIE } from '@/lib/preferences';
 import './globals.css';
@@ -17,10 +18,7 @@ const inter = Inter({
 });
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f5f5f7' },
-    { media: '(prefers-color-scheme: dark)', color: '#000000' },
-  ],
+  themeColor: '#FFCB3D',
 };
 
 export const metadata: Metadata = {
@@ -74,6 +72,7 @@ export default async function RootLayout({
       <body className="ds-body min-h-screen flex flex-col" suppressHydrationWarning>
         <ClientProviders initialLocale={locale}>
           <div className="site-content flex flex-col flex-1 min-h-screen">
+            <Wallpaper />
             <SkipLink />
             {children}
           </div>

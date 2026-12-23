@@ -2,8 +2,17 @@
 
 import { ProjectLink } from '@/components/public/ProjectLink';
 import { StudyFigure } from '@/components/public/StudyFigure';
+import { Toy } from '@/components/ui/Toy';
 import { useLocale } from '@/components/providers/LocaleProvider';
+import type { ToyKind } from '@/lib/three/toys';
 import { getCaseStudies, pick, PROFILE, type ResolvedCaseStudy } from '@/lib/content/profile';
+
+/** The object beside each project shown in full. */
+const TOYS: Record<string, ToyKind> = {
+  'jurisguard-v2': 'contract',
+  docflow: 'match',
+  haulrank: 'truck',
+};
 
 /** Where a project can be tried, read about and checked. */
 function StudyLinks({ study, full = false }: { study: ResolvedCaseStudy; full?: boolean }) {
@@ -37,41 +46,44 @@ function StudyLinks({ study, full = false }: { study: ResolvedCaseStudy; full?: 
 }
 
 /** A project shown with the result it is known for. */
-function StudyFeature({ study }: { study: ResolvedCaseStudy }) {
+function StudyFeature({ study, toy }: { study: ResolvedCaseStudy; toy?: ToyKind }) {
   return (
     <article id={`project-${study.slug}`} className="card scroll-mt-20">
       <div className="entry">
-        <h3 className="type-card-title">{study.title}</h3>
+        <div className="flex flex-col">
+          <h3 className="type-card-title">{study.title}</h3>
+          {/* Only where the column beside the text would otherwise stand empty. */}
+          {toy ? <Toy kind={toy} className="mt-3 hidden h-52 lg:block" /> : null}
+        </div>
         <div>
           <p className="type-claim">{study.line}</p>
           <p className="mt-3 max-w-[46rem] text-pretty">{study.pitch}</p>
         </div>
         <StudyLinks study={study} full />
       </div>
-      <div className="mt-8 sm:mt-10">
+      <div className="mt-10 sm:mt-14">
         <StudyFigure slug={study.slug} figure={study.figure} />
       </div>
     </article>
   );
 }
 
-/** Two projects with their results, each on its own card, then the rest as a list. */
+/** Three projects with their results, each on its own card, then the rest as a list. */
 export function ProjectSections() {
   const { locale, t } = useLocale();
   const studies = getCaseStudies(locale);
-  const [first, second] = studies.filter((study) => study.pitch);
+  const features = studies.filter((study) => study.pitch);
   const rest = studies.filter((study) => !study.pitch);
 
   return (
     <section id="projects" className="scroll-mt-20 pt-2">
-      <div>
-        <div className="page-container">
-          <h2 className="type-section mb-8 sm:mb-10">{pick(PROFILE.caseStudies.title, locale)}</h2>
-          <StudyFeature study={first} />
+      <div className="page-container">
+        <h2 className="type-section mb-8 sm:mb-12">{pick(PROFILE.caseStudies.title, locale)}</h2>
+        <div className="space-y-[var(--ds-card-gap)]">
+          {features.map((study) => (
+            <StudyFeature key={study.id} study={study} toy={TOYS[study.slug]} />
+          ))}
         </div>
-      </div>
-      <div className="page-container pt-5">
-        <StudyFeature study={second} />
       </div>
       <div className="page-container py-[var(--ds-section-py)]">
         <h3 className="type-section text-[clamp(1.75rem,2.6vw,2.5rem)]">{t('projects.more')}</h3>

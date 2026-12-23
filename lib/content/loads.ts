@@ -13,6 +13,6 @@ export const LOADS = [...CODES].map((code, i) => ({ id: i + 1, reason: code as R
 export const countOf = (...reasons: Reason[]) =>
   LOADS.filter((load) => reasons.includes(load.reason)).length;
 
-/** Dollars an hour after fuel. */
+/** Dollars an hour after fuel: the pair, and the best of the single loads that fit. */
 export const PAIR_PER_HOUR = 187.71;
-export const SINGLE_PER_HOUR = 113.92;
+export const SINGLE_PER_HOUR = 128.82;

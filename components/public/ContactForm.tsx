@@ -6,6 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { CheckIcon, CopyIcon } from '@phosphor-icons/react';
 import type { GlobalSettings } from '@/types';
+import { Toy } from '@/components/ui/Toy';
 import { Button } from '@/components/ui/Button';
 import { useToast } from '@/components/ui/Toast';
 import { submitContactForm } from '@/lib/actions/contact';
@@ -96,7 +97,7 @@ export function ContactForm({ settings }: { settings: GlobalSettings | null }) {
   ].filter((link): link is NonNullable<typeof link> => link !== null);
 
   return (
-    <section className="page-container scroll-mt-20 pt-5" id="contact">
+    <section className="page-container scroll-mt-20 pt-[var(--ds-card-gap)]" id="contact">
       <div className="card grid gap-x-16 gap-y-10 lg:grid-cols-2">
         <div>
           <h2 className="type-hero max-w-[11em]">{t('contact.title')}</h2>
@@ -132,6 +133,7 @@ export function ContactForm({ settings }: { settings: GlobalSettings | null }) {
               </a>
             ))}
           </div>
+          <Toy kind="envelope" className="mt-6 h-56 max-w-md sm:h-64" />
         </div>
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>

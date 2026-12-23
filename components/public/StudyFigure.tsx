@@ -3,10 +3,16 @@
 import { ViewTransition } from 'react';
 import { ClausePiles } from '@/components/public/ClausePiles';
 import { LoadBoard } from '@/components/public/LoadBoard';
+import { MatchBars } from '@/components/public/MatchBars';
 import { RetrievalDiagram } from '@/components/public/RetrievalDiagram';
 import type { ResolvedCaseStudy } from '@/lib/content/profile';
 
-const FIGURES = { clauses: ClausePiles, loads: LoadBoard, retrieval: RetrievalDiagram };
+const FIGURES = {
+  clauses: ClausePiles,
+  loads: LoadBoard,
+  matches: MatchBars,
+  retrieval: RetrievalDiagram,
+};
 
 /**
  * The figure that shows a project's result. It has one name on the home page and the case study,
