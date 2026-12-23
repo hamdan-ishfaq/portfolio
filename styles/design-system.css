@@ -79,7 +79,7 @@ html:not(.dark) {
   --ds-radius-xl: 0.5rem;
   --ds-radius-2xl: 0.5rem;
 
-  --ds-container-max: 90rem;
+  --ds-container-max: 112rem;
   --ds-gutter: clamp(1.25rem, 4.5vw, 4rem);
   --ds-section-py: clamp(3.5rem, 6vw, 5rem);
   --ds-nav-h: 4rem;
@@ -232,9 +232,13 @@ html:not(.dark) {
     text-wrap: balance;
   }
 
-  /* The name: three stacked words on a phone, one line on anything wider. */
+  .name-fit {
+    container-type: inline-size;
+  }
+
+  /* The name: three stacked words on a phone, one line to the margin on anything wider. */
   .type-name {
-    font-size: clamp(3.1rem, 6.8vw, 6.2rem);
+    font-size: max(3.1rem, 7.5cqw);
     font-weight: 750;
     line-height: 0.98;
     letter-spacing: -0.035em;
