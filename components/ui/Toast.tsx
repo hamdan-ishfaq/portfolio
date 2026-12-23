@@ -58,10 +58,10 @@ const variantStyles: Record<ToastVariant, { container: string; icon: ReactNode }
     ),
   },
   info: {
-    container: 'border-sky-500/30 bg-sky-500/10',
+    container: 'border-[var(--ds-border-strong)]',
     icon: (
       <svg
-        className="w-5 h-5 text-sky-400 shrink-0"
+        className="w-5 h-5 text-on-surface shrink-0"
         fill="none"
         viewBox="0 0 24 24"
         strokeWidth={2}

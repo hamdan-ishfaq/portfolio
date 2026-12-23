@@ -1,6 +1,5 @@
 'use client';
 
-import type { CSSProperties } from 'react';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { BY_KEYWORD, BY_MEANING, MERGED } from '@/lib/content/rank-fusion';
 
@@ -19,24 +18,19 @@ const H = 42;
 const COLUMN = { dense: 40, lexical: 270, fused: 540, reranked: 810 };
 const rowY = (i: number) => 118 + i * 60;
 
-/** Cards draw themselves in reading order as the panel scrolls in. */
-const at = (step: number) => ({ '--step': step }) as CSSProperties;
-
 function Column({
   x,
   title,
   docs,
-  step,
   kept,
 }: {
   x: number;
   title: string;
   docs: string[];
-  step: number;
   kept: string[];
 }) {
   return (
-    <g className="draw-in" style={at(step)}>
+    <g>
       <text x={x} y={84} className="fill-on-surface text-[21px] font-semibold">
         {title}
       </text>
@@ -83,8 +77,7 @@ function Wires({
   to,
   x1,
   x2,
-  step,
-}: Record<'from' | 'to', string[]> & Record<'x1' | 'x2' | 'step', number>) {
+}: Record<'from' | 'to', string[]> & Record<'x1' | 'x2', number>) {
   return (
     <g fill="none" strokeWidth={2} className="stroke-primary/60">
       {to.map((doc, j) => {
@@ -93,48 +86,31 @@ function Wires({
         const y1 = rowY(i) + H / 2;
         const y2 = rowY(j) + H / 2;
         const mid = (x1 + x2) / 2;
-        return (
-          <path
-            key={doc}
-            d={`M${x1} ${y1} C${mid} ${y1} ${mid} ${y2} ${x2} ${y2}`}
-            pathLength={1}
-            className="draw-wire"
-            style={at(step)}
-          />
-        );
+        return <path key={doc} d={`M${x1} ${y1} C${mid} ${y1} ${mid} ${y2} ${x2} ${y2}`} />;
       })}
     </g>
   );
 }
 
-export function RetrievalDiagram({ className = '' }: { className?: string }) {
+export function RetrievalDiagram() {
   const { t } = useLocale();
   return (
-    <svg
-      viewBox="0 0 1040 450"
-      role="img"
-      aria-label={t('diagram.aria')}
-      className={`size-full ${className}`}
-      preserveAspectRatio="xMidYMid meet"
-    >
-      <Column x={COLUMN.dense} title={t('diagram.dense')} docs={DENSE} step={0} kept={RERANKED} />
-      <Column
-        x={COLUMN.lexical}
-        title={t('diagram.lexical')}
-        docs={LEXICAL}
-        step={1}
-        kept={RERANKED}
-      />
-      <Wires from={LEXICAL} to={FUSED} x1={COLUMN.lexical + W} x2={COLUMN.fused} step={2} />
-      <Column x={COLUMN.fused} title={t('diagram.fused')} docs={FUSED} step={3} kept={RERANKED} />
-      <Wires from={FUSED} to={RERANKED} x1={COLUMN.fused + W} x2={COLUMN.reranked} step={4} />
-      <Column
-        x={COLUMN.reranked}
-        title={t('diagram.reranked')}
-        docs={RERANKED}
-        step={5}
-        kept={RERANKED}
-      />
-    </svg>
+    <figure>
+      <figcaption className="max-w-[46rem] text-pretty">{t('diagram.caption')}</figcaption>
+      <svg
+        viewBox="40 50 960 360"
+        role="img"
+        aria-label={t('diagram.aria')}
+        className="mt-2 w-full"
+        preserveAspectRatio="xMidYMid meet"
+      >
+        <Column x={COLUMN.dense} title={t('diagram.dense')} docs={DENSE} kept={RERANKED} />
+        <Column x={COLUMN.lexical} title={t('diagram.lexical')} docs={LEXICAL} kept={RERANKED} />
+        <Wires from={LEXICAL} to={FUSED} x1={COLUMN.lexical + W} x2={COLUMN.fused} />
+        <Column x={COLUMN.fused} title={t('diagram.fused')} docs={FUSED} kept={RERANKED} />
+        <Wires from={FUSED} to={RERANKED} x1={COLUMN.fused + W} x2={COLUMN.reranked} />
+        <Column x={COLUMN.reranked} title={t('diagram.reranked')} docs={RERANKED} kept={RERANKED} />
+      </svg>
+    </figure>
   );
 }

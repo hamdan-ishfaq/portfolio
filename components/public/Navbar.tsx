@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { DownloadSimpleIcon, ListIcon, XIcon } from '@phosphor-icons/react';
+import { ListIcon, XIcon } from '@phosphor-icons/react';
 import type { GlobalSettings } from '@/types';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { LanguageToggle } from '@/components/ui/LanguageToggle';
@@ -21,8 +21,11 @@ export function Navbar({ settings }: NavbarProps) {
   const { t } = useLocale();
   const pathname = usePathname();
   const onHome = pathname === '/';
+  const hasContact = onHome || pathname === '/about';
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState(onHome ? 'home' : 'about');
+  const [activeSection, setActiveSection] = useState(
+    onHome ? 'home' : pathname === '/about' ? 'about' : 'projects'
+  );
 
   useEffect(() => {
     const els = SECTION_IDS.map((id) => document.getElementById(id)).filter(
@@ -41,6 +44,17 @@ export function Navbar({ settings }: NavbarProps) {
     return () => observer.disconnect();
   }, []);
 
+  // The hero has its own CV button, so on a wide screen this one waits until that is out of view.
+  const [heroCv, setHeroCv] = useState(onHome);
+  useEffect(() => {
+    const el = document.getElementById('hero-cv');
+    const observer = new IntersectionObserver(([entry]) => setHeroCv(entry.isIntersecting), {
+      rootMargin: '-64px 0px 0px 0px',
+    });
+    if (el) observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   useEffect(() => {
     if (!mobileOpen) return;
     const onKey = (event: KeyboardEvent) => {
@@ -50,20 +64,20 @@ export function Navbar({ settings }: NavbarProps) {
     return () => document.removeEventListener('keydown', onKey);
   }, [mobileOpen]);
 
-  /** Sections scroll on the home page and navigate from anywhere else; About is its own page. */
+  /** Sections scroll on the home page and navigate from anywhere else. */
   const section = (id: string) => (onHome ? `#${id}` : `/#${id}`);
   const navLinks = [
     { label: t('nav.experience'), id: 'experience', href: section('experience') },
     { label: t('nav.work'), id: 'projects', href: section('projects') },
-    { label: t('nav.about'), id: 'about', href: '/about' },
-    { label: t('nav.contact'), id: 'contact', href: '#contact' },
+    { label: t('nav.about'), id: 'about', href: section('about') },
+    { label: t('nav.contact'), id: 'contact', href: hasContact ? '#contact' : '/#contact' },
   ];
 
   const brandName = getDisplayName(settings?.display_name);
   const cvUrl = settings?.cv_file_url?.trim();
 
   return (
-    <header className="site-header on-green sticky top-0 z-50 pt-[env(safe-area-inset-top)]">
+    <header className="site-header on-marker sticky top-0 z-50 pt-[env(safe-area-inset-top)]">
       <div className="page-container">
         <nav
           className="flex h-16 items-center justify-between gap-3"
@@ -86,7 +100,7 @@ export function Navbar({ settings }: NavbarProps) {
                   <Link
                     href={link.href}
                     aria-current={isActive ? 'true' : undefined}
-                    className={`block px-3 py-2.5 font-medium whitespace-nowrap decoration-2 underline-offset-[6px] hover:underline ${
+                    className={`block px-3 py-2.5 font-semibold whitespace-nowrap decoration-2 underline-offset-[6px] hover:underline ${
                       isActive ? 'underline' : ''
                     }`}
                   >
@@ -98,13 +112,6 @@ export function Navbar({ settings }: NavbarProps) {
           </ul>
 
           <div className="flex shrink-0 items-center gap-0.5 sm:gap-1">
-            <SiteSearch settings={settings} />
-            <div className="hidden sm:block">
-              <LanguageToggle />
-            </div>
-            <div className="hidden sm:block">
-              <ThemeToggle />
-            </div>
             {cvUrl ? (
               <a
                 href={cvUrl}
@@ -112,20 +119,28 @@ export function Navbar({ settings }: NavbarProps) {
                 rel="noopener noreferrer"
                 id="navbar-cv-download"
                 aria-label={t('common.downloadCv')}
-                className="btn-primary ml-1 inline-flex h-10 items-center gap-2 rounded-lg px-4 text-[0.9375rem] font-semibold"
+                className={`btn-primary mr-1 inline-flex h-11 items-center rounded-lg px-4 font-semibold ${
+                  heroCv ? 'md:invisible' : ''
+                }`}
               >
-                <DownloadSimpleIcon size={16} weight="bold" />
                 <span className="xl:hidden">{t('common.cv')}</span>
                 <span className="hidden xl:inline">{t('common.downloadCv')}</span>
               </a>
             ) : null}
+            <SiteSearch settings={settings} />
+            <div className="hidden sm:block">
+              <LanguageToggle />
+            </div>
+            <div className="hidden sm:block">
+              <ThemeToggle />
+            </div>
             <button
               type="button"
               onClick={() => setMobileOpen((open) => !open)}
               aria-label={mobileOpen ? t('common.closeMenu') : t('common.openMenu')}
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav"
-              className="flex size-10 items-center justify-center rounded-lg text-on-surface hover:bg-[var(--ds-chip-bg)] md:hidden"
+              className="flex size-11 items-center justify-center rounded-lg text-on-surface hover:bg-[var(--ds-chip-bg)] md:hidden"
             >
               {mobileOpen ? <XIcon size={20} /> : <ListIcon size={20} />}
             </button>
@@ -135,7 +150,7 @@ export function Navbar({ settings }: NavbarProps) {
         {mobileOpen ? (
           <nav
             id="mobile-nav"
-            className="animate-slide-up border-t border-[var(--ds-border)] py-2 md:hidden"
+            className="border-t border-[var(--ds-border)] py-2 md:hidden"
             aria-label={t('a11y.mobileNav')}
           >
             <ul className="grid grid-cols-2 gap-1">

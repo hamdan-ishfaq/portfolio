@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og';
+import { getStaticCaseStudy } from '@/lib/content/profile';
 import { adminSupabase } from '@/lib/supabase/admin';
 
 export const runtime = 'edge';
@@ -13,17 +14,18 @@ type ImageProps = {
 export default async function Image({ params }: ImageProps) {
   const { slug } = await params;
 
-  const { data: project } = await adminSupabase
-    .from('projects')
-    .select('title, short_description')
-    .eq('slug', slug)
-    .eq('published', true)
-    .single();
+  const curated = getStaticCaseStudy(slug);
+  const { data: record } = curated
+    ? { data: null }
+    : await adminSupabase
+        .from('projects')
+        .select('title, short_description')
+        .eq('slug', slug)
+        .eq('published', true)
+        .single();
 
-  const title = project?.title ?? 'Project';
-  const description =
-    project?.short_description ??
-    'AI Engineer portfolio — production-grade machine learning systems.';
+  const title = curated?.title ?? record?.title ?? 'Project';
+  const description = curated?.short.en ?? record?.short_description ?? '';
 
   return new ImageResponse(
     <div
@@ -33,75 +35,17 @@ export default async function Image({ params }: ImageProps) {
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
-        padding: '64px',
-        background: '#123F2E',
+        padding: '72px 76px',
+        background: '#F5BC2C',
+        color: '#231C10',
         fontFamily: 'system-ui, sans-serif',
       }}
     >
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '12px',
-          color: '#D3E0CD',
-          fontSize: 22,
-          fontWeight: 600,
-          letterSpacing: '0.08em',
-          textTransform: 'uppercase',
-        }}
-      >
-        <div
-          style={{
-            width: 12,
-            height: 12,
-            borderRadius: '50%',
-            background: '#F08A4B',
-          }}
-        />
-        Hamdan Ishfaq · AI Engineer
+      <div style={{ fontSize: 100, fontWeight: 700, lineHeight: 1, letterSpacing: '-0.035em' }}>
+        {title}
       </div>
-
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '24px', maxWidth: '900px' }}>
-        <div
-          style={{
-            fontSize: 64,
-            fontWeight: 700,
-            color: '#F2F6EA',
-            lineHeight: 1.1,
-            letterSpacing: '-0.02em',
-          }}
-        >
-          {title}
-        </div>
-        <div
-          style={{
-            fontSize: 28,
-            color: '#D3E0CD',
-            lineHeight: 1.4,
-          }}
-        >
-          {description.length > 140 ? `${description.slice(0, 137)}…` : description}
-        </div>
-      </div>
-
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          color: '#A9BFAE',
-          fontSize: 20,
-        }}
-      >
-        <span>portfolio · /projects/{slug}</span>
-        <div
-          style={{
-            width: 120,
-            height: 4,
-            borderRadius: 2,
-            background: '#F08A4B',
-          }}
-        />
+      <div style={{ display: 'flex', fontSize: 38, lineHeight: 1.35, maxWidth: 980 }}>
+        {description.length > 140 ? `${description.slice(0, 137)}…` : description}
       </div>
     </div>,
     { ...size }

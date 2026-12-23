@@ -12,7 +12,7 @@ function CredentialRow({ item }: { item: CredentialItem }) {
 
   const body = (
     <>
-      <span className="text-[1rem] font-medium leading-snug text-on-surface transition-colors duration-200 group-hover:text-primary sm:col-span-7">
+      <span className="text-[1rem] font-medium leading-snug text-on-surface decoration-2 underline-offset-4 group-hover:underline sm:col-span-7">
         {item.title}
       </span>
       <span className="type-label sm:col-span-3">{item.issuer}</span>
@@ -22,7 +22,7 @@ function CredentialRow({ item }: { item: CredentialItem }) {
           <ArrowUpRightIcon
             size={15}
             aria-hidden="true"
-            className="ml-2 inline-block align-[-2px] text-primary transition-transform duration-300 ease-[var(--ds-ease-out)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            className="ml-2 inline-block align-[-2px] text-primary"
           />
         ) : null}
       </span>
@@ -78,7 +78,7 @@ export function Certifications() {
         lead={pick(credentials.lead, locale)}
       />
 
-      <div className="glass divide-y divide-[var(--ds-border)] px-6 sm:px-10">
+      <div className="divide-y divide-[var(--ds-border-strong)] border-y border-[var(--ds-border-strong)]">
         {groups.map((group) => (
           <div key={group.label} className="grid grid-cols-1 gap-x-10 gap-y-2 py-7 lg:grid-cols-12">
             <h3 className="type-card-title text-[1.125rem] lg:col-span-3 lg:pt-3.5">

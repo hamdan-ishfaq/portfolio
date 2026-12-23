@@ -4,14 +4,7 @@ import { useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import {
-  CheckIcon,
-  CopyIcon,
-  EnvelopeSimpleIcon,
-  GithubLogoIcon,
-  LinkedinLogoIcon,
-  PaperPlaneTiltIcon,
-} from '@phosphor-icons/react';
+import { CheckIcon, CopyIcon } from '@phosphor-icons/react';
 import type { GlobalSettings } from '@/types';
 import { Button } from '@/components/ui/Button';
 import { useToast } from '@/components/ui/Toast';
@@ -26,14 +19,13 @@ type ContactFormValues = {
   message: string;
 };
 
-const SECONDARY = 'btn-secondary btn';
 const FIELD = 'w-full px-4 py-3 text-base text-on-surface aria-[invalid=true]:border-error';
 
 export function ContactForm({ settings }: { settings: GlobalSettings | null }) {
   const { t } = useLocale();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [writing, setWriting] = useState(false);
+  const [outcome, setOutcome] = useState<{ ok: boolean; text: string } | null>(null);
   const toast = useToast();
   const contactSchema = useMemo(
     () =>
@@ -57,6 +49,8 @@ export function ContactForm({ settings }: { settings: GlobalSettings | null }) {
 
   const onSubmit = async (data: ContactFormValues) => {
     setIsSubmitting(true);
+    setOutcome(null);
+    const failed = { ok: false, text: t('contact.failed', { email: settings?.email ?? '' }) };
     try {
       const res = await submitContactForm(data);
       if (res.success) {
@@ -70,15 +64,15 @@ export function ContactForm({ settings }: { settings: GlobalSettings | null }) {
         } catch (emailErr) {
           console.warn('[contact] Email notification failed:', emailErr);
         }
-        toast.show(t('contact.success'), 'success');
+        setOutcome({ ok: true, text: t('contact.success') });
         reset();
       } else if (res.error === 'rate_limited') {
-        toast.show(t('contact.rateLimited'), 'error');
+        setOutcome({ ok: false, text: t('contact.rateLimited') });
       } else {
-        toast.show(t('contact.failed'), 'error');
+        setOutcome(failed);
       }
     } catch {
-      toast.show(t('contact.unexpected'), 'error');
+      setOutcome(failed);
     } finally {
       setIsSubmitting(false);
     }
@@ -97,159 +91,140 @@ export function ContactForm({ settings }: { settings: GlobalSettings | null }) {
   }
 
   const profiles = [
-    settings?.linkedin
-      ? { label: t('common.linkedin'), href: settings.linkedin, icon: LinkedinLogoIcon }
-      : null,
-    settings?.github
-      ? { label: t('common.github'), href: settings.github, icon: GithubLogoIcon }
-      : null,
+    settings?.linkedin ? { label: t('common.linkedin'), href: settings.linkedin } : null,
+    settings?.github ? { label: t('common.github'), href: settings.github } : null,
   ].filter((link): link is NonNullable<typeof link> => link !== null);
 
   return (
-    <section className="on-orange scroll-mt-16" id="contact">
-      <div className="page-container pt-16 pb-10 sm:pt-20">
-        <h2 className="type-section max-w-[13em] text-[clamp(2.5rem,5.6vw,5rem)] leading-none">
-          {t('contact.title')}
-        </h2>
-        <p className="mt-6 max-w-[32em] text-[1.25rem]">{t('contact.lead')}</p>
-
-        <div className="mt-10 flex flex-wrap gap-2.5">
+    <section className="on-marker scroll-mt-12" id="contact">
+      <div className="page-container grid gap-x-16 gap-y-10 pt-14 pb-10 sm:pt-20 lg:grid-cols-2">
+        <div>
+          <h2 className="type-hero max-w-[11em]">{t('contact.title')}</h2>
+          <p className="mt-5 max-w-[32em] text-[1.25rem]">{t('contact.lead')}</p>
           {settings?.email ? (
-            <>
-              <a href={`mailto:${settings.email}`} className="btn-primary btn max-w-full">
-                <EnvelopeSimpleIcon size={18} weight="bold" className="shrink-0" />
-                <span className="truncate">{settings.email}</span>
+            <div className="mt-7 flex items-center gap-2">
+              <a
+                href={`mailto:${settings.email}`}
+                className="text-link min-w-0 text-[1.25rem] break-all sm:text-[1.5rem]"
+              >
+                {settings.email}
               </a>
               <button
                 type="button"
                 onClick={copyEmail}
                 aria-label={copied ? t('contact.emailCopied') : t('contact.copyEmail')}
-                className="btn-secondary inline-flex size-12 items-center justify-center rounded-lg"
+                className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-lg hover:bg-[var(--ds-chip-bg)]"
               >
-                {copied ? <CheckIcon size={18} weight="bold" /> : <CopyIcon size={18} />}
+                {copied ? <CheckIcon size={20} weight="bold" /> : <CopyIcon size={20} />}
               </button>
-            </>
+            </div>
           ) : null}
-          <button
-            type="button"
-            aria-expanded={writing}
-            aria-controls="contact-form"
-            onClick={() => setWriting((value) => !value)}
-            className={SECONDARY}
-          >
-            <PaperPlaneTiltIcon size={18} />
-            {t('contact.write')}
-          </button>
-          {profiles.map(({ label, href, icon: Icon }) => (
-            <a
-              key={href}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={SECONDARY}
-            >
-              <Icon size={18} />
-              {label}
-            </a>
-          ))}
-        </div>
-
-        <div id="contact-form" className="expander" data-open={writing}>
-          <div inert={!writing}>
-            <form
-              onSubmit={handleSubmit(onSubmit)}
-              className="max-w-3xl space-y-5 px-1 pt-10 pb-1"
-              noValidate
-            >
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="name" className="text-sm font-medium">
-                    {t('contact.name')}
-                  </label>
-                  <input
-                    id="name"
-                    autoComplete="name"
-                    aria-invalid={errors.name ? 'true' : 'false'}
-                    aria-describedby={errors.name ? 'name-error' : undefined}
-                    {...register('name')}
-                    className={FIELD}
-                    placeholder={t('contact.namePlaceholder')}
-                  />
-                  {errors.name ? (
-                    <p id="name-error" className="text-sm text-error">
-                      {errors.name.message}
-                    </p>
-                  ) : null}
-                </div>
-
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="email" className="text-sm font-medium">
-                    {t('contact.email')}
-                  </label>
-                  <input
-                    id="email"
-                    type="email"
-                    autoComplete="email"
-                    spellCheck={false}
-                    aria-invalid={errors.email ? 'true' : 'false'}
-                    aria-describedby={errors.email ? 'email-error' : undefined}
-                    {...register('email')}
-                    className={FIELD}
-                    placeholder={t('contact.emailPlaceholder')}
-                  />
-                  {errors.email ? (
-                    <p id="email-error" className="text-sm text-error">
-                      {errors.email.message}
-                    </p>
-                  ) : null}
-                </div>
-              </div>
-
-              <div className="flex flex-col gap-2">
-                <label htmlFor="company" className="text-sm font-medium">
-                  {t('contact.company')}
-                </label>
-                <input
-                  id="company"
-                  autoComplete="organization"
-                  {...register('company')}
-                  className={FIELD}
-                  placeholder={t('contact.companyPlaceholder')}
-                />
-              </div>
-
-              <div className="flex flex-col gap-2">
-                <label htmlFor="message" className="text-sm font-medium">
-                  {t('contact.message')}
-                </label>
-                <textarea
-                  id="message"
-                  rows={6}
-                  aria-invalid={errors.message ? 'true' : 'false'}
-                  aria-describedby={errors.message ? 'message-error' : undefined}
-                  {...register('message')}
-                  className={`${FIELD} resize-y`}
-                  placeholder={t('contact.messagePlaceholder')}
-                />
-                {errors.message ? (
-                  <p id="message-error" className="text-sm text-error">
-                    {errors.message.message}
-                  </p>
-                ) : null}
-              </div>
-
-              <Button
-                type="submit"
-                variant="primary"
-                size="lg"
-                disabled={isSubmitting}
-                className="w-full sm:w-auto"
+          <div className="mt-1 flex flex-wrap gap-x-7">
+            {profiles.map(({ label, href }) => (
+              <a
+                key={href}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-link"
               >
-                {isSubmitting ? t('common.sending') : t('contact.send')}
-              </Button>
-            </form>
+                {label}
+              </a>
+            ))}
           </div>
         </div>
+
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div className="flex flex-col gap-2">
+              <label htmlFor="name" className="font-semibold">
+                {t('contact.name')}
+              </label>
+              <input
+                id="name"
+                autoComplete="name"
+                aria-invalid={errors.name ? 'true' : 'false'}
+                aria-describedby={errors.name ? 'name-error' : undefined}
+                {...register('name')}
+                className={FIELD}
+                placeholder={t('contact.namePlaceholder')}
+              />
+              {errors.name ? (
+                <p id="name-error" className="text-error">
+                  {errors.name.message}
+                </p>
+              ) : null}
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <label htmlFor="email" className="font-semibold">
+                {t('contact.email')}
+              </label>
+              <input
+                id="email"
+                type="email"
+                autoComplete="email"
+                spellCheck={false}
+                aria-invalid={errors.email ? 'true' : 'false'}
+                aria-describedby={errors.email ? 'email-error' : undefined}
+                {...register('email')}
+                className={FIELD}
+                placeholder={t('contact.emailPlaceholder')}
+              />
+              {errors.email ? (
+                <p id="email-error" className="text-error">
+                  {errors.email.message}
+                </p>
+              ) : null}
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <label htmlFor="company" className="font-semibold">
+              {t('contact.company')}
+            </label>
+            <input
+              id="company"
+              autoComplete="organization"
+              {...register('company')}
+              className={FIELD}
+              placeholder={t('contact.companyPlaceholder')}
+            />
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <label htmlFor="message" className="font-semibold">
+              {t('contact.message')}
+            </label>
+            <textarea
+              id="message"
+              rows={5}
+              aria-invalid={errors.message ? 'true' : 'false'}
+              aria-describedby={errors.message ? 'message-error' : undefined}
+              {...register('message')}
+              className={`${FIELD} resize-y`}
+              placeholder={t('contact.messagePlaceholder')}
+            />
+            {errors.message ? (
+              <p id="message-error" className="text-error">
+                {errors.message.message}
+              </p>
+            ) : null}
+          </div>
+
+          <Button
+            type="submit"
+            variant="primary"
+            size="lg"
+            disabled={isSubmitting}
+            className="w-full sm:w-auto"
+          >
+            {isSubmitting ? t('common.sending') : t('contact.send')}
+          </Button>
+          <p role="status" className="min-h-[1.5em] font-semibold text-pretty">
+            {outcome?.text}
+          </p>
+        </form>
       </div>
     </section>
   );

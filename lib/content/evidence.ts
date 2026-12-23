@@ -17,10 +17,10 @@ export type EvidenceSource = {
 
 /** Skills whose label is not the wording used in the project and role text. */
 const PATTERNS: Record<string, RegExp> = {
-  'Agentic workflows (LangGraph)': /agentic workflow|langgraph/i,
+  'Agentic workflows (LangGraph)': /agent workflow|langgraph/i,
   'RAG and GraphRAG': /\bRAG\b|graphrag|retrieval-augmented/i,
   'MCP servers': /\bMCP\b/,
-  'LLM tool-calling': /tool-calling|calls tools/i,
+  'LLM tool-calling': /tool.call/i,
   'RAGAS and benchmark evaluation': /ragas|legalbench/i,
   'Multi-agent systems': /multi-agent/i,
   'ETL pipelines': /\bETL\b/,
@@ -30,12 +30,12 @@ const PATTERNS: Record<string, RegExp> = {
   'Apache Airflow': /airflow/i,
   'On-premise LLM inference': /on-premise|local inference/i,
   'NVIDIA CUDA': /\bCUDA\b/,
-  'GPU resource management': /VRAM-aware/i,
+  'GPU resource management': /GPU memory|GPU with memory/i,
   'Django REST': /django/i,
   'NVIDIA Jetson': /jetson/i,
   'NVIDIA DeepStream': /deepstream/i,
   NLP: /\bNLP\b/,
-  'demand analysis and forecasting': /demand planning|forecast/i,
+  'demand analysis and forecasting': /demand peaks|forecast/i,
   'sales and seasonality analysis': /seasonality/i,
   'optimisation (OR-Tools)': /or-tools/i,
   'dashboards (Plotly Dash, Power BI)': /plotly dash|power bi/i,
@@ -70,7 +70,7 @@ export function getDocuments(locale: Locale): SearchDocument[] {
       ...study.tech_stack.map((tech) => tech.tag),
       study.short_description,
       study.full_description,
-      ...study.metrics,
+      study.standing,
     ].join(' '),
   }));
   return [...roles, ...projects];

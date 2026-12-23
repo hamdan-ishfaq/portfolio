@@ -28,12 +28,12 @@ type Entry = {
   run: () => void;
 };
 
-/** Sets the hash as well as scrolling, so the arrival highlight (`:target`) fires. */
+/** Scrolls and sets the hash. The same hash twice fires no event, so the role is told itself. */
 function jumpTo(id: string) {
+  const repeated = window.location.hash === `#${id}`;
   window.location.assign(`#${id}`);
   document.getElementById(id)?.scrollIntoView();
-  // The same hash twice fires no event, but a closed role should still open.
-  window.dispatchEvent(new HashChangeEvent('hashchange'));
+  if (repeated) window.dispatchEvent(new HashChangeEvent('hashchange'));
 }
 
 /** The words around the first hit, so a result shows why it matched. */
@@ -125,7 +125,7 @@ export function SiteSearch({ settings }: { settings: GlobalSettings | null }) {
       [
         ['/#experience', 'nav.experience'],
         ['/#projects', 'nav.work'],
-        ['/about', 'nav.about'],
+        ['/#about', 'nav.about'],
         ['/about#skills', 'nav.skills'],
         ['/about#certifications', 'nav.certifications'],
         ['/#contact', 'nav.contact'],
@@ -175,11 +175,11 @@ export function SiteSearch({ settings }: { settings: GlobalSettings | null }) {
         onClick={open}
         aria-label={t('search.open')}
         aria-keyshortcuts="Control+K Meta+K"
-        className="flex h-10 items-center gap-2 rounded-lg px-2.5 text-sm text-on-surface-variant transition-colors hover:bg-[var(--ds-chip-bg)] hover:text-on-surface"
+        className="flex h-11 items-center gap-2 rounded-lg px-3 text-[0.9375rem] text-on-surface transition-colors hover:bg-[var(--ds-chip-bg)] hover:text-on-surface"
       >
         <MagnifyingGlassIcon size={18} />
-        <span className="hidden 2xl:inline">{t('search.label')}</span>
-        <kbd className="hidden rounded-md border border-[var(--ds-border)] px-1.5 py-0.5 font-sans text-xs 2xl:inline">
+        <span className="hidden lg:inline">{t('search.label')}</span>
+        <kbd className="hidden rounded-md border border-[var(--ds-border)] px-1.5 py-0.5 font-sans text-sm 2xl:inline">
           Ctrl K
         </kbd>
       </button>
@@ -187,7 +187,6 @@ export function SiteSearch({ settings }: { settings: GlobalSettings | null }) {
       <dialog
         ref={dialog}
         aria-label={t('search.open')}
-        data-lenis-prevent
         className="search-dialog glass-solid"
         onClick={(event) => {
           if (event.target === event.currentTarget) event.currentTarget.close();

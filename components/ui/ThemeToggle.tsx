@@ -14,7 +14,7 @@ export function ThemeToggle() {
       type="button"
       onClick={(event) => sweepTheme(isDark ? 'light' : 'dark', event.currentTarget)}
       aria-label={isDark ? t('common.switchToLight') : t('common.switchToDark')}
-      className="flex size-10 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-[var(--ds-chip-bg)] hover:text-on-surface"
+      className="flex size-11 items-center justify-center rounded-lg text-on-surface transition-colors hover:bg-[var(--ds-chip-bg)] hover:text-on-surface"
     >
       {isDark ? <SunIcon size={18} /> : <MoonIcon size={18} />}
     </button>
