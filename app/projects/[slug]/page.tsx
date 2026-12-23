@@ -1,16 +1,14 @@
 import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
 import { notFound } from 'next/navigation';
-import { createServerSupabaseClient } from '@/lib/supabase/server';
+import { getPublicProject, getPublicSettings } from '@/lib/content/public-data';
 import { adminSupabase } from '@/lib/supabase/admin';
 import { Footer } from '@/components/public/Footer';
 import { ProjectClientWrapper } from './ProjectClientWrapper';
 import { getStaticCaseStudy, resolveCaseStudy, PROFILE } from '@/lib/content/profile';
 import { LOCALE_COOKIE, parseLocale } from '@/lib/preferences';
 import type { Locale } from '@/lib/i18n';
-import type { Project, DevlogEntry, ProjectComment, GlobalSettings } from '@/types';
-
-export const revalidate = 300;
+import type { Project } from '@/types';
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -32,18 +30,8 @@ function getStaticCase(slug: string, locale: Locale): Project | null {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const locale = await getLocale();
-  const supabase = await createServerSupabaseClient();
-
-  const { data: project } = await supabase
-    .from('projects')
-    .select('title, short_description, cover_image_url')
-    .eq('slug', slug)
-    .eq('published', true)
-    .single();
-
-  const fallback = getStaticCase(slug, locale);
-  const resolved = project ?? fallback;
+  const [locale, record] = await Promise.all([getLocale(), getPublicProject(slug)]);
+  const resolved = record?.project ?? getStaticCase(slug, locale);
 
   if (!resolved) {
     return { title: 'Project Not Found' };
@@ -106,40 +94,17 @@ function buildProjectJsonLd(project: Project, siteUrl: string) {
 
 export default async function ProjectDetailPage({ params }: PageProps) {
   const { slug } = await params;
-  const locale = await getLocale();
-  const supabase = await createServerSupabaseClient();
+  const [locale, settings, record] = await Promise.all([
+    getLocale(),
+    getPublicSettings(),
+    getPublicProject(slug),
+  ]);
   const siteUrl = getSiteUrl();
-
-  const { data: settings } = await supabase.from('settings').select('*').single();
-
-  const { data: dbProject } = await supabase.from('projects').select('*').eq('slug', slug).single();
-
-  const project =
-    dbProject && dbProject.published ? (dbProject as Project) : getStaticCase(slug, locale);
+  const project = record?.project ?? getStaticCase(slug, locale);
 
   if (!project) {
     notFound();
   }
-
-  const canInteract = Boolean(dbProject?.id);
-
-  const { data: devlogs } = canInteract
-    ? await supabase
-        .from('devlog_entries')
-        .select('*')
-        .eq('project_id', dbProject.id)
-        .eq('published', true)
-        .order('entry_date', { ascending: false })
-    : { data: [] };
-
-  const { data: comments } = canInteract
-    ? await supabase
-        .from('project_comments')
-        .select('*')
-        .eq('project_id', dbProject.id)
-        .eq('status', 'approved')
-        .order('created_at', { ascending: true })
-    : { data: [] };
 
   const jsonLd = buildProjectJsonLd(project, siteUrl);
 
@@ -150,13 +115,13 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <ProjectClientWrapper
-        settings={settings as GlobalSettings | null}
+        settings={settings}
         project={project}
-        devlogs={(devlogs as DevlogEntry[]) ?? []}
-        comments={(comments as ProjectComment[]) ?? []}
-        canInteract={canInteract}
+        devlogs={record?.devlogs ?? []}
+        comments={record?.comments ?? []}
+        canInteract={record !== null}
       />
-      <Footer settings={settings as GlobalSettings | null} />
+      <Footer settings={settings} />
     </>
   );
 }

@@ -32,6 +32,8 @@ type Entry = {
 function jumpTo(id: string) {
   window.location.assign(`#${id}`);
   document.getElementById(id)?.scrollIntoView();
+  // The same hash twice fires no event, but a closed role should still open.
+  window.dispatchEvent(new HashChangeEvent('hashchange'));
 }
 
 /** The words around the first hit, so a result shows why it matched. */
@@ -121,21 +123,21 @@ export function SiteSearch({ settings }: { settings: GlobalSettings | null }) {
 
     const sections = (
       [
-        ['experience', 'nav.experience'],
-        ['projects', 'nav.work'],
-        ['skills', 'nav.skills'],
-        ['certifications', 'nav.certifications'],
-        ['about', 'nav.about'],
-        ['contact', 'nav.contact'],
+        ['/#experience', 'nav.experience'],
+        ['/#projects', 'nav.work'],
+        ['/about', 'nav.about'],
+        ['/about#skills', 'nav.skills'],
+        ['/about#certifications', 'nav.certifications'],
+        ['/#contact', 'nav.contact'],
       ] as const
-    ).map<Entry>(([id, key]) => ({
-      id: `section-${id}`,
+    ).map<Entry>(([href, key]) => ({
+      id: `section-${href}`,
       group: 'section',
       label: t(key),
       detail: '',
       text: t(key),
       icon: HashIcon,
-      run: () => go(`/#${id}`),
+      run: () => go(href),
     }));
 
     return [...actions, ...sections, ...documents];

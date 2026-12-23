@@ -1,40 +1,43 @@
 'use client';
 
-import { FadeIn } from '@/components/ui/FadeIn';
+import type { CSSProperties } from 'react';
+import Link from 'next/link';
+import { ArrowRightIcon } from '@phosphor-icons/react';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { pick, PROFILE } from '@/lib/content/profile';
 
 /**
- * The story in two columns: the opening paragraph at reading-lead size beside the
- * rest. Facts and headline numbers live in the hero, so nothing repeats here.
+ * One paragraph whose words come up to full ink as it is scrolled through (see `.lit-text`),
+ * the core tools on a line, and the way to the full page.
  */
 export function About() {
-  const { locale } = useLocale();
+  const { locale, t } = useLocale();
   const { about } = PROFILE;
-  const [opening, ...rest] = about.paragraphs[locale];
+  const words = pick(about.statement, locale).split(' ');
 
   return (
     <section className="page-container section-block" id="about">
-      <div className="grid grid-cols-1 gap-x-10 gap-y-8 lg:grid-cols-12">
-        <div className="lg:col-span-6">
-          <h2 className="type-section">{pick(about.title, locale)}</h2>
-          <FadeIn>
-            <p className="mt-8 max-w-[34ch] text-[1.375rem] leading-[1.45] font-medium text-on-surface text-pretty sm:text-[1.625rem]">
-              {opening}
-            </p>
-          </FadeIn>
-        </div>
-        <FadeIn
-          className="space-y-5 text-[1.0625rem] leading-[1.75] text-on-surface-variant lg:col-span-6 lg:pt-[5.5rem]"
-          delay={0.1}
-        >
-          {rest.map((paragraph, i) => (
-            <p key={i} className="max-w-[62ch] text-pretty">
-              {paragraph}
-            </p>
-          ))}
-        </FadeIn>
-      </div>
+      <h2 className="sr-only">{pick(about.title, locale)}</h2>
+      <p className="lit-text">
+        {words.map((word, i) => (
+          <span key={i} style={{ '--i': i / words.length } as CSSProperties}>
+            {word}{' '}
+          </span>
+        ))}
+      </p>
+      <p className="mt-12 max-w-[60ch] text-[1.0625rem] leading-relaxed text-on-surface-variant">
+        {t('about.core', { tools: about.core.join(', ') })}
+      </p>
+      <Link
+        href="/about"
+        className="btn-secondary group mt-8 inline-flex h-12 items-center gap-2 rounded-full px-6 text-[0.9375rem] font-semibold"
+      >
+        {t('about.more')}
+        <ArrowRightIcon
+          size={17}
+          className="transition-transform duration-300 ease-[var(--ds-ease-out)] group-hover:translate-x-1"
+        />
+      </Link>
     </section>
   );
 }

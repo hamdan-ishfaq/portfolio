@@ -1,25 +1,26 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type CSSProperties } from 'react';
 
 const REST = { stretch: 100, weight: 720 };
 const PEAK = { stretch: 125, weight: 880 };
 const NARROW = { stretch: 82, weight: 600 };
 
 /**
- * A large name whose letters respond to the cursor through the variable font's own
- * axes: letters under the pointer widen and thicken, their neighbours narrow to make
- * room, so the line keeps its length. Fine pointers only; static otherwise.
+ * The name as the page's headline. Letters rise into place once on load, then answer the
+ * cursor through the variable font's own axes: letters under the pointer widen and thicken
+ * while their neighbours narrow to make room. Fine pointers and a single line only.
  */
 export function StretchName({ text, className = '' }: { text: string; className?: string }) {
-  const root = useRef<HTMLParagraphElement>(null);
+  const root = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     const el = root.current;
     if (!el) return;
     const fine = window.matchMedia('(pointer: fine)').matches;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!fine || reduced) return;
+    const wide = window.matchMedia('(min-width: 1024px)').matches;
+    if (!fine || reduced || !wide) return;
 
     const letters = Array.from(el.querySelectorAll<HTMLSpanElement>('[data-letter]'));
     let centres: number[] = [];
@@ -77,32 +78,48 @@ export function StretchName({ text, className = '' }: { text: string; className?
       request();
     };
 
-    const footer = el.closest('footer') ?? el;
-    footer.addEventListener('pointermove', onMove as EventListener, { passive: true });
-    footer.addEventListener('pointerleave', onLeave);
+    const area = el.closest<HTMLElement>('[data-stretch-area]') ?? el;
+    area.addEventListener('pointermove', onMove as EventListener, { passive: true });
+    area.addEventListener('pointerleave', onLeave);
     window.addEventListener('resize', measure);
     document.fonts?.ready.then(measure).catch(() => undefined);
 
     return () => {
       cancelAnimationFrame(frame);
-      footer.removeEventListener('pointermove', onMove as EventListener);
-      footer.removeEventListener('pointerleave', onLeave);
+      area.removeEventListener('pointermove', onMove as EventListener);
+      area.removeEventListener('pointerleave', onLeave);
       window.removeEventListener('resize', measure);
     };
   }, [text]);
 
+  const words = text.split(/\s+/);
+  const offsets = words.map((_, w) => words.slice(0, w).join('').length);
+
   return (
-    <p ref={root} aria-hidden="true" className={`whitespace-nowrap select-none ${className}`}>
-      {Array.from(text).map((char, i) => (
-        <span
-          key={`${char}-${i}`}
-          data-letter
-          className="inline-block"
-          style={{ fontStretch: `${REST.stretch}%`, fontWeight: REST.weight }}
-        >
-          {char === ' ' ? '\u00a0' : char}
+    <h1 ref={root} aria-label={text} className={className}>
+      {words.map((word, w) => (
+        <span key={`${word}-${w}`} aria-hidden="true">
+          <span className="name-word">
+            {Array.from(word).map((char, i) => (
+              <span
+                key={`${char}-${i}`}
+                data-letter
+                className="hero-word inline-block"
+                style={
+                  {
+                    '--d': `${0.05 + (offsets[w] + i) * 0.018}s`,
+                    fontStretch: `${REST.stretch}%`,
+                    fontWeight: REST.weight,
+                  } as CSSProperties
+                }
+              >
+                {char}
+              </span>
+            ))}
+          </span>
+          {w < words.length - 1 ? ' ' : null}
         </span>
       ))}
-    </p>
+    </h1>
   );
 }

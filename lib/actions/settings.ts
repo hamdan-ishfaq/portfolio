@@ -65,6 +65,7 @@ export async function updateGlobalSettings(formData: Partial<GlobalSettings>) {
   if (error) return { success: false, error: error.message };
 
   await logAuditEvent({ event: 'settings_updated', adminUid: decoded.uid });
-  revalidatePath('/');
+  // Every public page shows the CV and contact links.
+  revalidatePath('/', 'layout');
   return { success: true };
 }

@@ -2,7 +2,7 @@ import type { Messages } from './en';
 
 export const de: Messages = {
   common: {
-    cv: 'Lebenslauf',
+    cv: 'CV',
     downloadCv: 'Lebenslauf herunterladen',
     email: 'E-Mail',
     emailMe: 'E-Mail schreiben',
@@ -40,7 +40,7 @@ export const de: Messages = {
   nav: {
     about: 'Über mich',
     skills: 'Kompetenzen',
-    work: 'Arbeit',
+    work: 'Projekte',
     experience: 'Erfahrung',
     certifications: 'Nachweise',
     contact: 'Kontakt',
@@ -54,6 +54,17 @@ export const de: Messages = {
     empty:
       'Kein Treffer für „{query}“. Versuchen Sie eine Technologie, eine Firma oder ein Projekt.', // TODO(review DE)
     group: { action: 'Aktion', section: 'Abschnitt', role: 'Station', project: 'Projekt' }, // TODO(review DE)
+  },
+  about: {
+    core: 'Ich arbeite vor allem mit {tools}.', // TODO(review DE)
+    more: 'Werdegang, Kompetenzen und Nachweise', // TODO(review DE)
+  },
+  diagram: {
+    aria: 'Zwei Ranglisten derselben Dokumente, eine nach Bedeutung und eine nach Stichwort, zusammengeführt und dann auf die besten drei neu sortiert', // TODO(review DE)
+    dense: 'Nach Bedeutung', // TODO(review DE)
+    lexical: 'Nach Stichwort', // TODO(review DE)
+    fused: 'Vereint', // TODO(review DE)
+    reranked: 'Neu sortiert', // TODO(review DE)
   },
   skills: {
     hint: 'Wählen Sie eine Kompetenz, um zu sehen, wo ich sie eingesetzt habe.', // TODO(review DE)
@@ -89,13 +100,15 @@ export const de: Messages = {
     featured: 'Flaggschiff',
     caseStudy: 'Fallstudie',
     caseStudies: 'Fallstudien',
+    more: 'Weitere Projekte', // TODO(review DE)
     viewCaseStudy: 'Fallstudie ansehen',
     inProgress: 'In Arbeit',
   },
   contact: {
     title: 'Sie suchen Verstärkung für Data oder AI Engineering?', // TODO(review DE)
-    lead: 'Schreiben Sie kurz zur Rolle, zum Team und zum Zeitplan. Ich antworte auf jede Nachricht, die kein Spam ist, meist innerhalb von 48 Stunden.', // TODO(review DE)
+    lead: 'Ich antworte auf jede Nachricht, die kein Spam ist, meist innerhalb von 48 Stunden.', // TODO(review DE)
     direct: 'Oder direkt erreichen',
+    write: 'Nachricht schreiben', // TODO(review DE)
     copyEmail: 'E-Mail-Adresse kopieren', // TODO(review DE)
     emailCopied: 'E-Mail-Adresse kopiert', // TODO(review DE)
     name: 'Name',
@@ -134,6 +147,7 @@ export const de: Messages = {
     back: 'Alle Arbeiten', // TODO(review DE)
     next: 'Nächste Fallstudie', // TODO(review DE)
     results: 'Ergebnisse',
+    limits: 'Grenzen', // TODO(review DE)
     stack: 'Technologien',
     getInTouch: 'Kontakt aufnehmen', // TODO(review DE)
     requestDemo: 'Live-Demo anfragen',

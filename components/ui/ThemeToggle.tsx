@@ -3,7 +3,7 @@
 import { MoonIcon, SunIcon } from '@phosphor-icons/react';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { useIsDark } from '@/lib/hooks/use-is-dark';
-import { persistTheme } from '@/lib/preferences';
+import { sweepTheme } from '@/lib/preferences';
 
 export function ThemeToggle() {
   const { t } = useLocale();
@@ -12,7 +12,7 @@ export function ThemeToggle() {
   return (
     <button
       type="button"
-      onClick={() => persistTheme(isDark ? 'light' : 'dark')}
+      onClick={(event) => sweepTheme(isDark ? 'light' : 'dark', event.currentTarget)}
       aria-label={isDark ? t('common.switchToLight') : t('common.switchToDark')}
       className="flex size-10 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-[var(--ds-chip-bg)] hover:text-on-surface"
     >

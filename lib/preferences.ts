@@ -34,3 +34,26 @@ export function persistTheme(theme: ThemePreference) {
   }
   document.documentElement.classList.toggle('dark', theme === 'dark');
 }
+
+/**
+ * Switches theme as a circle of the new light opening from the control that was pressed.
+ * Falls back to an instant switch without the View Transitions API or with reduced motion.
+ */
+export function sweepTheme(theme: ThemePreference, origin: Element) {
+  const root = document.documentElement;
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still || typeof document.startViewTransition !== 'function') {
+    persistTheme(theme);
+    return;
+  }
+  const box = origin.getBoundingClientRect();
+  const x = box.left + box.width / 2;
+  const y = box.top + box.height / 2;
+  const reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  root.style.setProperty('--sweep-x', `${x}px`);
+  root.style.setProperty('--sweep-y', `${y}px`);
+  root.style.setProperty('--sweep-r', `${reach}px`);
+  root.dataset.sweep = '';
+  const done = () => delete root.dataset.sweep;
+  document.startViewTransition(() => persistTheme(theme)).finished.then(done, done);
+}

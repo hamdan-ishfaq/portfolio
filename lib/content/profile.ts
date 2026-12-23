@@ -25,6 +25,8 @@ export type ExperienceItem = {
   endDate: string | null;
   isPresent: boolean;
   type: 'corporate' | 'academic' | 'achievement';
+  /** One line a reader can scan without opening the role. */
+  summary: L10n;
   bullets: L10nList;
 };
 
@@ -57,6 +59,10 @@ export type CaseStudyData = {
   id: string;
   slug: string;
   title: string;
+  /** One plain sentence for the home page. */
+  line: L10n;
+  /** The single measured result shown beside the title on the home page. */
+  figure?: { value: L10n; label: L10n };
   short: L10n;
   full: L10n;
   metrics: L10nList;
@@ -68,6 +74,8 @@ export type CaseStudyData = {
   coverImage: string | null;
   /** A real screen recording under /public, with a still from it as the poster. */
   video?: { src: string; poster: string; caption: L10n };
+  /** Shown as a full panel on the home page; the others are listed as rows. */
+  stage?: 'media' | 'retrieval';
   tier: 0 | 1 | 2 | 3;
   order: number;
   featured: boolean;
@@ -84,34 +92,14 @@ export const PROFILE = {
   name: 'Muhammad Hamdan Ishfaq',
   hero: {
     eyebrow: {
-      en: 'Data Engineer Intern at Victreat Health Tech · Open to remote roles',
-      de: 'Data Engineer Intern bei Victreat Health Tech · Offen für Remote-Rollen', // TODO(review DE)
-    },
-    /** Leads the hero facts strip; the rest of the strip is about.facts. */
-    current: {
-      label: { en: 'Currently', de: 'Aktuell' },
-      value: {
-        en: 'Data Engineer Intern (part-time), Victreat Health Tech',
-        de: 'Data Engineer Intern (Teilzeit), Victreat Health Tech', // TODO(review DE)
-      },
+      en: 'Data Engineer Intern at Victreat Health Tech, open to remote roles',
+      de: 'Data Engineer Intern bei Victreat Health Tech, offen für Remote-Rollen', // TODO(review DE)
     },
     statement: {
       en: 'I build data pipelines and AI systems that run on your own hardware, and I test them against public benchmarks.',
       de: 'Ich baue Datenpipelines und KI-Systeme, die auf eigener Hardware laufen, und teste sie gegen öffentliche Benchmarks.', // TODO(review DE)
     },
-    proof: {
-      en: [
-        'Built an on-premise legal research assistant on a single 6 GB laptop GPU: 83.5% missing-clause detection across 100 real contracts, vs 62% for a single LLM call',
-        'Designed a VRAM-aware GPU task router and inference gateway at NUST that routes ML workloads by real-time GPU memory',
-        'Founding engineering team at ASCEND Tower: agentic workflows, multi-agent reinforcement learning and digital twins',
-      ],
-      de: [
-        'Einen On-Premise-Rechtsrechercheassistenten auf einer einzigen 6-GB-Laptop-GPU gebaut: 83,5 % Erkennung fehlender Klauseln über 100 echte Verträge, gegenüber 62 % mit einem einzelnen LLM-Aufruf', // TODO(review DE)
-        'An der NUST einen VRAM-bewussten GPU-Task-Router und ein Inferenz-Gateway entworfen, das ML-Workloads nach dem freien GPU-Speicher in Echtzeit verteilt', // TODO(review DE)
-        'Gründungs-Engineering-Team bei ASCEND Tower: agentische Workflows, Multi-Agent-Reinforcement-Learning und digitale Zwillinge', // TODO(review DE)
-      ],
-    },
-    /** Benchmark figures from the JurisGuard V2 LinkedIn write-up; shown as the hero visual. */
+    /** Benchmark figures from the JurisGuard V2 LinkedIn write-up; drawn on its case study. */
     evidence: {
       slug: 'jurisguard-v2',
       title: 'JurisGuard V2',
@@ -123,12 +111,12 @@ export const PROFILE = {
         {
           value: { en: '83.5%', de: '83,5 %' },
           label: {
-            en: 'of missing contract clauses caught, across 100 real contracts',
-            de: 'der fehlenden Vertragsklauseln erkannt, über 100 echte Verträge', // TODO(review DE)
+            en: 'of 1,000 clause checks correct, across 100 real contracts',
+            de: 'von 1.000 Klauselprüfungen korrekt, über 100 echte Verträge', // TODO(review DE)
           },
           compare: {
-            en: 'A single AI call catches 62%. Higher is better.',
-            de: 'Ein einzelner KI-Aufruf erkennt 62 %. Höher ist besser.', // TODO(review DE)
+            en: 'A single AI call gets 62% right. Higher is better.',
+            de: 'Ein einzelner KI-Aufruf liegt bei 62 %. Höher ist besser.', // TODO(review DE)
           },
           meter: { value: 83.5, reference: 62, max: 100, better: 'higher' },
         },
@@ -163,8 +151,8 @@ export const PROFILE = {
             de: 'typische Zeit bis zur belegten Antwort, auf einer Laptop-GPU', // TODO(review DE)
           },
           compare: {
-            en: '16.8 s at the slowest, over 50 questions.',
-            de: '16,8 s im langsamsten Fall, über 50 Fragen.', // TODO(review DE)
+            en: '19 in 20 answers arrive within 16.8 s, over 50 questions.',
+            de: '19 von 20 Antworten kommen innerhalb von 16,8 s, über 50 Fragen.', // TODO(review DE)
           },
           meter: { value: 8.5, reference: 16.8, max: 20, better: 'range' },
         },
@@ -185,7 +173,24 @@ export const PROFILE = {
         'Bei Fauji Fertilizer Company habe ich zehn Jahre Harnstoff- und DAP-Absatzdaten analysiert, um die Bedarfsplanung zu unterstützen. Ich bin remote verfügbar, mit flexiblen Zeiten für US-Zeitzonen.', // TODO(review DE)
       ],
     },
-    highlightsTitle: { en: 'Selected proof', de: 'Ausgewählte Nachweise' }, // TODO(review DE)
+    /** The home page version: one paragraph, then a link to the full page. */
+    statement: {
+      en: "I'm a final-year Data Science student at NUST in Islamabad, graduating in June 2027. I build for places where the data has to stay on the organisation's own hardware, and I publish the runs that failed next to the ones that worked.",
+      de: 'Ich studiere Data Science im Abschlussjahr an der NUST in Islamabad, Abschluss im Juni 2027. Ich baue für Umgebungen, in denen die Daten auf der eigenen Hardware der Organisation bleiben müssen, und veröffentliche die gescheiterten Läufe neben den gelungenen.', // TODO(review DE)
+    },
+    /** The tools named on the home page; the full list is on the about page. */
+    core: [
+      'Python',
+      'SQL',
+      'PostgreSQL',
+      'Apache Airflow',
+      'Redis',
+      'FastAPI',
+      'Docker',
+      'LangGraph',
+      'RAG',
+      'YOLOv8',
+    ],
     facts: [
       {
         label: { en: 'Education', de: 'Studium' },
@@ -210,10 +215,6 @@ export const PROFILE = {
   },
   experience: {
     title: { en: 'Experience', de: 'Erfahrung' },
-    lead: {
-      en: 'Data engineering, applied AI and AI infrastructure.',
-      de: 'Data Engineering, angewandte KI und KI-Infrastruktur.', // TODO(review DE)
-    },
     items: [
       {
         id: 'victreat',
@@ -225,6 +226,10 @@ export const PROFILE = {
         endDate: null,
         isPresent: true,
         type: 'corporate',
+        summary: {
+          en: 'ETL pipelines, data cleaning and pipeline reliability.',
+          de: 'ETL-Pipelines, Datenbereinigung und Pipeline-Zuverlässigkeit.', // TODO(review DE)
+        },
         bullets: {
           en: [
             'Developing ETL pipelines covering data extraction, transformation and loading.',
@@ -248,6 +253,10 @@ export const PROFILE = {
         endDate: '2026-12-31',
         isPresent: false,
         type: 'corporate',
+        summary: {
+          en: 'Founding engineering team: agentic workflows, reinforcement learning and digital twins.',
+          de: 'Gründungs-Engineering-Team: agentische Workflows, Reinforcement Learning und digitale Zwillinge.', // TODO(review DE)
+        },
         bullets: {
           en: [
             'Founding engineering team member on a proprietary AI engineering platform, contributing to its early technical architecture, system design and engineering direction.',
@@ -273,6 +282,10 @@ export const PROFILE = {
         endDate: '2026-09-30',
         isPresent: false,
         type: 'corporate',
+        summary: {
+          en: 'A GPU gateway that sends each ML job to whichever GPU has memory free.',
+          de: 'Ein GPU-Gateway, das jeden ML-Job an die GPU mit freiem Speicher schickt.', // TODO(review DE)
+        },
         bullets: {
           en: [
             'Designed and implemented a VRAM-aware GPU task router and inference gateway that allocates ML workloads by real-time GPU memory availability.',
@@ -301,6 +314,10 @@ export const PROFILE = {
         endDate: '2026-07-31',
         isPresent: false,
         type: 'corporate',
+        summary: {
+          en: 'SAP S/4HANA process work, and ten years of sales analysed for demand planning.',
+          de: 'SAP-S/4HANA-Prozessarbeit und zehn Jahre Absatzdaten, analysiert für die Bedarfsplanung.', // TODO(review DE)
+        },
         bullets: {
           en: [
             'Worked in a live SAP S/4HANA environment across Materials Management, Sales & Distribution and Logistics Execution: delivery-block diagnosis, document-flow analysis and master-data validation across Procure-to-Pay and Order-to-Cash.',
@@ -328,6 +345,10 @@ export const PROFILE = {
         endDate: '2026-05-31',
         isPresent: false,
         type: 'corporate',
+        summary: {
+          en: 'Computer vision on NVIDIA Jetson for automated vehicle inspection.',
+          de: 'Computer Vision auf NVIDIA Jetson für die automatisierte Fahrzeuginspektion.', // TODO(review DE)
+        },
         bullets: {
           en: [
             'Contributed to an edge-AI computer vision system for automated vehicle inspection (Truck Checker, truckchecker.ai) on NVIDIA Jetson with YOLOv8 and NVIDIA DeepStream.',
@@ -523,18 +544,11 @@ export const PROFILE = {
     ] satisfies CredentialItem[],
   },
   /**
-   * Honest notes: limits and failures stated in the LinkedIn posts and case studies.
+   * Honest notes: limits and failures stated in the LinkedIn posts and case studies, shown
+   * on the case study each one is about.
    * Every line must trace to a real source; nothing here is invented for tone.
    */
   notes: {
-    title: {
-      en: "What didn't work, and what I'm still learning.",
-      de: 'Was nicht funktioniert hat und was ich noch lerne.', // TODO(review DE)
-    },
-    lead: {
-      en: 'Every system has limits. These are the ones I would want a reviewer to hear from me first.',
-      de: 'Jedes System hat Grenzen. Diese sollten Prüfende zuerst von mir hören.', // TODO(review DE)
-    },
     items: [
       {
         id: 'jurisguard-check',
@@ -565,26 +579,25 @@ export const PROFILE = {
       },
     ],
   },
-  now: {
-    label: { en: 'Now', de: 'Aktuell' },
-    text: {
-      en: 'Building ETL pipelines at Victreat Health Tech.',
-      de: 'Ich baue ETL-Pipelines bei Victreat Health Tech.', // TODO(review DE)
-    },
-  },
   caseStudies: {
-    titleBefore: { en: 'Selected', de: 'Ausgewählte' }, // TODO(review DE)
-    titleAccent: { en: 'work', de: 'Arbeiten' }, // TODO(review DE)
-    titleAfter: { en: '', de: '' },
-    lead: {
-      en: 'Operational systems and applied builds with verified tests, no invented metrics.',
-      de: 'Betriebliche Systeme und angewandte Builds mit verifizierten Tests, keine erfundenen Kennzahlen.', // TODO(review DE)
-    },
+    title: { en: 'Work', de: 'Projekte' },
     items: [
       {
         id: 'case-haulrank',
         slug: 'haulrank',
-        title: 'HaulRank: Freight Dispatch Optimization System',
+        title: 'HaulRank',
+        line: {
+          en: 'Ranks freight loads for small carriers with a score you can reproduce. The AI explains the number and never sets it.',
+          de: 'Bewertet Frachten für kleine Speditionen mit einem reproduzierbaren Score. Die KI erklärt die Zahl, sie setzt sie nie.', // TODO(review DE)
+        },
+        figure: {
+          value: { en: '183/183', de: '183/183' },
+          label: {
+            en: 'adversarial end-to-end tests passed',
+            de: 'adversarial End-to-End-Tests bestanden', // TODO(review DE)
+          },
+        },
+        stage: 'media',
         short: {
           en: 'A deterministic load scoring and dispatch ranking system for small carriers. It solves real routing and freight audit bottlenecks with OR-Tools (CP-SAT MIP) and Hungarian algorithms for fleet optimization, with an LLM solely for parsing intent and tool-calling.',
           // TODO(confirm): previously said "Inspired by live logistics at FFC".
@@ -629,6 +642,10 @@ export const PROFILE = {
         id: 'case-ffc-demand-analysis',
         slug: 'ffc-demand-analysis',
         title: 'FFC Demand Analysis',
+        line: {
+          en: 'Ten years of fertilizer sales, analysed to plan regional warehouse stock.',
+          de: 'Zehn Jahre Düngemittelabsatz, analysiert für die regionale Lagerplanung.', // TODO(review DE)
+        },
         short: {
           en: 'Descriptive and lightly predictive analysis of 10 years of company urea and DAP sales by period, region and company, plus a market-intelligence dashboard, to support regional warehouse stocking. Company data not published for confidentiality.',
           de: 'Deskriptive und leicht prädiktive Analyse von 10 Jahren Harnstoff- und DAP-Absatzdaten des Unternehmens nach Zeitraum, Region und Gesellschaft, plus ein Marktintelligenz-Dashboard zur Unterstützung der regionalen Lagerbestückung. Unternehmensdaten aus Vertraulichkeitsgründen nicht veröffentlicht.', // TODO(review DE)
@@ -647,7 +664,7 @@ export const PROFILE = {
         liveDemoUrl: null,
         coverImage: null,
         tier: 1,
-        order: 2,
+        order: 3,
         featured: true,
         published: true,
         isOngoing: false,
@@ -659,6 +676,11 @@ export const PROFILE = {
         id: 'case-hermes',
         slug: 'hermes',
         title: 'HERMES',
+        line: {
+          en: 'Searches documents by meaning and by keyword, merges the two rankings, then reranks before answering.',
+          de: 'Durchsucht Dokumente nach Bedeutung und nach Stichwort, führt beide Ranglisten zusammen und sortiert sie vor der Antwort neu.', // TODO(review DE)
+        },
+        stage: 'retrieval',
         short: {
           en: 'Hybrid retrieval-augmented generation: BGE-m3 dense retrieval, BM25 lexical search, reciprocal rank fusion (RRF) and a cross-encoder, exposed through an MCP server.',
           de: 'Hybride Retrieval-Augmented Generation: dichte BGE-m3-Suche, lexikalische BM25-Suche, Reciprocal Rank Fusion (RRF) und ein Cross-Encoder, bereitgestellt über einen MCP-Server.', // TODO(review DE)
@@ -697,7 +719,7 @@ export const PROFILE = {
         liveDemoUrl: null,
         coverImage: null,
         tier: 1,
-        order: 3,
+        order: 2,
         featured: true,
         published: true,
         isOngoing: false,
@@ -709,6 +731,10 @@ export const PROFILE = {
         id: 'case-nexus',
         slug: 'nexus',
         title: 'NEXUS',
+        line: {
+          en: 'A six-node agent pipeline and MCP server that works with a Gmail inbox.',
+          de: 'Eine Agenten-Pipeline mit sechs Knoten und MCP-Server für ein Gmail-Postfach.', // TODO(review DE)
+        },
         short: {
           en: '6-node LangGraph pipeline and MCP server with Gmail integration for structured agentic workflows.',
           de: '6-Knoten-LangGraph-Pipeline und MCP-Server mit Gmail-Integration für strukturierte agentische Workflows.', // TODO(review DE)
@@ -728,7 +754,7 @@ export const PROFILE = {
           tech('MCP', 'tool'),
           tech('Gmail API', 'cloud'),
         ],
-        githubRepo: null,
+        githubRepo: 'https://github.com/hamdan-ishfaq/NEXUS',
         liveDemoUrl: null,
         coverImage: null,
         tier: 1,
@@ -744,6 +770,18 @@ export const PROFILE = {
         id: 'case-jurisguard-v2',
         slug: 'jurisguard-v2',
         title: 'JurisGuard V2',
+        line: {
+          en: 'Answers questions on EU and German law and checks contracts for missing clauses, on one laptop GPU with no cloud services.',
+          de: 'Beantwortet Fragen zu EU- und deutschem Recht und prüft Verträge auf fehlende Klauseln, auf einer Laptop-GPU ohne Cloud-Dienste.', // TODO(review DE)
+        },
+        figure: {
+          value: { en: '83.5%', de: '83,5 %' },
+          label: {
+            en: 'of clause checks correct on 100 real contracts, against 62% for a single AI call',
+            de: 'der Klauselprüfungen korrekt bei 100 echten Verträgen, gegenüber 62 % mit einem einzelnen KI-Aufruf', // TODO(review DE)
+          },
+        },
+        stage: 'media',
         short: {
           en: 'A legal research assistant that runs on one 6 GB laptop GPU with no cloud services. It answers questions on GDPR, German data protection law and the EU AI Act with the passages it used, and flags missing standard clauses in uploaded contracts.',
           de: 'Ein Rechtsrechercheassistent, der auf einer einzigen 6-GB-Laptop-GPU ohne Cloud-Dienste läuft. Er beantwortet Fragen zu DSGVO, deutschem Datenschutzrecht und dem EU AI Act mit den verwendeten Passagen und erkennt fehlende Standardklauseln in hochgeladenen Verträgen.', // TODO(review DE)
@@ -754,14 +792,14 @@ export const PROFILE = {
         },
         metrics: {
           en: [
-            'Missing-clause detection: 83.5% across 100 real contracts, vs 62% for a single LLM call',
+            'Clause review: 83.5% of 1,000 checks correct across 100 real contracts, vs 62% for a single LLM call',
             'Retrieval: 48.5% Recall@8 on LegalBench-RAG, 13 points above the baseline, when the question names its contract',
             'Hidden instructions in uploaded documents: followed 0.8% of the time with the security layer, vs 19.2% without',
             'Latency: 8.5 s typical, 16.8 s at the slow end, over 50 questions',
             '250+ unit, 48 end-to-end and 16 browser tests',
           ],
           de: [
-            'Erkennung fehlender Klauseln: 83,5 % über 100 echte Verträge, gegenüber 62 % mit einem einzelnen LLM-Aufruf', // TODO(review DE)
+            'Klauselprüfung: 83,5 % von 1.000 Prüfungen korrekt über 100 echte Verträge, gegenüber 62 % mit einem einzelnen LLM-Aufruf', // TODO(review DE)
             'Retrieval: 48,5 % Recall@8 auf LegalBench-RAG, 13 Punkte über der Baseline, wenn die Frage ihren Vertrag nennt', // TODO(review DE)
             'Versteckte Anweisungen in hochgeladenen Dokumenten: mit Sicherheitsschicht in 0,8 % der Fälle befolgt, ohne in 19,2 %', // TODO(review DE)
             'Latenz: typisch 8,5 s, 16,8 s im langsamen Bereich, über 50 Fragen', // TODO(review DE)
@@ -775,8 +813,7 @@ export const PROFILE = {
           tech('Docker', 'tool'),
           tech('MCP', 'tool'),
         ],
-        // TODO(link): GitHub repo linked from the LinkedIn post's first comment.
-        githubRepo: null,
+        githubRepo: 'https://github.com/hamdan-ishfaq/juris-slm',
         liveDemoUrl: null,
         coverImage: null,
         video: {
@@ -800,6 +837,10 @@ export const PROFILE = {
         id: 'case-talash',
         slug: 'talash',
         title: 'TALASH',
+        line: {
+          en: 'Parses and matches CVs in bulk. Two-person university project; I built the pipeline.',
+          de: 'Liest und vergleicht Lebensläufe in großer Zahl. Uniprojekt zu zweit; die Pipeline habe ich gebaut.', // TODO(review DE)
+        },
         short: {
           en: 'Asynchronous CV parsing and matching pipeline for high-volume candidate screening workflows. Two-person university project; I built the pipeline.',
           de: 'Asynchrone Lebenslauf-Parsing- und Matching-Pipeline für Screening-Workflows mit hohem Volumen. Zwei-Personen-Universitätsprojekt; die Pipeline habe ich gebaut.', // TODO(review DE)
@@ -839,6 +880,10 @@ export const PROFILE = {
         id: 'case-final-year-project',
         slug: 'final-year-project',
         title: 'Offline Judicial AI (Final Year Project)',
+        line: {
+          en: 'Offline legal research for courts. I lead retrieval in a team of three.',
+          de: 'Offline-Rechtsrecherche für Gerichte. Ich leite das Retrieval in einem Dreierteam.', // TODO(review DE)
+        },
         short: {
           en: 'Secure, Offline AI System for Legal Research and Workflow Support in Judicial Environments. A three-person team where I lead the GraphRAG and retriever work. In progress.',
           de: 'Sicheres, Offline-KI-System für juristische Recherche und Workflow-Unterstützung in Justizumgebungen. Ein Drei-Personen-Team, in dem ich die GraphRAG- und Retriever-Arbeit leite. In Arbeit.', // TODO(review DE)
@@ -876,6 +921,9 @@ export type StudyVideo = { src: string; poster: string; caption: string };
 
 export type ResolvedCaseStudy = Project & {
   metrics: string[];
+  line: string;
+  figure?: { value: string; label: string };
+  stage?: 'media' | 'retrieval';
   credit?: string;
   video?: StudyVideo;
 };
@@ -909,6 +957,11 @@ export function resolveCaseStudy(study: CaseStudyData, locale: Locale): Resolved
     created_at: '',
     updated_at: '',
     metrics: study.metrics[locale],
+    line: study.line[locale],
+    ...(study.stage ? { stage: study.stage } : {}),
+    ...(study.figure
+      ? { figure: { value: study.figure.value[locale], label: study.figure.label[locale] } }
+      : {}),
     ...(study.credit ? { credit: study.credit[locale] } : {}),
     ...(study.video ? { video: { ...study.video, caption: study.video.caption[locale] } } : {}),
   };

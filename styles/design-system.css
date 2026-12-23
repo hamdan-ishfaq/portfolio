@@ -75,9 +75,9 @@
   --ds-radius-xl: 1rem;
   --ds-radius-2xl: 1.5rem;
 
-  --ds-container-max: 105rem;
+  --ds-container-max: 112rem;
   --ds-gutter: clamp(1rem, 4.5vw, 5rem);
-  --ds-section-py: clamp(3.5rem, 7vw, 6rem);
+  --ds-section-py: clamp(4rem, 8vw, 7.5rem);
   --ds-nav-h: 5rem;
 }
 
@@ -374,6 +374,36 @@ html:not(.dark) {
     text-wrap: balance;
   }
 
+  /* The name as headline: three stacked words on a phone, one full-width line on a desktop. */
+  .type-name {
+    font-family: var(--font-display);
+    font-size: min(15.6vw, 7rem);
+    line-height: 0.96;
+    letter-spacing: -0.045em;
+    color: var(--color-on-surface);
+  }
+
+  .name-fit {
+    container-type: inline-size;
+  }
+
+  .name-word {
+    display: inline-block;
+    white-space: nowrap;
+    overflow: hidden;
+    padding: 0.04em 0.05em 0.16em 0;
+    margin: -0.04em 0 -0.16em;
+    vertical-align: top;
+  }
+
+  @media (min-width: 1024px) {
+    .type-name {
+      /* Sized to its container, so the line ends at the margin on every screen. */
+      font-size: 7.5cqw;
+      white-space: nowrap;
+    }
+  }
+
   .type-section {
     font-family: var(--font-display);
     font-stretch: 104%;
@@ -551,25 +581,83 @@ html:not(.dark) {
 
 /* ─── Page transitions ─── */
 
-/* Route changes crossfade quickly; a study title morphs into the case-study heading. */
+/*
+ * A route change: the old page leaves quickly, the new one rises into place, and the picture
+ * and title of the project that was opened travel between them. The nav stays put.
+ */
+.site-header {
+  view-transition-name: site-header;
+}
+
+::view-transition-group(site-header) {
+  z-index: 100;
+  animation: none;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 260ms;
-  animation-timing-function: var(--ds-ease-out);
+  animation-duration: 220ms;
+}
+
+::view-transition-old(.page-out) {
+  animation: page-out 160ms ease-in both;
+}
+
+::view-transition-new(.page-in) {
+  animation: page-in 380ms var(--ds-ease-out) 120ms both;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
 }
 
 ::view-transition-group(.morph) {
-  animation-duration: 520ms;
-  animation-timing-function: var(--ds-ease-out);
+  z-index: 10;
+  animation-duration: 460ms;
+  animation-timing-function: var(--ds-ease-in-out);
 }
 
-::view-transition-image-pair(.morph) {
-  animation-name: via-blur;
+/* Both ends of a morph are cropped to the travelling frame, never squashed. */
+::view-transition-old(.morph),
+::view-transition-new(.morph) {
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
 }
 
-@keyframes via-blur {
-  35% {
-    filter: blur(3px);
+/* Light and dark: the new theme opens as a circle from the switch. */
+html[data-sweep]::view-transition-old(root) {
+  animation: none;
+}
+
+html[data-sweep]::view-transition-new(root) {
+  animation: theme-sweep 520ms var(--ds-ease-in-out) both;
+}
+
+@keyframes theme-sweep {
+  from {
+    clip-path: circle(0 at var(--sweep-x) var(--sweep-y));
+  }
+  to {
+    clip-path: circle(var(--sweep-r) at var(--sweep-x) var(--sweep-y));
   }
 }
 
@@ -581,6 +669,211 @@ html:not(.dark) {
   }
 }
 
+/* ─── Work deck ─── */
+
+.study-deck > li + li {
+  margin-top: 1.5rem;
+}
+
+/* On a phone each panel is as tall as its text plus a 4:3 picture. */
+.study-frame {
+  aspect-ratio: 4 / 3;
+}
+
+.study-panel .study-media {
+  transition: transform 700ms var(--ds-ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .study-panel:hover .study-media {
+    transform: scale(1.02);
+  }
+}
+
+/* Panels hold while the next one slides over; each rests a little lower, so the deck shows. */
+@media (min-width: 1024px) and (min-height: 640px) {
+  .study-frame {
+    aspect-ratio: auto;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .study-deck > li {
+    position: sticky;
+    top: calc(var(--ds-nav-h) + 0.75rem);
+    height: min(46rem, 100svh - var(--ds-nav-h) - 3rem);
+  }
+
+  .study-deck > li > * {
+    transform-origin: 50% 0;
+    will-change: transform;
+  }
+
+  .study-deck > li:nth-child(2) {
+    top: calc(var(--ds-nav-h) + 1.75rem);
+  }
+
+  .study-deck > li:nth-child(3) {
+    top: calc(var(--ds-nav-h) + 2.75rem);
+  }
+
+  .study-deck > li + li {
+    margin-top: 18vh;
+  }
+}
+
+/* ─── Index rows (projects, roles) ─── */
+
+.index-list > li {
+  position: relative;
+}
+
+.index-list > li::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--ds-border-strong);
+  transform-origin: left center;
+}
+
+.index-list > li:last-child {
+  border-bottom: 1px solid var(--ds-border-strong);
+}
+
+.index-row {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding: 1.75rem 2.5rem 1.75rem 0;
+  transition:
+    opacity 180ms ease-out,
+    transform 300ms var(--ds-ease-out);
+}
+
+@media (min-width: 1024px) {
+  .index-row {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 2.5rem;
+    padding-right: 0;
+  }
+}
+
+/* Point at one row and the others step back. */
+@media (hover: hover) and (pointer: fine) {
+  .index-list:has(.index-row:hover) .index-row:not(:hover) {
+    opacity: 0.5;
+  }
+
+  .index-row:hover {
+    transform: translateX(0.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .index-row,
+  .index-row:hover {
+    transform: none;
+  }
+}
+
+/* ─── About paragraph ─── */
+
+.lit-text {
+  max-width: 26ch;
+  font-size: clamp(1.75rem, 4.3vw, 3.5rem);
+  font-weight: 620;
+  line-height: 1.16;
+  letter-spacing: -0.028em;
+  color: var(--color-on-surface);
+  text-wrap: pretty;
+}
+
+@media (min-width: 1024px) {
+  .lit-text {
+    max-width: 30ch;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Each word reaches full ink in turn; the last is done before the paragraph is centred. */
+    .lit-text {
+      view-timeline: --lit block;
+    }
+
+    .lit-text > span {
+      animation: lit linear both;
+      animation-timeline: --lit;
+      animation-range: cover calc(12% + var(--i) * 32%) cover calc(20% + var(--i) * 32%);
+    }
+
+    .index-list > [data-rule]::before {
+      animation: reveal-bar linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 260px;
+    }
+
+    .index-list > [data-rule] > * {
+      animation: reveal-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 200px;
+    }
+
+    /* The hero steps back as the work arrives. */
+    .hero-recede {
+      animation: hero-recede linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 10vh 70vh;
+    }
+
+    .draw-in {
+      animation: draw-in linear both;
+      animation-timeline: --diagram;
+      animation-range: entry calc(20% + var(--step) * 9%) entry calc(48% + var(--step) * 9%);
+    }
+
+    .draw-wire {
+      stroke-dasharray: 1;
+      animation: draw-wire linear both;
+      animation-timeline: --diagram;
+      animation-range: entry calc(20% + var(--step) * 9%) entry calc(50% + var(--step) * 9%);
+    }
+
+    .study-media {
+      view-timeline: --diagram block;
+    }
+  }
+}
+
+@keyframes lit {
+  from {
+    opacity: 0.2;
+  }
+}
+
+@keyframes hero-recede {
+  to {
+    opacity: 0;
+    transform: translateY(-5vh) scale(0.97);
+  }
+}
+
+@keyframes draw-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes draw-wire {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
 /* ─── First load (hero) ─── */
 
 /*
@@ -589,7 +882,7 @@ html:not(.dark) {
  */
 @media (prefers-reduced-motion: no-preference) {
   .hero-word {
-    animation: hero-word 1.1s var(--ds-ease-out) both;
+    animation: hero-word 0.9s var(--ds-ease-out) both;
     animation-delay: var(--d, 0s);
   }
 
