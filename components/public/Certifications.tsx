@@ -78,10 +78,7 @@ export function Certifications() {
         lead={pick(credentials.lead, locale)}
       />
 
-      <div
-        className="glass glass-lit divide-y divide-[var(--ds-border)] px-6 sm:px-10"
-        data-reveal="glass"
-      >
+      <div className="glass divide-y divide-[var(--ds-border)] px-6 sm:px-10">
         {groups.map((group) => (
           <div key={group.label} className="grid grid-cols-1 gap-x-10 gap-y-2 py-7 lg:grid-cols-12">
             <h3 className="type-card-title text-[1.125rem] lg:col-span-3 lg:pt-3.5">

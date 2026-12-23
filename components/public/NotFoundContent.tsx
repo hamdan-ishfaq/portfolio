@@ -9,7 +9,7 @@ export function NotFoundContent() {
 
   return (
     <main className="min-h-screen flex items-center justify-center px-lg py-2xl">
-      <section className="glass-card w-full max-w-2xl rounded-2xl p-8 md:p-10 text-center space-y-6">
+      <section className="glass-card w-full max-w-2xl rounded-lg p-8 md:p-10 text-center space-y-6">
         <div className="flex justify-center mb-2">
           <LanguageToggle />
         </div>
@@ -23,14 +23,11 @@ export function NotFoundContent() {
           </p>
         </div>
         <div className="flex flex-wrap justify-center gap-3">
-          <Link
-            className="btn-primary px-6 py-3 rounded-full font-body-base font-semibold"
-            href="/"
-          >
+          <Link className="btn-primary px-6 py-3 rounded-lg font-body-base font-semibold" href="/">
             {t('common.backHome')}
           </Link>
           <Link
-            className="btn-secondary px-6 py-3 rounded-full font-body-base font-semibold"
+            className="btn-secondary px-6 py-3 rounded-lg font-body-base font-semibold"
             href="/#projects"
           >
             {t('common.viewProjects')}

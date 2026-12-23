@@ -1,27 +1,22 @@
 import type { Metadata, Viewport } from 'next';
 import { cookies } from 'next/headers';
-import { Mona_Sans } from 'next/font/google';
+import { Schibsted_Grotesk } from 'next/font/google';
 import { GeistMono } from 'geist/font/mono';
 import { Analytics } from '@vercel/analytics/react';
 import { ClientProviders } from '@/components/providers/ClientProviders';
-import { GlassLight } from '@/components/motion/GlassLight';
 import { SkipLink } from '@/components/ui/SkipLink';
 import { LOCALE_COOKIE, parseLocale, parseTheme, THEME_COOKIE } from '@/lib/preferences';
 import './globals.css';
 
-/** One family for display, text, labels and figures, set apart by its weight and width axes. */
-const mona = Mona_Sans({
+/** One family for display, text and labels, set apart by weight and size. */
+const schibsted = Schibsted_Grotesk({
   subsets: ['latin', 'latin-ext'],
-  axes: ['wdth'],
-  variable: '--font-mona',
+  variable: '--font-schibsted',
   display: 'swap',
 });
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#eff5fb' },
-    { media: '(prefers-color-scheme: dark)', color: '#0b1324' },
-  ],
+  themeColor: '#123F2E',
 };
 
 export const metadata: Metadata = {
@@ -62,9 +57,8 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
-      className={`${mona.variable} ${GeistMono.variable} scroll-smooth${isDark ? ' dark' : ''}`}
+      className={`${schibsted.variable} ${GeistMono.variable}${isDark ? ' dark' : ''}`}
       suppressHydrationWarning
-      data-scroll-behavior="smooth"
     >
       <head>
         {/* eslint-disable-next-line @next/next/no-page-custom-font -- icon font loaded once in root layout */}
@@ -74,8 +68,6 @@ export default async function RootLayout({
         />
       </head>
       <body className="ds-body min-h-screen flex flex-col" suppressHydrationWarning>
-        <div className="ambient" aria-hidden="true" />
-        <GlassLight />
         <ClientProviders initialLocale={locale}>
           <div className="site-content flex flex-col flex-1 min-h-screen">
             <SkipLink />

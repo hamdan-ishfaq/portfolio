@@ -17,13 +17,11 @@ gsap.registerPlugin(ScrollTrigger);
 export function SmoothScroll() {
   useEffect(() => {
     const target = document.getElementById(readHash());
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      target?.scrollIntoView();
-      return;
-    }
-
-    const root = document.documentElement;
-    root.classList.remove('scroll-smooth');
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Arriving at /#section: land there at once, before Lenis reads the position. This is why the
+    // page never sets CSS `scroll-behavior: smooth`: its animation would run on past the target.
+    target?.scrollIntoView({ behavior: 'instant' });
+    if (still) return;
 
     const lenis = new Lenis({
       lerp: 0.1,
@@ -37,14 +35,9 @@ export function SmoothScroll() {
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
-    // Arriving from another page at /#section: finish the jump here, because the browser's own
-    // smooth scroll to the hash is cut short when Lenis takes over.
-    if (target) lenis.scrollTo(target, { immediate: true, force: true });
-
     return () => {
       gsap.ticker.remove(tick);
       lenis.destroy();
-      root.classList.add('scroll-smooth');
     };
   }, []);
 

@@ -2,25 +2,17 @@
 
 import type { CSSProperties } from 'react';
 import { useLocale } from '@/components/providers/LocaleProvider';
+import { BY_KEYWORD, BY_MEANING, MERGED } from '@/lib/content/rank-fusion';
 
 /**
  * HERMES drawn as what it does: two rankings of the same documents, merged by reciprocal
  * rank fusion, then reordered by the cross-encoder. The merged order is the real RRF result
  * (k = 60) for the two lists shown; the documents and the final order are illustrative.
  */
-const DENSE = ['A', 'C', 'B', 'E', 'F'];
-const LEXICAL = ['C', 'D', 'A', 'G', 'B'];
+const DENSE = BY_MEANING;
+const LEXICAL = BY_KEYWORD;
+const FUSED = MERGED;
 const RERANKED = ['A', 'C', 'D'];
-
-function fuse(lists: string[][], k = 60) {
-  const scores = new Map<string, number>();
-  for (const list of lists) {
-    list.forEach((doc, i) => scores.set(doc, (scores.get(doc) ?? 0) + 1 / (k + i + 1)));
-  }
-  return [...scores].sort((a, b) => b[1] - a[1]).map(([doc]) => doc);
-}
-
-const FUSED = fuse([DENSE, LEXICAL]).slice(0, 5);
 
 const W = 190;
 const H = 42;
@@ -57,7 +49,7 @@ function Column({
               y={rowY(i)}
               width={W}
               height={H}
-              rx={12}
+              rx={6}
               className={
                 strong
                   ? 'fill-[var(--ds-accent-muted)] stroke-primary'

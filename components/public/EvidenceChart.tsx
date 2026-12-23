@@ -52,7 +52,7 @@ export function EvidenceChart() {
   const { evidence } = PROFILE.hero;
 
   return (
-    <div className="glass glass-lit px-6 py-3 sm:px-10" aria-label={t('hero.evidenceAria')}>
+    <div className="glass px-6 py-3 sm:px-10" aria-label={t('hero.evidenceAria')}>
       <ul className="type-label flex flex-wrap items-center gap-x-6 gap-y-2 py-4">
         <li className="flex items-center gap-2">
           <span className="h-2 w-4 rounded-full bg-primary" aria-hidden="true" />

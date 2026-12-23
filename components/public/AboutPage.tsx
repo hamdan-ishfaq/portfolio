@@ -13,7 +13,7 @@ export function AboutPage() {
 
   return (
     <>
-      <header className="page-container pt-[calc(var(--ds-nav-h)+3rem)] sm:pt-[calc(var(--ds-nav-h)+6rem)]">
+      <header className="page-container pt-12 sm:pt-20">
         <h1 className="type-hero">{pick(about.title, locale)}</h1>
         <p className="mt-10 max-w-[38ch] text-[1.375rem] leading-[1.4] font-medium text-on-surface text-pretty sm:text-[1.75rem]">
           {opening}

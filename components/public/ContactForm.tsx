@@ -26,8 +26,7 @@ type ContactFormValues = {
   message: string;
 };
 
-const SECONDARY =
-  'btn-secondary inline-flex h-12 items-center gap-2 rounded-full px-5 text-[0.9375rem] font-semibold';
+const SECONDARY = 'btn-secondary btn';
 const FIELD = 'w-full px-4 py-3 text-base text-on-surface aria-[invalid=true]:border-error';
 
 export function ContactForm({ settings }: { settings: GlobalSettings | null }) {
@@ -107,20 +106,17 @@ export function ContactForm({ settings }: { settings: GlobalSettings | null }) {
   ].filter((link): link is NonNullable<typeof link> => link !== null);
 
   return (
-    <section className="page-container section-block" id="contact">
-      <div className="glass glass-lit p-6 sm:p-12 lg:p-16" data-reveal="glass">
-        <h2 className="type-section max-w-[16ch] text-[clamp(2.25rem,5.4vw,4.5rem)]">
+    <section className="on-orange scroll-mt-16" id="contact">
+      <div className="page-container pt-16 pb-10 sm:pt-20">
+        <h2 className="type-section max-w-[13em] text-[clamp(2.5rem,5.6vw,5rem)] leading-none">
           {t('contact.title')}
         </h2>
-        <p className="type-lead mt-5">{t('contact.lead')}</p>
+        <p className="mt-6 max-w-[32em] text-[1.25rem]">{t('contact.lead')}</p>
 
         <div className="mt-10 flex flex-wrap gap-2.5">
           {settings?.email ? (
             <>
-              <a
-                href={`mailto:${settings.email}`}
-                className="btn-primary inline-flex h-12 max-w-full items-center gap-2 rounded-full px-6 text-[0.9375rem] font-semibold"
-              >
+              <a href={`mailto:${settings.email}`} className="btn-primary btn max-w-full">
                 <EnvelopeSimpleIcon size={18} weight="bold" className="shrink-0" />
                 <span className="truncate">{settings.email}</span>
               </a>
@@ -128,7 +124,7 @@ export function ContactForm({ settings }: { settings: GlobalSettings | null }) {
                 type="button"
                 onClick={copyEmail}
                 aria-label={copied ? t('contact.emailCopied') : t('contact.copyEmail')}
-                className="btn-secondary inline-flex size-12 items-center justify-center rounded-full"
+                className="btn-secondary inline-flex size-12 items-center justify-center rounded-lg"
               >
                 {copied ? <CheckIcon size={18} weight="bold" /> : <CopyIcon size={18} />}
               </button>

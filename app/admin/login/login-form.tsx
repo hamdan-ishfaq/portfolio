@@ -40,14 +40,14 @@ export function LoginForm() {
       <div>
         <label
           htmlFor="login-email"
-          className="block text-xs font-semibold tracking-wider uppercase text-[#bec8d2] mb-2"
+          className="block text-xs font-semibold tracking-wider uppercase text-[#B3C0B5] mb-2"
         >
           Email Address
         </label>
         <div className="relative">
           <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
             <svg
-              className="w-5 h-5 text-[#88929b]"
+              className="w-5 h-5 text-[#8A988D]"
               fill="none"
               viewBox="0 0 24 24"
               strokeWidth={1.5}
@@ -67,7 +67,7 @@ export function LoginForm() {
             onChange={(e) => setEmail(e.target.value)}
             required
             placeholder="admin@example.com"
-            className="w-full pl-10 pr-4 py-3 rounded-lg bg-[#131b2e] border border-white/10 text-[#dae2fd] placeholder-[#88929b]/50 focus:outline-none focus:border-[#89ceff]/50 focus:ring-1 focus:ring-[#89ceff]/30 transition-all text-sm"
+            className="w-full pl-10 pr-4 py-3 rounded-lg bg-[#22302A] border border-white/10 text-[#EEF3E8] placeholder-[#8A988D]/50 focus:outline-none focus:border-[#A9D6B4]/50 focus:ring-1 focus:ring-[#A9D6B4]/30 transition-all text-sm"
           />
         </div>
       </div>
@@ -76,14 +76,14 @@ export function LoginForm() {
       <div>
         <label
           htmlFor="login-password"
-          className="block text-xs font-semibold tracking-wider uppercase text-[#bec8d2] mb-2"
+          className="block text-xs font-semibold tracking-wider uppercase text-[#B3C0B5] mb-2"
         >
           Password
         </label>
         <div className="relative">
           <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
             <svg
-              className="w-5 h-5 text-[#88929b]"
+              className="w-5 h-5 text-[#8A988D]"
               fill="none"
               viewBox="0 0 24 24"
               strokeWidth={1.5}
@@ -103,7 +103,7 @@ export function LoginForm() {
             onChange={(e) => setPassword(e.target.value)}
             required
             placeholder="••••••••"
-            className="w-full pl-10 pr-4 py-3 rounded-lg bg-[#131b2e] border border-white/10 text-[#dae2fd] placeholder-[#88929b]/50 focus:outline-none focus:border-[#89ceff]/50 focus:ring-1 focus:ring-[#89ceff]/30 transition-all text-sm"
+            className="w-full pl-10 pr-4 py-3 rounded-lg bg-[#22302A] border border-white/10 text-[#EEF3E8] placeholder-[#8A988D]/50 focus:outline-none focus:border-[#A9D6B4]/50 focus:ring-1 focus:ring-[#A9D6B4]/30 transition-all text-sm"
           />
         </div>
       </div>
@@ -121,10 +121,8 @@ export function LoginForm() {
         disabled={loading}
         className="w-full py-3 rounded-lg font-semibold text-sm transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
         style={{
-          background: loading
-            ? 'rgba(137, 206, 255, 0.3)'
-            : 'linear-gradient(135deg, #89ceff 0%, #4cd7f6 100%)',
-          color: '#00344d',
+          background: loading ? 'rgba(137, 206, 255, 0.3)' : '#A9D6B4',
+          color: '#123F2E',
           boxShadow: loading ? 'none' : 'inset 0 1px 0 rgba(255,255,255,0.4)',
         }}
       >

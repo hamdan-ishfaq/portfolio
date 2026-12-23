@@ -50,8 +50,8 @@ export function ProjectCommentForm({ projectId }: ProjectCommentFormProps) {
   };
 
   return (
-    <div className="glass-card p-md rounded-xl flex gap-md">
-      <div className="w-10 h-10 rounded-full bg-surface-container-highest flex-shrink-0 border border-[var(--ds-border)] flex items-center justify-center text-on-surface-variant">
+    <div className="glass-card p-md rounded-lg flex gap-md">
+      <div className="w-10 h-10 rounded-lg bg-surface-container-highest flex-shrink-0 border border-[var(--ds-border)] flex items-center justify-center text-on-surface-variant">
         <span className="material-symbols-outlined">person</span>
       </div>
       <div className="flex-grow space-y-sm">
@@ -84,7 +84,7 @@ export function ProjectCommentForm({ projectId }: ProjectCommentFormProps) {
             type="button"
             onClick={handleSubmit}
             disabled={isSubmitting}
-            className="btn-primary rounded-full px-5 py-2.5 text-sm font-semibold disabled:opacity-50"
+            className="btn-primary rounded-lg px-5 py-2.5 text-sm font-semibold disabled:opacity-50"
           >
             {isSubmitting ? t('comments.submitting') : t('comments.post')}
           </button>

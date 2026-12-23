@@ -2,10 +2,10 @@
 
 import { ViewTransition } from 'react';
 import Link from 'next/link';
-import { ArrowUpRightIcon } from '@phosphor-icons/react';
 import type { ResolvedCaseStudy } from '@/lib/content/profile';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { StudyMedia } from '@/components/public/StudyMedia';
+import { useRankFollower } from '@/components/public/RankFollower';
 
 type StudyProps = { project: ResolvedCaseStudy };
 
@@ -25,76 +25,139 @@ function StudyTitle({ project }: StudyProps) {
   );
 }
 
-/**
- * A featured study: name, one sentence, one result, then the thing itself. The title link
- * covers the whole panel; the recording's own controls sit above it.
- */
-export function StudyPanel({ project }: StudyProps) {
-  const { t } = useLocale();
-
+function StudyText({ project }: StudyProps) {
   return (
-    <article className="glass-solid glass-lit study-panel group relative flex h-full flex-col overflow-hidden rounded-[var(--ds-radius-2xl)]">
-      <div className="flex flex-col gap-x-12 gap-y-5 p-6 sm:p-8 lg:flex-row lg:items-end lg:justify-between lg:px-10">
-        <div className="min-w-0">
-          <h3 className="type-section text-[clamp(1.875rem,3.4vw,2.75rem)]">
-            <Link
-              href={`/projects/${project.slug}`}
-              prefetch
-              className="inline-flex items-center gap-3 after:absolute after:inset-0 after:content-['']"
-            >
-              <StudyTitle project={project} />
-              <ArrowUpRightIcon
-                size={26}
-                weight="bold"
-                aria-label={t('projects.viewCaseStudy')}
-                className="shrink-0 text-primary transition-transform duration-300 ease-[var(--ds-ease-out)] group-hover:-translate-y-1 group-hover:translate-x-1"
-              />
-            </Link>
-          </h3>
-          <p className="mt-3 max-w-[56ch] text-[1.0625rem] leading-relaxed text-on-surface-variant text-pretty">
-            {project.line}
-          </p>
-        </div>
-        {project.figure ? (
-          <p className="flex shrink-0 items-baseline gap-3 lg:max-w-[21rem] lg:items-end">
-            <span className="type-figure text-[2rem] whitespace-nowrap text-primary sm:text-[2.75rem]">
-              {project.figure.value}
-            </span>
-            <span className="text-sm leading-snug text-on-surface-variant">
-              {project.figure.label}
-            </span>
-          </p>
-        ) : null}
+    <div className="max-w-[38rem] space-y-4 text-[1.125rem] leading-[1.55] text-on-surface-variant text-pretty">
+      <p>{project.line}</p>
+      {project.aside ? <p>{project.aside}</p> : null}
+    </div>
+  );
+}
+
+function StudyLinks({ project }: StudyProps) {
+  const { t } = useLocale();
+  return (
+    <p className="mt-3 flex flex-wrap gap-x-7">
+      {project.live_demo_url ? (
+        <a
+          href={project.live_demo_url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-link"
+        >
+          {t('projects.liveDemo')}
+        </a>
+      ) : null}
+      <Link
+        href={`/projects/${project.slug}`}
+        prefetch
+        className="text-link"
+        aria-label={`${t('projects.viewCaseStudy')}: ${project.title}`}
+      >
+        {t('projects.viewCaseStudy')}
+      </Link>
+      {project.github_repo ? (
+        <a
+          href={project.github_repo}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-link"
+          aria-label={`${t('projects.code')}: ${project.title}`}
+        >
+          {t('projects.code')}
+        </a>
+      ) : null}
+    </p>
+  );
+}
+
+function StudyPicture({ project, className }: StudyProps & { className: string }) {
+  return (
+    <Link
+      href={`/projects/${project.slug}`}
+      prefetch
+      aria-hidden="true"
+      tabIndex={-1}
+      className={`study-picture block overflow-hidden rounded-lg ${className}`}
+    >
+      <StudyMedia project={{ ...project, video: undefined }} fill />
+    </Link>
+  );
+}
+
+/** Text beside the picture. */
+export function StudySide({ project }: StudyProps) {
+  return (
+    <article className="grid items-center gap-x-16 gap-y-8 lg:grid-cols-2">
+      <div>
+        <h3 className="type-study mb-4">
+          <StudyTitle project={project} />
+        </h3>
+        <StudyText project={project} />
+        <StudyLinks project={project} />
       </div>
-      <div className="study-frame relative overflow-hidden border-t border-[var(--ds-border)] bg-[var(--ds-section-band)]">
-        <StudyMedia project={project} fill />
+      <StudyPicture project={project} className="aspect-[3/2]" />
+    </article>
+  );
+}
+
+/** The working screen at full width, close enough to read. */
+export function StudyClose({ project }: StudyProps) {
+  return (
+    <article>
+      <StudyPicture project={project} className="aspect-[4/3] sm:aspect-[12/5]" />
+      <div className="mt-7 grid gap-x-16 gap-y-3 lg:grid-cols-2">
+        <h3 className="type-study">
+          <StudyTitle project={project} />
+        </h3>
+        <div>
+          <StudyText project={project} />
+          <StudyLinks project={project} />
+        </div>
       </div>
     </article>
   );
 }
 
-/** The other studies: a ruled line each, name first; the whole row is the link. */
+/** A project shown as something to try. */
+export function StudyTool({ project }: StudyProps) {
+  const { note, lists } = useRankFollower();
+  return (
+    <article className="grid items-center gap-x-16 gap-y-9 rounded-lg bg-panel p-6 sm:p-10 lg:grid-cols-2 lg:p-14">
+      <div>
+        <h3 className="type-study mb-4">
+          <StudyTitle project={project} />
+        </h3>
+        <StudyText project={project} />
+        <p
+          aria-live="polite"
+          className="mt-4 min-h-[4.7em] max-w-[38rem] text-[1.125rem] leading-[1.55] text-pretty"
+        >
+          {note}
+        </p>
+        <StudyLinks project={project} />
+      </div>
+      {lists}
+    </article>
+  );
+}
+
+/** The other studies: name, one line, and the whole row is the link. */
 export function StudyRow({ project }: StudyProps) {
   const { t } = useLocale();
-
   return (
-    <Link href={`/projects/${project.slug}`} prefetch className="index-row group">
-      <span className="type-card-title lg:w-[38%] lg:shrink-0">
+    <Link
+      href={`/projects/${project.slug}`}
+      prefetch
+      className="row grid gap-x-16 gap-y-1 py-[1.125rem] lg:grid-cols-2"
+    >
+      <span className="type-row">
         <StudyTitle project={project} />
       </span>
-      <span className="min-w-0 flex-1 text-[1.0625rem] leading-snug text-on-surface-variant text-pretty">
+      <span className="text-[1.0625rem] text-on-surface-variant text-pretty">
         {project.line}
-        {project.is_ongoing ? (
-          <span className="ml-2 font-medium whitespace-nowrap text-secondary">
-            {t('projects.inProgress')}
-          </span>
-        ) : null}
+        {project.is_ongoing ? ` ${t('projects.inProgress')}.` : ''}
       </span>
-      <ArrowUpRightIcon
-        size={20}
-        aria-hidden="true"
-        className="hidden shrink-0 text-primary transition-transform duration-300 ease-[var(--ds-ease-out)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 lg:block"
-      />
     </Link>
   );
 }

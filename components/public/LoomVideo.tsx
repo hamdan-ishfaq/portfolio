@@ -12,7 +12,7 @@ export function LoomVideo({
   className = '',
 }: LoomVideoProps) {
   return (
-    <div className={`aspect-video w-full overflow-hidden rounded-xl glass-panel ${className}`}>
+    <div className={`aspect-video w-full overflow-hidden rounded-lg glass-panel ${className}`}>
       <iframe
         src={getLoomEmbedUrl(videoId)}
         title={title}

@@ -34,7 +34,7 @@ export default async function Image({ params }: ImageProps) {
         flexDirection: 'column',
         justifyContent: 'space-between',
         padding: '64px',
-        background: 'linear-gradient(135deg, #0a0e17 0%, #121a2e 45%, #1a2744 100%)',
+        background: '#123F2E',
         fontFamily: 'system-ui, sans-serif',
       }}
     >
@@ -43,7 +43,7 @@ export default async function Image({ params }: ImageProps) {
           display: 'flex',
           alignItems: 'center',
           gap: '12px',
-          color: '#89ceff',
+          color: '#D3E0CD',
           fontSize: 22,
           fontWeight: 600,
           letterSpacing: '0.08em',
@@ -55,7 +55,7 @@ export default async function Image({ params }: ImageProps) {
             width: 12,
             height: 12,
             borderRadius: '50%',
-            background: 'linear-gradient(135deg, #89ceff, #b388ff)',
+            background: '#F08A4B',
           }}
         />
         Hamdan Ishfaq · AI Engineer
@@ -66,7 +66,7 @@ export default async function Image({ params }: ImageProps) {
           style={{
             fontSize: 64,
             fontWeight: 700,
-            color: '#f0f4ff',
+            color: '#F2F6EA',
             lineHeight: 1.1,
             letterSpacing: '-0.02em',
           }}
@@ -76,7 +76,7 @@ export default async function Image({ params }: ImageProps) {
         <div
           style={{
             fontSize: 28,
-            color: '#94a3b8',
+            color: '#D3E0CD',
             lineHeight: 1.4,
           }}
         >
@@ -89,7 +89,7 @@ export default async function Image({ params }: ImageProps) {
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          color: '#64748b',
+          color: '#A9BFAE',
           fontSize: 20,
         }}
       >
@@ -99,7 +99,7 @@ export default async function Image({ params }: ImageProps) {
             width: 120,
             height: 4,
             borderRadius: 2,
-            background: 'linear-gradient(90deg, #89ceff, #b388ff)',
+            background: '#F08A4B',
           }}
         />
       </div>

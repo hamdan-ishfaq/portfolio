@@ -61,8 +61,10 @@ export type CaseStudyData = {
   title: string;
   /** One plain sentence for the home page. */
   line: L10n;
-  /** The single measured result shown beside the title on the home page. */
-  figure?: { value: L10n; label: L10n };
+  /** A second fact for the home page: a result, or a limit. */
+  aside?: L10n;
+  /** How a featured project is laid out on the home page; the others are listed as rows. */
+  view?: 'side' | 'close' | 'tool';
   short: L10n;
   full: L10n;
   metrics: L10nList;
@@ -74,8 +76,8 @@ export type CaseStudyData = {
   coverImage: string | null;
   /** A real screen recording under /public, with a still from it as the poster. */
   video?: { src: string; poster: string; caption: L10n };
-  /** Shown as a full panel on the home page; the others are listed as rows. */
-  stage?: 'media' | 'retrieval';
+  /** The case study opens with the HERMES diagram instead of a picture. */
+  stage?: 'retrieval';
   tier: 0 | 1 | 2 | 3;
   order: number;
   featured: boolean;
@@ -91,13 +93,9 @@ const tech = (tag: string, category: TechCategory): TechStackItem => ({ tag, cat
 export const PROFILE = {
   name: 'Muhammad Hamdan Ishfaq',
   hero: {
-    eyebrow: {
-      en: 'Data Engineer Intern at Victreat Health Tech, open to remote roles',
-      de: 'Data Engineer Intern bei Victreat Health Tech, offen für Remote-Rollen', // TODO(review DE)
-    },
     statement: {
-      en: 'I build data pipelines and AI systems that run on your own hardware, and I test them against public benchmarks.',
-      de: 'Ich baue Datenpipelines und KI-Systeme, die auf eigener Hardware laufen, und teste sie gegen öffentliche Benchmarks.', // TODO(review DE)
+      en: "I build data pipelines and AI systems that run on your own hardware. I'm a Data Engineer Intern at Victreat Health Tech, and I'm open to remote roles.",
+      de: 'Ich baue Datenpipelines und KI-Systeme, die auf eigener Hardware laufen. Ich bin Data Engineer Intern bei Victreat Health Tech und offen für Remote-Rollen.', // TODO(review DE)
     },
     /** Benchmark figures from the JurisGuard V2 LinkedIn write-up; drawn on its case study. */
     evidence: {
@@ -178,18 +176,40 @@ export const PROFILE = {
       en: "I'm a final-year Data Science student at NUST in Islamabad, graduating in June 2027. I build for places where the data has to stay on the organisation's own hardware, and I publish the runs that failed next to the ones that worked.",
       de: 'Ich studiere Data Science im Abschlussjahr an der NUST in Islamabad, Abschluss im Juni 2027. Ich baue für Umgebungen, in denen die Daten auf der eigenen Hardware der Organisation bleiben müssen, und veröffentliche die gescheiterten Läufe neben den gelungenen.', // TODO(review DE)
     },
-    /** The tools named on the home page; the full list is on the about page. */
+    /** What the home page names, by area; the full list is on the about page. */
     core: [
-      'Python',
-      'SQL',
-      'PostgreSQL',
-      'Apache Airflow',
-      'Redis',
-      'FastAPI',
-      'Docker',
-      'LangGraph',
-      'RAG',
-      'YOLOv8',
+      {
+        label: { en: 'Data', de: 'Daten' },
+        value: {
+          en: 'Python, SQL, PostgreSQL, Apache Airflow, Redis, Celery, Power BI',
+          de: 'Python, SQL, PostgreSQL, Apache Airflow, Redis, Celery, Power BI',
+        },
+      },
+      {
+        label: { en: 'AI', de: 'KI' },
+        value: {
+          en: 'LangGraph, RAG and GraphRAG, MCP servers, on-premise LLM inference, YOLOv8',
+          de: 'LangGraph, RAG und GraphRAG, MCP-Server, On-Premise-LLM-Inferenz, YOLOv8', // TODO(review DE)
+        },
+      },
+      {
+        label: { en: 'Backend', de: 'Backend' },
+        value: { en: 'FastAPI, Django REST, Docker', de: 'FastAPI, Django REST, Docker' },
+      },
+      {
+        label: { en: 'SAP', de: 'SAP' },
+        value: {
+          en: 'S/4HANA procurement, sales and logistics, with four SAP Learning badges',
+          de: 'S/4HANA: Beschaffung, Vertrieb und Logistik, mit vier SAP-Learning-Badges', // TODO(review DE)
+        },
+      },
+      {
+        label: { en: 'Working hours', de: 'Arbeitszeiten' }, // TODO(review DE)
+        value: {
+          en: 'Remote, with flexible hours for US time zones',
+          de: 'Remote, mit flexiblen Zeiten für US-Zeitzonen', // TODO(review DE)
+        },
+      },
     ],
     facts: [
       {
@@ -580,7 +600,7 @@ export const PROFILE = {
     ],
   },
   caseStudies: {
-    title: { en: 'Work', de: 'Projekte' },
+    title: { en: 'Projects', de: 'Projekte' },
     items: [
       {
         id: 'case-haulrank',
@@ -590,14 +610,11 @@ export const PROFILE = {
           en: 'Ranks freight loads for small carriers with a score you can reproduce. The AI explains the number and never sets it.',
           de: 'Bewertet Frachten für kleine Speditionen mit einem reproduzierbaren Score. Die KI erklärt die Zahl, sie setzt sie nie.', // TODO(review DE)
         },
-        figure: {
-          value: { en: '183/183', de: '183/183' },
-          label: {
-            en: 'adversarial end-to-end tests passed',
-            de: 'adversarial End-to-End-Tests bestanden', // TODO(review DE)
-          },
+        aside: {
+          en: 'All 183 of its adversarial end-to-end tests pass.',
+          de: 'Alle 183 adversarialen End-to-End-Tests sind bestanden.', // TODO(review DE)
         },
-        stage: 'media',
+        view: 'close',
         short: {
           en: 'A deterministic load scoring and dispatch ranking system for small carriers. It solves real routing and freight audit bottlenecks with OR-Tools (CP-SAT MIP) and Hungarian algorithms for fleet optimization, with an LLM solely for parsing intent and tool-calling.',
           // TODO(confirm): previously said "Inspired by live logistics at FFC".
@@ -680,6 +697,7 @@ export const PROFILE = {
           en: 'Searches documents by meaning and by keyword, merges the two rankings, then reranks before answering.',
           de: 'Durchsucht Dokumente nach Bedeutung und nach Stichwort, führt beide Ranglisten zusammen und sortiert sie vor der Antwort neu.', // TODO(review DE)
         },
+        view: 'tool',
         stage: 'retrieval',
         short: {
           en: 'Hybrid retrieval-augmented generation: BGE-m3 dense retrieval, BM25 lexical search, reciprocal rank fusion (RRF) and a cross-encoder, exposed through an MCP server.',
@@ -774,14 +792,11 @@ export const PROFILE = {
           en: 'Answers questions on EU and German law and checks contracts for missing clauses, on one laptop GPU with no cloud services.',
           de: 'Beantwortet Fragen zu EU- und deutschem Recht und prüft Verträge auf fehlende Klauseln, auf einer Laptop-GPU ohne Cloud-Dienste.', // TODO(review DE)
         },
-        figure: {
-          value: { en: '83.5%', de: '83,5 %' },
-          label: {
-            en: 'of clause checks correct on 100 real contracts, against 62% for a single AI call',
-            de: 'der Klauselprüfungen korrekt bei 100 echten Verträgen, gegenüber 62 % mit einem einzelnen KI-Aufruf', // TODO(review DE)
-          },
+        aside: {
+          en: "I also built a check for unsupported answers. It didn't work well enough to ship, and the interface says so.",
+          de: 'Ich habe auch eine Prüfung auf unbelegte Antworten gebaut. Sie war nicht gut genug für den Einsatz, und das steht so in der Oberfläche.', // TODO(review DE)
         },
-        stage: 'media',
+        view: 'side',
         short: {
           en: 'A legal research assistant that runs on one 6 GB laptop GPU with no cloud services. It answers questions on GDPR, German data protection law and the EU AI Act with the passages it used, and flags missing standard clauses in uploaded contracts.',
           de: 'Ein Rechtsrechercheassistent, der auf einer einzigen 6-GB-Laptop-GPU ohne Cloud-Dienste läuft. Er beantwortet Fragen zu DSGVO, deutschem Datenschutzrecht und dem EU AI Act mit den verwendeten Passagen und erkennt fehlende Standardklauseln in hochgeladenen Verträgen.', // TODO(review DE)
@@ -815,7 +830,7 @@ export const PROFILE = {
         ],
         githubRepo: 'https://github.com/hamdan-ishfaq/juris-slm',
         liveDemoUrl: null,
-        coverImage: null,
+        coverImage: '/projects/jurisguard/answer.jpg',
         video: {
           src: '/projects/jurisguard/demo.mp4#t=4',
           poster: '/projects/jurisguard/poster.jpg',
@@ -922,8 +937,9 @@ export type StudyVideo = { src: string; poster: string; caption: string };
 export type ResolvedCaseStudy = Project & {
   metrics: string[];
   line: string;
-  figure?: { value: string; label: string };
-  stage?: 'media' | 'retrieval';
+  aside?: string;
+  view?: 'side' | 'close' | 'tool';
+  stage?: 'retrieval';
   credit?: string;
   video?: StudyVideo;
 };
@@ -959,9 +975,8 @@ export function resolveCaseStudy(study: CaseStudyData, locale: Locale): Resolved
     metrics: study.metrics[locale],
     line: study.line[locale],
     ...(study.stage ? { stage: study.stage } : {}),
-    ...(study.figure
-      ? { figure: { value: study.figure.value[locale], label: study.figure.label[locale] } }
-      : {}),
+    ...(study.aside ? { aside: study.aside[locale] } : {}),
+    ...(study.view ? { view: study.view } : {}),
     ...(study.credit ? { credit: study.credit[locale] } : {}),
     ...(study.video ? { video: { ...study.video, caption: study.video.caption[locale] } } : {}),
   };

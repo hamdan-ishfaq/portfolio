@@ -5,12 +5,19 @@ import { useLocale } from '@/components/providers/LocaleProvider';
 import { getDisplayName } from '@/lib/content/profile';
 
 /** The small print. Everything a visitor might still want is in the contact section above. */
-export function Footer({ settings }: { settings: GlobalSettings | null }) {
+export function Footer({
+  settings,
+  onOrange = false,
+}: {
+  settings: GlobalSettings | null;
+  /** On the home page it closes the contact block above it. */
+  onOrange?: boolean;
+}) {
   const { t } = useLocale();
 
   return (
-    <footer className="page-container pt-10 pb-8">
-      <div className="flex flex-col gap-2 border-t border-[var(--ds-border-strong)] pt-5 text-[0.9375rem] text-on-surface-variant sm:flex-row sm:items-center sm:justify-between">
+    <footer className={onOrange ? 'on-orange' : ''}>
+      <div className="page-container flex flex-col gap-2 py-8 text-on-surface-variant sm:flex-row sm:items-center sm:justify-between">
         <p>
           © {new Date().getFullYear()} {getDisplayName(settings?.display_name)}
         </p>

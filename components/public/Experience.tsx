@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import dynamic from 'next/dynamic';
-import { CubeIcon, PlusIcon } from '@phosphor-icons/react';
+import { CubeIcon } from '@phosphor-icons/react';
 import { SectionHeader } from '@/components/public/SectionHeader';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { readHash } from '@/lib/hash';
@@ -16,20 +16,38 @@ const P2PSimulator = dynamic(
 /** The P2P process lab belongs to the work at FFC, so it opens from that role. */
 const LAB_ROLE_ID = 'ffc-ict';
 
+/** Months since year 0, so roles can be placed on one scale. */
+const monthIndex = (date: Date) => date.getUTCFullYear() * 12 + date.getUTCMonth();
+
+/** The scale the roles share: from the first month worked to the last, or to today. */
+function timeline(roles: readonly { startDate: string | null; endDate: string | null }[]) {
+  const now = monthIndex(new Date());
+  const spans = roles.map(({ startDate, endDate }) => {
+    const from = startDate ? monthIndex(new Date(startDate)) : now;
+    return { from, to: Math.max(from, endDate ? monthIndex(new Date(endDate)) : now) };
+  });
+  const first = Math.min(...spans.map((span) => span.from));
+  const count = Math.max(...spans.map((span) => span.to)) - first + 1;
+  return { first, count, spans };
+}
+
 /**
  * Roles as an index, newest first. Employer, title, dates and one line on the work are always
- * visible; the detail opens in place. A link to `#role-<id>` opens that role on arrival.
+ * visible beside the months it covers; the detail opens in place. A link to `#role-<id>` opens that role on arrival.
  */
 export function Experience() {
   const { locale, t } = useLocale();
   const roles = PROFILE.experience.items;
-  const [open, setOpen] = useState<string | null>(null);
+  // Roles open independently: closing one above would move the row being read.
+  const [open, setOpen] = useState<readonly string[]>([roles[0].id]);
+  const toggle = (id: string) =>
+    setOpen((ids) => (ids.includes(id) ? ids.filter((other) => other !== id) : [...ids, id]));
   const [labOpen, setLabOpen] = useState(false);
 
   useEffect(() => {
     const openFromHash = () => {
       const id = readHash().match(/^role-(.+)$/)?.[1];
-      if (id) setOpen(id);
+      if (id) setOpen((ids) => (ids.includes(id) ? ids : [...ids, id]));
     };
     const frame = requestAnimationFrame(openFromHash);
     window.addEventListener('hashchange', openFromHash);
@@ -39,60 +57,79 @@ export function Experience() {
     };
   }, []);
 
-  return (
-    <section className="page-container section-block" id="experience">
-      <SectionHeader title={pick(PROFILE.experience.title, locale)} />
+  const { first, count, spans } = timeline(roles);
+  const monthName = new Intl.DateTimeFormat(locale, { month: 'short', timeZone: 'UTC' });
+  // Past a year the names would collide, so only every third month is written out.
+  const step = count > 12 ? 3 : 1;
 
-      <ol className="index-list">
-        {roles.map((role) => {
-          const isOpen = open === role.id;
+  return (
+    <section
+      className="page-container section-block"
+      id="experience"
+      style={{ '--months': count } as CSSProperties}
+    >
+      <div className="role-grid items-end pb-3.5">
+        <SectionHeader title={pick(PROFILE.experience.title, locale)} flush />
+        <span className="hidden lg:block" />
+        <div className="months text-[0.9375rem] text-on-surface-variant" aria-hidden="true">
+          {Array.from({ length: count }, (_, i) => (
+            <span key={i}>
+              {i % step === 0
+                ? monthName
+                    .format(new Date(Date.UTC(0, first + i, 1)))
+                    .replace('.', '')
+                    .slice(0, 3)
+                : ''}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <ol>
+        {roles.map((role, i) => {
+          const isOpen = open.includes(role.id);
           return (
             <li
               key={role.id}
               id={`role-${role.id}`}
-              data-rule
               data-open={isOpen}
-              className="arrive scroll-mt-28"
+              className="row arrive scroll-mt-24"
             >
               <h3>
                 <button
                   type="button"
                   aria-expanded={isOpen}
                   aria-controls={`role-detail-${role.id}`}
-                  onClick={() => setOpen(isOpen ? null : role.id)}
-                  className="index-row group w-full text-left"
+                  onClick={() => toggle(role.id)}
+                  className="role-grid w-full cursor-pointer text-left font-normal"
                 >
-                  <span className="lg:w-[38%] lg:shrink-0">
-                    <span className="type-card-title block">{role.organization}</span>
-                    <span className="mt-1.5 block text-[1rem] leading-snug text-on-surface">
-                      {pick(role.title, locale)}
+                  <span className="pt-[1.125rem] lg:pb-[1.125rem]">
+                    <span className="type-row block">{role.organization}</span>
+                    <span className="block">{pick(role.title, locale)}</span>
+                  </span>
+                  <span className="pb-[1.125rem] lg:pt-[1.125rem]">
+                    <span className="block font-semibold">{pick(role.dateRange, locale)}</span>
+                    <span className="block text-on-surface-variant text-pretty">
+                      {pick(role.summary, locale)}
                     </span>
                   </span>
-                  <span className="min-w-0 flex-1 text-[1.0625rem] leading-snug text-on-surface-variant text-pretty">
-                    {pick(role.summary, locale)}
+                  <span className="months month-lines items-center" aria-hidden="true">
+                    <span
+                      className={`role-bar ${role.isPresent ? 'bg-signal' : 'bg-bar'}`}
+                      style={{
+                        gridColumn: `${spans[i].from - first + 1} / ${spans[i].to - first + 2}`,
+                      }}
+                    />
                   </span>
-                  <span className="type-label shrink-0 lg:w-44 lg:text-right">
-                    {pick(role.dateRange, locale)}
-                  </span>
-                  <PlusIcon
-                    size={20}
-                    aria-hidden="true"
-                    className={`absolute top-8 right-0 shrink-0 text-primary transition-transform duration-300 ease-[var(--ds-ease-out)] lg:static ${
-                      isOpen ? 'rotate-45' : ''
-                    }`}
-                  />
                 </button>
               </h3>
 
               <div id={`role-detail-${role.id}`} className="expander" data-open={isOpen}>
                 <div inert={!isOpen}>
-                  <div className="pb-10 lg:pl-[calc(38%+2.5rem)]">
-                    <ul className="max-w-[64ch] space-y-3">
+                  <div className="pt-1 pb-7">
+                    <ul className="max-w-[62rem] list-disc space-y-2 pl-[1.1em]">
                       {role.bullets[locale].map((bullet) => (
-                        <li
-                          key={bullet.slice(0, 40)}
-                          className="relative pl-5 text-[1rem] leading-relaxed text-on-surface-variant text-pretty before:absolute before:top-[0.65em] before:left-0 before:size-1.5 before:rounded-full before:bg-primary/60"
-                        >
+                        <li key={bullet.slice(0, 40)} className="text-pretty">
                           {bullet}
                         </li>
                       ))}
@@ -101,7 +138,7 @@ export function Experience() {
                       <button
                         type="button"
                         onClick={() => setLabOpen(true)}
-                        className="btn-secondary mt-6 inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-medium"
+                        className="btn-secondary btn mt-5"
                       >
                         <CubeIcon size={16} className="text-primary" />
                         {t('experience.openLab')}

@@ -3,7 +3,6 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { motion } from 'framer-motion';
 import { DownloadSimpleIcon, ListIcon, XIcon } from '@phosphor-icons/react';
 import type { GlobalSettings } from '@/types';
 import { useLocale } from '@/components/providers/LocaleProvider';
@@ -64,24 +63,22 @@ export function Navbar({ settings }: NavbarProps) {
   const cvUrl = settings?.cv_file_url?.trim();
 
   return (
-    <header className="site-header fixed inset-x-0 top-0 z-50 pt-[max(0.75rem,env(safe-area-inset-top))]">
-      <span className="nav-fade" aria-hidden="true" />
-      <span className="scroll-progress" aria-hidden="true" />
+    <header className="site-header on-green sticky top-0 z-50 pt-[env(safe-area-inset-top)]">
       <div className="page-container">
         <nav
-          className="glass glass-bar flex h-14 items-center justify-between gap-3 rounded-full pr-2 pl-5"
+          className="flex h-16 items-center justify-between gap-3"
           aria-label={t('a11y.mainNav')}
         >
           <Link
             href={onHome ? '#home' : '/'}
             aria-label={brandName}
-            className="min-w-0 truncate text-[0.9375rem] font-semibold tracking-[-0.01em] text-on-surface"
+            className="min-w-0 truncate font-semibold text-on-surface"
           >
             <span className="xl:hidden">{brandName.split(/\s+/).slice(-2).join(' ')}</span>
             <span className="hidden xl:inline">{brandName}</span>
           </Link>
 
-          <ul className="hidden items-center text-sm md:flex">
+          <ul className="hidden items-center gap-1 md:flex">
             {navLinks.map((link) => {
               const isActive = activeSection === link.id;
               return (
@@ -89,19 +86,11 @@ export function Navbar({ settings }: NavbarProps) {
                   <Link
                     href={link.href}
                     aria-current={isActive ? 'true' : undefined}
-                    className={`relative block rounded-full px-3.5 py-2 whitespace-nowrap font-medium transition-colors duration-200 ${
-                      isActive ? 'text-on-surface' : 'text-on-surface-variant hover:text-on-surface'
+                    className={`block px-3 py-2.5 font-medium whitespace-nowrap decoration-2 underline-offset-[6px] hover:underline ${
+                      isActive ? 'underline' : ''
                     }`}
                   >
-                    {isActive ? (
-                      <motion.span
-                        layoutId="nav-active"
-                        className="absolute inset-0 rounded-full bg-[var(--ds-accent-muted)]"
-                        transition={{ type: 'spring', stiffness: 420, damping: 36 }}
-                        aria-hidden="true"
-                      />
-                    ) : null}
-                    <span className="relative">{link.label}</span>
+                    {link.label}
                   </Link>
                 </li>
               );
@@ -123,7 +112,7 @@ export function Navbar({ settings }: NavbarProps) {
                 rel="noopener noreferrer"
                 id="navbar-cv-download"
                 aria-label={t('common.downloadCv')}
-                className="btn-primary inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold"
+                className="btn-primary ml-1 inline-flex h-10 items-center gap-2 rounded-lg px-4 text-[0.9375rem] font-semibold"
               >
                 <DownloadSimpleIcon size={16} weight="bold" />
                 <span className="xl:hidden">{t('common.cv')}</span>
@@ -136,7 +125,7 @@ export function Navbar({ settings }: NavbarProps) {
               aria-label={mobileOpen ? t('common.closeMenu') : t('common.openMenu')}
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav"
-              className="flex size-10 items-center justify-center rounded-full text-on-surface hover:bg-[var(--ds-chip-bg)] md:hidden"
+              className="flex size-10 items-center justify-center rounded-lg text-on-surface hover:bg-[var(--ds-chip-bg)] md:hidden"
             >
               {mobileOpen ? <XIcon size={20} /> : <ListIcon size={20} />}
             </button>
@@ -146,7 +135,7 @@ export function Navbar({ settings }: NavbarProps) {
         {mobileOpen ? (
           <nav
             id="mobile-nav"
-            className="glass-solid mt-2 animate-slide-up rounded-2xl p-2 md:hidden"
+            className="animate-slide-up border-t border-[var(--ds-border)] py-2 md:hidden"
             aria-label={t('a11y.mobileNav')}
           >
             <ul className="grid grid-cols-2 gap-1">
@@ -166,7 +155,7 @@ export function Navbar({ settings }: NavbarProps) {
                 </li>
               ))}
             </ul>
-            <div className="mt-2 flex items-center justify-between border-t border-[var(--ds-border)] px-2 pt-2 sm:hidden">
+            <div className="mt-2 flex items-center justify-between border-t border-[var(--ds-border)] pt-2 sm:hidden">
               <LanguageToggle />
               <ThemeToggle />
             </div>

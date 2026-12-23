@@ -38,7 +38,7 @@ export const en = {
   nav: {
     about: 'About',
     skills: 'Capabilities',
-    work: 'Work',
+    work: 'Projects',
     experience: 'Experience',
     certifications: 'Credentials',
     contact: 'Contact',
@@ -53,7 +53,6 @@ export const en = {
     group: { action: 'Action', section: 'Section', role: 'Role', project: 'Project' },
   },
   about: {
-    core: 'I work mostly with {tools}.',
     more: 'Background, skills and credentials',
   },
   diagram: {
@@ -68,7 +67,6 @@ export const en = {
     usedIn: '{skill} was used in',
   },
   hero: {
-    seeWork: 'View work',
     evidenceAria: 'Benchmark results for JurisGuard V2',
     measured: 'Measured',
     reference: 'Reference',
@@ -80,9 +78,29 @@ export const en = {
     fullscreen: 'Watch full screen with sound',
   },
   field: {
-    caption:
-      'Embedding space of the legal corpus. The 8 chunks nearest your cursor light up, the way retrieval picks its top 8.',
-    aria: 'Interactive point cloud of document chunks',
+    group: 'Which system to show',
+    jurisName: 'JurisGuard',
+    singleName: 'One AI call',
+    juris:
+      'Each square is one clause check on a real contract. My system, JurisGuard, got 835 of 1,000 right. The 165 orange ones are the checks it got wrong.',
+    single:
+      'The same task with a single AI call gets about 620 of 1,000 right. The orange squares are the checks it gets wrong.',
+    jurisAria: '1,000 clause checks: 835 right, 165 wrong',
+    singleAria: '1,000 clause checks with a single AI call: about 620 right, 380 wrong',
+  },
+  rank: {
+    group: 'Example rankings. Choose a document to follow it.',
+    meaning: 'Meaning',
+    keyword: 'Keyword',
+    merged: 'Merged',
+    doc: 'Doc {doc}',
+    note: 'In this example, document {doc} is {meaning} and {keyword}. That puts it {merged}.',
+    meaningPlace: 'number {n} by meaning',
+    meaningOut: 'not in the top five by meaning',
+    keywordPlace: 'number {n} by keyword',
+    keywordOut: 'not in the top five by keyword',
+    mergedPlace: 'at number {n} in the merged list',
+    mergedOut: 'outside the merged top five',
   },
   experience: {
     rolesAria: 'Roles',
@@ -98,12 +116,14 @@ export const en = {
     caseStudy: 'Case study',
     caseStudies: 'case studies',
     more: 'More projects',
-    viewCaseStudy: 'View case study',
+    viewCaseStudy: 'Read the case study',
+    liveDemo: 'Try the live demo',
+    code: 'See the code',
     inProgress: 'In progress',
   },
   contact: {
     title: 'Hiring for data or AI engineering?',
-    lead: 'I reply to every message that is not spam, usually within 48 hours.',
+    lead: 'Tell me about the role. I usually reply within 48 hours.',
     direct: 'Or reach me directly',
     write: 'Write a message',
     copyEmail: 'Copy email address',
@@ -141,7 +161,7 @@ export const en = {
     cv: 'Download CV',
   },
   projectPage: {
-    back: 'All work',
+    back: 'All projects',
     next: 'Next case study',
     results: 'Results',
     limits: 'Limits',

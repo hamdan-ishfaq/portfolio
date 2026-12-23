@@ -56,7 +56,6 @@ export const de: Messages = {
     group: { action: 'Aktion', section: 'Abschnitt', role: 'Station', project: 'Projekt' }, // TODO(review DE)
   },
   about: {
-    core: 'Ich arbeite vor allem mit {tools}.', // TODO(review DE)
     more: 'Werdegang, Kompetenzen und Nachweise', // TODO(review DE)
   },
   diagram: {
@@ -71,7 +70,6 @@ export const de: Messages = {
     usedIn: '{skill} kam zum Einsatz bei', // TODO(review DE)
   },
   hero: {
-    seeWork: 'Projekte ansehen',
     evidenceAria: 'Benchmark-Ergebnisse für JurisGuard V2', // TODO(review DE)
     measured: 'Gemessen', // TODO(review DE)
     reference: 'Referenz', // TODO(review DE)
@@ -82,10 +80,31 @@ export const de: Messages = {
     pause: 'Aufnahme pausieren', // TODO(review DE)
     fullscreen: 'Im Vollbild mit Ton ansehen', // TODO(review DE)
   },
+  // TODO(review DE): field and rank
   field: {
-    caption:
-      'Embedding-Raum des Rechtskorpus. Die 8 Abschnitte, die Ihrem Cursor am nächsten sind, leuchten auf, so wie die Suche ihre Top 8 wählt.', // TODO(review DE)
-    aria: 'Interaktive Punktwolke aus Dokumentabschnitten', // TODO(review DE)
+    group: 'Welches System gezeigt wird',
+    jurisName: 'JurisGuard',
+    singleName: 'Ein KI-Aufruf',
+    juris:
+      'Jedes Quadrat ist eine Klauselprüfung an einem echten Vertrag. Mein System JurisGuard lag bei 835 von 1.000 richtig. Die 165 orangefarbenen Prüfungen waren falsch.',
+    single:
+      'Ein einzelner KI-Aufruf löst bei derselben Aufgabe rund 620 von 1.000 richtig. Die orangefarbenen Prüfungen sind falsch.',
+    jurisAria: '1.000 Klauselprüfungen: 835 richtig, 165 falsch',
+    singleAria: '1.000 Klauselprüfungen mit einem KI-Aufruf: rund 620 richtig, 380 falsch',
+  },
+  rank: {
+    group: 'Beispiel-Ranglisten. Wählen Sie ein Dokument, um ihm zu folgen.',
+    meaning: 'Bedeutung',
+    keyword: 'Stichwort',
+    merged: 'Vereint',
+    doc: 'Dok. {doc}',
+    note: 'Im Beispiel steht Dokument {doc} {meaning} und {keyword}. Damit steht es {merged}.',
+    meaningPlace: 'nach Bedeutung auf Platz {n}',
+    meaningOut: 'nach Bedeutung nicht unter den ersten fünf',
+    keywordPlace: 'nach Stichwort auf Platz {n}',
+    keywordOut: 'nach Stichwort nicht unter den ersten fünf',
+    mergedPlace: 'in der vereinten Liste auf Platz {n}',
+    mergedOut: 'nicht unter den ersten fünf der vereinten Liste',
   },
   experience: {
     rolesAria: 'Stationen',
@@ -101,12 +120,14 @@ export const de: Messages = {
     caseStudy: 'Fallstudie',
     caseStudies: 'Fallstudien',
     more: 'Weitere Projekte', // TODO(review DE)
-    viewCaseStudy: 'Fallstudie ansehen',
+    viewCaseStudy: 'Fallstudie lesen',
+    liveDemo: 'Live-Demo ausprobieren',
+    code: 'Code ansehen',
     inProgress: 'In Arbeit',
   },
   contact: {
     title: 'Sie suchen Verstärkung für Data oder AI Engineering?', // TODO(review DE)
-    lead: 'Ich antworte auf jede Nachricht, die kein Spam ist, meist innerhalb von 48 Stunden.', // TODO(review DE)
+    lead: 'Erzählen Sie mir von der Rolle. Ich antworte meist innerhalb von 48 Stunden.', // TODO(review DE)
     direct: 'Oder direkt erreichen',
     write: 'Nachricht schreiben', // TODO(review DE)
     copyEmail: 'E-Mail-Adresse kopieren', // TODO(review DE)
@@ -144,7 +165,7 @@ export const de: Messages = {
     cv: 'Lebenslauf herunterladen',
   },
   projectPage: {
-    back: 'Alle Arbeiten', // TODO(review DE)
+    back: 'Alle Projekte', // TODO(review DE)
     next: 'Nächste Fallstudie', // TODO(review DE)
     results: 'Ergebnisse',
     limits: 'Grenzen', // TODO(review DE)
