@@ -89,7 +89,7 @@ export function Modal({ isOpen, onClose, title, children, id, size = 'md' }: Mod
   return createPortal(
     <div className="fixed inset-0 z-[100]" data-lenis-prevent>
       <div
-        className="absolute inset-0 bg-[oklch(0.2_0.05_262/0.45)] backdrop-blur-sm"
+        className="absolute inset-0 bg-[oklch(0.2_0.05_155/0.45)] backdrop-blur-sm"
         aria-hidden="true"
         onClick={handleBackdropClose}
       />
@@ -100,7 +100,7 @@ export function Modal({ isOpen, onClose, title, children, id, size = 'md' }: Mod
           role="dialog"
           aria-modal="true"
           aria-labelledby={`${id ?? 'modal'}-title`}
-          className={`pointer-events-auto flex flex-col ${SIZE_CLASS[size]} glass-solid overflow-hidden rounded-t-2xl sm:rounded-2xl animate-slide-up`}
+          className={`pointer-events-auto flex flex-col ${SIZE_CLASS[size]} glass-solid overflow-hidden rounded-t-2xl sm:rounded-lg animate-slide-up`}
           onClick={(e) => e.stopPropagation()}
         >
           <div className="flex shrink-0 items-center justify-between px-4 sm:px-6 py-4 border-b border-[var(--ds-border)]">
@@ -114,7 +114,7 @@ export function Modal({ isOpen, onClose, title, children, id, size = 'md' }: Mod
               type="button"
               onClick={onClose}
               aria-label={t('a11y.closeDialog')}
-              className="shrink-0 text-on-surface-variant hover:text-on-surface transition-colors flex size-10 items-center justify-center rounded-full hover:bg-[var(--ds-chip-bg)]"
+              className="shrink-0 text-on-surface-variant hover:text-on-surface transition-colors flex size-10 items-center justify-center rounded-lg hover:bg-[var(--ds-chip-bg)]"
             >
               <svg
                 className="w-5 h-5"

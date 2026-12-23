@@ -14,9 +14,9 @@ const variantClasses: Record<Variant, string> = {
 };
 
 const sizeClasses: Record<Size, string> = {
-  sm: 'px-3 py-1.5 text-xs font-semibold rounded-full',
-  md: 'px-5 py-2.5 text-sm font-semibold rounded-full',
-  lg: 'px-7 py-3 text-base font-semibold rounded-full',
+  sm: 'px-3 py-1.5 text-xs font-semibold rounded-lg',
+  md: 'px-5 py-2.5 text-sm font-semibold rounded-lg',
+  lg: 'px-7 py-3 text-base font-semibold rounded-lg',
 };
 
 type ButtonProps = {

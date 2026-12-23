@@ -175,7 +175,7 @@ export function SiteSearch({ settings }: { settings: GlobalSettings | null }) {
         onClick={open}
         aria-label={t('search.open')}
         aria-keyshortcuts="Control+K Meta+K"
-        className="flex h-10 items-center gap-2 rounded-full px-2.5 text-sm text-on-surface-variant transition-colors hover:bg-[var(--ds-chip-bg)] hover:text-on-surface"
+        className="flex h-10 items-center gap-2 rounded-lg px-2.5 text-sm text-on-surface-variant transition-colors hover:bg-[var(--ds-chip-bg)] hover:text-on-surface"
       >
         <MagnifyingGlassIcon size={18} />
         <span className="hidden 2xl:inline">{t('search.label')}</span>
@@ -228,7 +228,7 @@ export function SiteSearch({ settings }: { settings: GlobalSettings | null }) {
             <button
               type="button"
               onClick={() => dialog.current?.close()}
-              className="shrink-0 rounded-full px-2.5 py-1 text-sm text-on-surface-variant hover:bg-[var(--ds-chip-bg)] hover:text-on-surface"
+              className="shrink-0 rounded-lg px-2.5 py-1 text-sm text-on-surface-variant hover:bg-[var(--ds-chip-bg)] hover:text-on-surface"
             >
               {t('search.close')}
             </button>

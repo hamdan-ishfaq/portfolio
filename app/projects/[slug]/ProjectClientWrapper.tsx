@@ -180,17 +180,15 @@ export function ProjectClientWrapper({
 
   return (
     <div className="public-page">
-      <header className="site-header fixed inset-x-0 top-0 z-50 pt-[max(0.75rem,env(safe-area-inset-top))]">
-        <span className="nav-fade" aria-hidden="true" />
-        <span className="scroll-progress" aria-hidden="true" />
+      <header className="site-header on-green sticky top-0 z-50 pt-[env(safe-area-inset-top)]">
         <div className="page-container">
           <nav
-            className="glass glass-bar flex h-14 items-center justify-between gap-3 rounded-full pr-2 pl-5"
+            className="flex h-16 items-center justify-between gap-3"
             aria-label={t('a11y.mainNav')}
           >
             <Link
               href="/#projects"
-              className="group inline-flex items-center gap-2 text-[0.9375rem] font-semibold whitespace-nowrap text-on-surface"
+              className="group inline-flex items-center gap-2 font-semibold whitespace-nowrap text-on-surface"
             >
               <ArrowLeftIcon
                 size={16}
@@ -210,7 +208,7 @@ export function ProjectClientWrapper({
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={t('common.downloadCv')}
-                  className="btn-primary inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold"
+                  className="btn-primary ml-1 inline-flex h-10 items-center gap-2 rounded-lg px-4 text-[0.9375rem] font-semibold"
                 >
                   <DownloadSimpleIcon size={16} weight="bold" />
                   <span className="sm:hidden">{t('common.cv')}</span>
@@ -224,7 +222,7 @@ export function ProjectClientWrapper({
 
       <ViewTransition enter="page-in" exit="page-out" default="none">
         <main id="main-content" className="flex-1 pb-12">
-          <header className="page-container pt-[calc(var(--ds-nav-h)+2.5rem)] sm:pt-[calc(var(--ds-nav-h)+4rem)]">
+          <header className="page-container pt-10 sm:pt-16">
             <FadeIn immediate>
               {project.is_ongoing ? (
                 <p className="type-label mb-4 flex items-center gap-2 text-secondary">
@@ -245,7 +243,7 @@ export function ProjectClientWrapper({
                     <button
                       type="button"
                       onClick={() => setDemoModalOpen(true)}
-                      className="btn-primary inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold"
+                      className="btn-primary btn"
                     >
                       <PlayCircleIcon size={18} />
                       {t('projectPage.requestDemo')}
@@ -257,9 +255,7 @@ export function ProjectClientWrapper({
                       href={ensureExternalUrl(href)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`${
-                        i === 0 && !canInteract ? 'btn-primary' : 'btn-secondary'
-                      } inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold`}
+                      className={`${i === 0 && !canInteract ? 'btn-primary' : 'btn-secondary'} btn`}
                     >
                       <Icon size={17} />
                       {label}
@@ -288,7 +284,7 @@ export function ProjectClientWrapper({
                 {project.slug === PROFILE.hero.evidence.slug ? (
                   <EvidenceChart />
                 ) : (
-                  <ul className="glass glass-lit grid grid-cols-1 gap-x-12 px-6 py-2 sm:px-10 md:grid-cols-2">
+                  <ul className="glass grid grid-cols-1 gap-x-12 px-6 py-2 sm:px-10 md:grid-cols-2">
                     {metrics.map((metric) => {
                       const { label, text } = splitMetric(metric);
                       return (
@@ -342,7 +338,7 @@ export function ProjectClientWrapper({
             {next ? (
               <Link
                 href={`/projects/${next.slug}`}
-                className="glass glass-lit group flex flex-1 items-center justify-between gap-6 p-6 sm:p-8"
+                className="glass group flex flex-1 items-center justify-between gap-6 p-6 sm:p-8"
               >
                 <span className="min-w-0">
                   <span className="type-label block">{t('projectPage.next')}</span>
@@ -356,7 +352,7 @@ export function ProjectClientWrapper({
             ) : null}
             <Link
               href="/#contact"
-              className="btn-secondary inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl px-8 text-[0.9375rem] font-semibold"
+              className="btn-secondary inline-flex min-h-14 items-center justify-center gap-2 rounded-lg px-8 text-[0.9375rem] font-semibold"
             >
               <EnvelopeSimpleIcon size={18} />
               {t('projectPage.getInTouch')}

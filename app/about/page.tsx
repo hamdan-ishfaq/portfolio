@@ -25,7 +25,7 @@ export default async function About() {
           <ContactForm settings={settings} />
         </main>
       </ViewTransition>
-      <Footer settings={settings} />
+      <Footer settings={settings} onOrange />
     </>
   );
 }

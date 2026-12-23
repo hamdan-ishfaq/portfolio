@@ -1,43 +1,37 @@
 'use client';
 
-import type { CSSProperties } from 'react';
 import Link from 'next/link';
-import { ArrowRightIcon } from '@phosphor-icons/react';
+import { SectionHeader } from '@/components/public/SectionHeader';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { pick, PROFILE } from '@/lib/content/profile';
 
-/**
- * One paragraph whose words come up to full ink as it is scrolled through (see `.lit-text`),
- * the core tools on a line, and the way to the full page.
- */
+/** One paragraph, the core tools by area, and the way to the full page. */
 export function About() {
   const { locale, t } = useLocale();
   const { about } = PROFILE;
-  const words = pick(about.statement, locale).split(' ');
 
   return (
-    <section className="page-container section-block" id="about">
-      <h2 className="sr-only">{pick(about.title, locale)}</h2>
-      <p className="lit-text">
-        {words.map((word, i) => (
-          <span key={i} style={{ '--i': i / words.length } as CSSProperties}>
-            {word}{' '}
-          </span>
+    <section
+      className="page-container section-block grid gap-x-16 gap-y-10 lg:grid-cols-2"
+      id="about"
+    >
+      <div>
+        <SectionHeader title={pick(about.title, locale)} />
+        <p className="max-w-[27em] text-[1.25rem] leading-[1.45] text-pretty sm:text-[1.5rem]">
+          {pick(about.statement, locale)}
+        </p>
+        <Link href="/about" className="text-link mt-5">
+          {t('about.more')}
+        </Link>
+      </div>
+      <dl className="space-y-[1.375rem] lg:pt-3">
+        {about.core.map((row) => (
+          <div key={row.label.en}>
+            <dt className="font-semibold">{pick(row.label, locale)}</dt>
+            <dd className="mt-0.5 text-on-surface-variant">{pick(row.value, locale)}</dd>
+          </div>
         ))}
-      </p>
-      <p className="mt-12 max-w-[60ch] text-[1.0625rem] leading-relaxed text-on-surface-variant">
-        {t('about.core', { tools: about.core.join(', ') })}
-      </p>
-      <Link
-        href="/about"
-        className="btn-secondary group mt-8 inline-flex h-12 items-center gap-2 rounded-full px-6 text-[0.9375rem] font-semibold"
-      >
-        {t('about.more')}
-        <ArrowRightIcon
-          size={17}
-          className="transition-transform duration-300 ease-[var(--ds-ease-out)] group-hover:translate-x-1"
-        />
-      </Link>
+      </dl>
     </section>
   );
 }

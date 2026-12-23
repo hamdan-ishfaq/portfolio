@@ -32,14 +32,14 @@ export function SkeletonText({
 
 export function SkeletonCard({ className = '' }: SkeletonProps) {
   return (
-    <div className={`glass-card rounded-xl p-6 space-y-4 ${className}`} aria-hidden="true">
+    <div className={`glass-card rounded-lg p-6 space-y-4 ${className}`} aria-hidden="true">
       <Skeleton className="h-48 w-full" />
       <Skeleton className="h-6 w-3/4" />
       <SkeletonText lines={2} />
       <div className="flex gap-2">
-        <Skeleton className="h-6 w-16 rounded-full" />
-        <Skeleton className="h-6 w-20 rounded-full" />
-        <Skeleton className="h-6 w-14 rounded-full" />
+        <Skeleton className="h-6 w-16 rounded-lg" />
+        <Skeleton className="h-6 w-20 rounded-lg" />
+        <Skeleton className="h-6 w-14 rounded-lg" />
       </div>
     </div>
   );
