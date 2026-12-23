@@ -23,7 +23,7 @@ export default async function Home() {
           <ContactForm settings={settings} />
         </main>
       </ViewTransition>
-      <Footer settings={settings} onMarker />
+      <Footer settings={settings} />
     </>
   );
 }

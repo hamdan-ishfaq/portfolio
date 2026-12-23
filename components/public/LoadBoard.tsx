@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Segmented } from '@/components/ui/Segmented';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { countOf, LOADS, PAIR_PER_HOUR, SINGLE_PER_HOUR, type Reason } from '@/lib/content/loads';
 import { usePlayOnArrival } from '@/lib/use-play-on-arrival';
@@ -90,28 +91,22 @@ export function LoadBoard() {
 
   return (
     <figure ref={root}>
-      <figcaption className="flex flex-wrap items-end justify-between gap-x-12 gap-y-5">
+      <figcaption className="flex flex-wrap items-center justify-between gap-x-12 gap-y-5">
         <p
           aria-live="polite"
           className="min-h-[4.5em] max-w-[40rem] flex-[1_1_20rem] sm:min-h-[3em]"
         >
           {notes[STEPS[step]]}
         </p>
-        <div role="group" aria-label={t('loads.group')} className="switch">
-          {STEPS.map((id, i) => (
-            <button
-              key={id}
-              type="button"
-              aria-pressed={step === i}
-              onClick={() => {
-                stop();
-                go(i);
-              }}
-            >
-              {t(`loads.${id}Name`)}
-            </button>
-          ))}
-        </div>
+        <Segmented
+          label={t('loads.group')}
+          options={STEPS.map((id) => ({ id, label: t(`loads.${id}Name`) }))}
+          value={STEPS[step]}
+          onChange={(id) => {
+            stop();
+            go(STEPS.indexOf(id));
+          }}
+        />
       </figcaption>
 
       <div className="load-board mt-7" aria-hidden="true">

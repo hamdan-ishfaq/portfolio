@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { cookies } from 'next/headers';
-import { Encode_Sans } from 'next/font/google';
+import { Inter } from 'next/font/google';
 import { GeistMono } from 'geist/font/mono';
 import { Analytics } from '@vercel/analytics/react';
 import { ClientProviders } from '@/components/providers/ClientProviders';
@@ -8,16 +8,19 @@ import { SkipLink } from '@/components/ui/SkipLink';
 import { LOCALE_COOKIE, parseLocale, parseTheme, THEME_COOKIE } from '@/lib/preferences';
 import './globals.css';
 
-/** One family throughout. The width axis lets the name open to full width on first load. */
-const encode = Encode_Sans({
+/** One family throughout. Its optical sizes tighten headings the way system type does. */
+const inter = Inter({
   subsets: ['latin', 'latin-ext'],
-  axes: ['wdth'],
-  variable: '--font-encode',
+  axes: ['opsz'],
+  variable: '--font-inter',
   display: 'swap',
 });
 
 export const viewport: Viewport = {
-  themeColor: '#F5BC2C',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f5f5f7' },
+    { media: '(prefers-color-scheme: dark)', color: '#000000' },
+  ],
 };
 
 export const metadata: Metadata = {
@@ -58,7 +61,7 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
-      className={`${encode.variable} ${GeistMono.variable}${isDark ? ' dark' : ''}`}
+      className={`${inter.variable} ${GeistMono.variable}${isDark ? ' dark' : ''}`}
       suppressHydrationWarning
     >
       <head>

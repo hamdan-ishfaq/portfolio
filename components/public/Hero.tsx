@@ -17,8 +17,8 @@ export function Hero({ settings }: { settings: GlobalSettings | null }) {
   const [first, ...rest] = getDisplayName(settings?.display_name).split(/\s+/);
 
   return (
-    <section id="home" className="on-marker">
-      <div className="page-container pt-2 pb-9 sm:pt-3">
+    <section id="home">
+      <div className="page-container pt-5 pb-2 sm:pt-6">
         <div className="name-fit">
           <h1 className="type-name">
             <span>{first}</span> <span>{rest.join(' ')}</span>
@@ -58,10 +58,10 @@ export function Hero({ settings }: { settings: GlobalSettings | null }) {
               ))}
             </div>
           </div>
-          <dl className="grid grid-cols-[auto_minmax(0,1fr)] content-start gap-x-6 gap-y-2 sm:gap-y-3 lg:pt-1">
+          <dl className="facts self-start">
             {PROFILE.about.facts.map((fact) => (
-              <div key={fact.label.en} className="contents">
-                <dt className="font-semibold">{pick(fact.label, locale)}</dt>
+              <div key={fact.label.en}>
+                <dt>{pick(fact.label, locale)}</dt>
                 <dd>{pick(fact.value, locale)}</dd>
               </div>
             ))}

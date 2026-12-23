@@ -96,8 +96,8 @@ export function ContactForm({ settings }: { settings: GlobalSettings | null }) {
   ].filter((link): link is NonNullable<typeof link> => link !== null);
 
   return (
-    <section className="on-marker scroll-mt-12" id="contact">
-      <div className="page-container grid gap-x-16 gap-y-10 pt-14 pb-10 sm:pt-20 lg:grid-cols-2">
+    <section className="page-container scroll-mt-20 pt-5" id="contact">
+      <div className="card grid gap-x-16 gap-y-10 lg:grid-cols-2">
         <div>
           <h2 className="type-hero max-w-[11em]">{t('contact.title')}</h2>
           <p className="mt-5 max-w-[32em] text-[1.25rem]">{t('contact.lead')}</p>

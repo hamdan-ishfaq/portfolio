@@ -1,6 +1,7 @@
 'use client';
 
 import { useLayoutEffect, useRef, useState } from 'react';
+import { Segmented } from '@/components/ui/Segmented';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { CLAUSES, METHODS, totalRight, type Method } from '@/lib/content/clauses';
 import { pick } from '@/lib/content/profile';
@@ -14,6 +15,9 @@ const SHAPES = {
 type Shape = keyof typeof SHAPES;
 
 const SQUARE = 0.78;
+/** Half of the stroke that rounds a square's corners, and what is left inside it. */
+const INSET = 0.12;
+const CORE = 0.54;
 /** `cubic-bezier(0.32, 0.72, 0, 1)`, solved for x by Newton's method. */
 function ease(x: number) {
   let u = x;
@@ -37,7 +41,7 @@ function squares(shape: Shape, count: number, isRight: boolean) {
   let d = '';
   for (let n = 0; n < count; n += 1) {
     const { x, y } = cell(shape, isRight ? n : 99 - n, isRight);
-    d += `M${x} ${y}h${SQUARE}v${SQUARE}h-${SQUARE}z`;
+    d += `M${x + INSET} ${y + INSET}h${CORE}v${CORE}h-${CORE}z`;
   }
   return d;
 }
@@ -147,7 +151,7 @@ export function ClausePiles() {
     surface.width = box.width * ratio;
     surface.height = box.height * ratio;
     const style = getComputedStyle(ul);
-    const colors = [style.getPropertyValue('--right'), style.getPropertyValue('--wrong')];
+    const colors = [style.getPropertyValue('--good'), style.getPropertyValue('--wrong')];
     ul.dataset.moving = '';
 
     const draw = (time: number) => {
@@ -167,7 +171,9 @@ export function ClausePiles() {
           else square.move = undefined;
         }
         paint.fillStyle = colors[square.tint];
-        paint.fillRect(square.x, square.y, unit * SQUARE, unit * SQUARE);
+        paint.beginPath();
+        paint.roundRect(square.x, square.y, unit * SQUARE, unit * SQUARE, unit * INSET);
+        paint.fill();
       }
       if (moving) {
         flight.current = { squares: all, frame: requestAnimationFrame(draw) };
@@ -187,7 +193,7 @@ export function ClausePiles() {
 
   return (
     <figure className="relative">
-      <figcaption className="flex flex-wrap items-end justify-between gap-x-12 gap-y-5">
+      <figcaption className="flex flex-wrap items-center justify-between gap-x-12 gap-y-5">
         <p
           aria-live="polite"
           className="min-h-[4.5em] max-w-[40rem] flex-[1_1_20rem] sm:min-h-[3em]"
@@ -197,18 +203,12 @@ export function ClausePiles() {
           </strong>{' '}
           {t(`piles.${method}`)}
         </p>
-        <div role="group" aria-label={t('piles.group')} className="switch">
-          {METHODS.map((id) => (
-            <button
-              key={id}
-              type="button"
-              aria-pressed={method === id}
-              onClick={() => setMethod(id)}
-            >
-              {t(`piles.${id}Name`)}
-            </button>
-          ))}
-        </div>
+        <Segmented
+          label={t('piles.group')}
+          options={METHODS.map((id) => ({ id, label: t(`piles.${id}Name`) }))}
+          value={method}
+          onChange={setMethod}
+        />
       </figcaption>
 
       <div className="relative mt-6">

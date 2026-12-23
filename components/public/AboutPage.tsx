@@ -25,10 +25,10 @@ export function AboutPage() {
               ))}
             </div>
           </div>
-          <dl className="grid grid-cols-[auto_minmax(0,1fr)] content-start gap-x-6 gap-y-3 lg:pt-1">
+          <dl className="facts self-start">
             {about.facts.map((fact) => (
-              <div key={fact.label.en} className="contents">
-                <dt className="font-bold">{pick(fact.label, locale)}</dt>
+              <div key={fact.label.en}>
+                <dt>{pick(fact.label, locale)}</dt>
                 <dd>{pick(fact.value, locale)}</dd>
               </div>
             ))}

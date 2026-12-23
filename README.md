@@ -1,7 +1,7 @@
 <a href="https://portfolio-hamdan-ishfaq.vercel.app">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/images/home-dark.png">
-    <img src=".github/images/home-light.png" alt="The portfolio home page: the name Muhammad Hamdan Ishfaq across a yellow field, with four facts beside a short introduction" width="100%">
+    <img src=".github/images/home-light.png" alt="The portfolio home page: the name Muhammad Hamdan Ishfaq in large type on light grey, with four facts in a rounded card beside a short introduction" width="100%">
   </picture>
 </a>
 
@@ -17,7 +17,7 @@ A recruiter should get the point in one screen and find proof in one click. The 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/images/work-dark.png">
-  <img src=".github/images/work-light.png" alt="JurisGuard's test result as ten named piles of squares, correct checks above each clause and mistakes in red below" width="100%">
+  <img src=".github/images/work-light.png" alt="JurisGuard's test result as ten named piles of squares, correct checks in green above each clause and mistakes in red below" width="100%">
 </picture>
 
 ## Details worth opening
@@ -30,7 +30,7 @@ A recruiter should get the point in one screen and find proof in one click. The 
 
 ## Motion
 
-Things move when their meaning changes: a check turns from right to wrong, a load is ruled out. There is no animation library. The figures use the browser's own animations and one canvas, and the server sends the finished state, so nothing waits for JavaScript. With `prefers-reduced-motion` the page holds still.
+Colour and movement are kept for meaning: green is right, red is wrong. Things move when that changes: a check turns from right to wrong, a load is ruled out. There is no animation library. The figures use the browser's own animations and one canvas, and the server sends the finished state, so nothing waits for JavaScript. With `prefers-reduced-motion` the page holds still.
 
 ## Built with
 

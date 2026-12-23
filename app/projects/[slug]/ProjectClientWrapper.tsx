@@ -128,10 +128,8 @@ export function ProjectClientWrapper({
           </header>
 
           {study?.figure ? (
-            <div
-              className={`mt-12 sm:mt-14 ${study.figure === 'clauses' ? 'on-marker py-10 sm:py-14' : ''}`}
-            >
-              <div className="page-container">
+            <div className="page-container mt-10 sm:mt-12">
+              <div className="card">
                 <StudyFigure slug={study.slug} figure={study.figure} />
                 {study.proof.length > 0 ? (
                   <p className="mt-6 flex flex-wrap items-center gap-x-7">
@@ -153,71 +151,73 @@ export function ProjectClientWrapper({
             </div>
           ) : null}
 
-          <div className="page-container mt-14 space-y-12 sm:mt-20 sm:space-y-14">
-            {toSections(project.full_description).map(({ heading, body }) => (
-              <Section key={heading || body.slice(0, 40)} heading={heading}>
-                <MarkdownRenderer content={body} />
-              </Section>
-            ))}
+          <div className="page-container mt-5">
+            <div className="card card-rows">
+              {toSections(project.full_description).map(({ heading, body }) => (
+                <Section key={heading || body.slice(0, 40)} heading={heading}>
+                  <MarkdownRenderer content={body} />
+                </Section>
+              ))}
 
-            {loomVideoId || study?.video || project.cover_image_url ? (
-              <section className="entry">
-                <h2 className="type-card-title">{t('projectPage.recording')}</h2>
-                <div className="min-w-0 lg:col-span-2">
-                  {loomVideoId ? (
-                    <LoomVideo videoId={loomVideoId} title={`${project.title} demo`} />
-                  ) : (
-                    <StudyMedia project={{ ...project, video: study?.video }} />
-                  )}
-                </div>
-              </section>
-            ) : null}
+              {loomVideoId || study?.video || project.cover_image_url ? (
+                <section className="entry">
+                  <h2 className="type-card-title">{t('projectPage.recording')}</h2>
+                  <div className="min-w-0 lg:col-span-2">
+                    {loomVideoId ? (
+                      <LoomVideo videoId={loomVideoId} title={`${project.title} demo`} />
+                    ) : (
+                      <StudyMedia project={{ ...project, video: study?.video }} />
+                    )}
+                  </div>
+                </section>
+              ) : null}
 
-            {devlogs.length > 0 ? (
-              <Section heading={t('projectPage.devlog')}>
-                <ol className="space-y-8">
-                  {devlogs.map((update) => (
-                    <li key={update.id}>
-                      <p className="flex flex-wrap items-center gap-3">
-                        <DevlogBadge type={update.type} />
-                        <span className="type-label">
-                          {formatDate(update.entry_date || update.created_at)}
-                        </span>
-                      </p>
-                      <h3 className="mt-2 font-bold">{update.title}</h3>
-                      <MarkdownRenderer content={update.content} className="mt-1" />
-                    </li>
-                  ))}
-                </ol>
-              </Section>
-            ) : null}
-
-            {canInteract ? (
-              <Section heading={t('projectPage.discussion')}>
-                {comments.length === 0 ? (
-                  <p>{t('projectPage.noComments')}</p>
-                ) : (
-                  <ul className="space-y-6">
-                    {comments.map((comment) => (
-                      <li key={comment.id}>
-                        <p>
-                          <span className="font-bold">{comment.author_name}</span>{' '}
-                          <span className="type-label">{formatDate(comment.created_at)}</span>
+              {devlogs.length > 0 ? (
+                <Section heading={t('projectPage.devlog')}>
+                  <ol className="space-y-8">
+                    {devlogs.map((update) => (
+                      <li key={update.id}>
+                        <p className="flex flex-wrap items-center gap-3">
+                          <DevlogBadge type={update.type} />
+                          <span className="type-label">
+                            {formatDate(update.entry_date || update.created_at)}
+                          </span>
                         </p>
-                        <p className="mt-1 break-words">{comment.content}</p>
+                        <h3 className="mt-2 font-bold">{update.title}</h3>
+                        <MarkdownRenderer content={update.content} className="mt-1" />
                       </li>
                     ))}
-                  </ul>
-                )}
-                <div className="mt-6">
-                  <ProjectCommentForm projectId={project.id} />
-                </div>
-              </Section>
-            ) : null}
+                  </ol>
+                </Section>
+              ) : null}
+
+              {canInteract ? (
+                <Section heading={t('projectPage.discussion')}>
+                  {comments.length === 0 ? (
+                    <p>{t('projectPage.noComments')}</p>
+                  ) : (
+                    <ul className="space-y-6">
+                      {comments.map((comment) => (
+                        <li key={comment.id}>
+                          <p>
+                            <span className="font-bold">{comment.author_name}</span>{' '}
+                            <span className="type-label">{formatDate(comment.created_at)}</span>
+                          </p>
+                          <p className="mt-1 break-words">{comment.content}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  <div className="mt-6">
+                    <ProjectCommentForm projectId={project.id} />
+                  </div>
+                </Section>
+              ) : null}
+            </div>
           </div>
 
-          <nav className="bg-row mt-16 sm:mt-24" aria-label={t('projectPage.next')}>
-            <div className="page-container entry py-12 sm:py-14">
+          <nav className="page-container mt-5" aria-label={t('projectPage.next')}>
+            <div className="card entry">
               <p>{t('projectPage.next')}</p>
               <div>
                 <p className="type-section">{next.title}</p>

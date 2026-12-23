@@ -39,7 +39,7 @@ function StudyLinks({ study, full = false }: { study: ResolvedCaseStudy; full?: 
 /** A project shown with the result it is known for. */
 function StudyFeature({ study }: { study: ResolvedCaseStudy }) {
   return (
-    <article id={`project-${study.slug}`} className="scroll-mt-24">
+    <article id={`project-${study.slug}`} className="card scroll-mt-20">
       <div className="entry">
         <h3 className="type-card-title">{study.title}</h3>
         <div>
@@ -55,7 +55,7 @@ function StudyFeature({ study }: { study: ResolvedCaseStudy }) {
   );
 }
 
-/** The flagship on the marker, the second project on the page, then the rest as a list. */
+/** Two projects with their results, each on its own card, then the rest as a list. */
 export function ProjectSections() {
   const { locale, t } = useLocale();
   const studies = getCaseStudies(locale);
@@ -63,19 +63,19 @@ export function ProjectSections() {
   const rest = studies.filter((study) => !study.pitch);
 
   return (
-    <section id="projects" className="scroll-mt-10">
-      <div className="on-marker">
-        <div className="page-container py-12 sm:py-16">
+    <section id="projects" className="scroll-mt-20 pt-2">
+      <div>
+        <div className="page-container">
           <h2 className="type-section mb-8 sm:mb-10">{pick(PROFILE.caseStudies.title, locale)}</h2>
           <StudyFeature study={first} />
         </div>
       </div>
-      <div className="page-container section-block">
+      <div className="page-container pt-5">
         <StudyFeature study={second} />
       </div>
-      <div className="page-container pb-[var(--ds-section-py)]">
+      <div className="page-container py-[var(--ds-section-py)]">
         <h3 className="type-section text-[clamp(1.75rem,2.6vw,2.5rem)]">{t('projects.more')}</h3>
-        <ul className="mt-8 space-y-9">
+        <ul className="card card-rows mt-8">
           {rest.map((study) => (
             <li key={study.id} id={`project-${study.slug}`} className="entry scroll-mt-28">
               <h4 className="type-row">{study.title}</h4>
