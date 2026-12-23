@@ -101,11 +101,30 @@ export const de: Messages = {
     all: '58 Frachten in der Demo-Börse, für einen Lkw in Dallas.', // TODO(review DE)
     trailer: '{n} Frachten bleiben übrig. Die anderen brauchen einen anderen Auflieger.', // TODO(review DE)
     hours: '{n} Frachten bleiben übrig. Die anderen passen nicht in die 14 erlaubten Stunden.', // TODO(review DE)
-    pair: 'Mit einer Fracht nach Houston und mit einer anderen zurück bringt nach Kraftstoff {pair} pro Stunde. Die bestplatzierte Einzelfracht bringt {single}. Die Frachten sind synthetisch, und dieses Paar habe ich zum Testen der Suche eingebaut.', // TODO(review DE)
+    pair: 'Mit einer Fracht nach Houston und mit einer anderen zurück bringt nach Kraftstoff {pair} pro Stunde. Die beste Einzelfracht bringt {single}. Die Frachten sind synthetisch, und dieses Paar habe ich zum Testen der Suche eingebaut.', // TODO(review DE)
     boardPile: 'In der Börse', // TODO(review DE)
     trailerPile: 'Anderer Auflieger', // TODO(review DE)
     hoursPile: 'Zu viele Stunden', // TODO(review DE)
     pairPile: 'Bestes Paar', // TODO(review DE)
+  },
+  // TODO(review DE)
+  matches: {
+    group: 'Art des Rechnungsabgleichs',
+    allName: 'Alle',
+    beforeName: 'Rechnung zuerst',
+    afterName: 'Ware zuerst',
+    consignmentName: 'Konsignation',
+    items: '{n} Bestellpositionen.',
+    allNote: 'Jede hat einen Status. Eine Ausnahme wurde gesperrt oder zu früh bezahlt.',
+    beforeNote: 'Die Rechnung darf vor der Ware kommen. Hier liegen die meisten Ausnahmen.',
+    afterNote:
+      'Die Rechnung muss auf die Ware warten. Ein Drittel war am Ende des Protokolls noch offen.',
+    consignmentNote:
+      'Die Ware gehört bis zum Verbrauch dem Lieferanten. Die Regeln fanden keine Ausnahmen.',
+    clean: 'Passend',
+    exception: 'Ausnahme',
+    open: 'Noch offen',
+    deleted: 'Ohne Abgleich geschlossen',
   },
   experience: {
     openLab: 'Den SAP-Prozess in 3D durchlaufen', // TODO(review DE)
@@ -114,6 +133,16 @@ export const de: Messages = {
   },
   certifications: {
     verify: 'Nachweis anzeigen',
+  },
+  toys: {
+    hint: 'Unordnung rein, saubere Daten raus. Tippen oder ziehen.',
+    laptop:
+      'Ein Laptop, der lose Datenkacheln zu einem Diagramm sortiert und eine fehlerhafte weglässt. Drücken zum Mischen oder Sortieren, Pfeiltasten drehen ihn.',
+    contract:
+      'Ein Vertrag mit einer fehlenden Klausel in Rot. Drücken zum Auffächern, Pfeiltasten drehen ihn.',
+    match: 'Bestellung, Wareneingang und Rechnung. Drücken gleicht sie ab, Pfeiltasten drehen sie.',
+    truck: 'Ein Lkw mit zwei Frachten. Drücken tauscht die Frachten, Pfeiltasten drehen ihn.',
+    envelope: 'Ein Briefumschlag. Drücken zum Öffnen, Pfeiltasten drehen ihn.',
   },
   projects: {
     more: 'Weitere Projekte', // TODO(review DE)

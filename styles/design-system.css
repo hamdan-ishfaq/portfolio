@@ -1,44 +1,72 @@
 /**
  * Portfolio design system: single source of truth for UI tokens and shared classes.
  *
- * Identity: grouped cards on a soft grey ground, the way a phone sets out its settings. Colour is
- * kept for meaning: green is right, chosen or a link; red is wrong. Only the top bar is
- * translucent, because content really does pass beneath it.
+ * Identity: glass on marker yellow. A wallpaper of very large squares stays fixed while frosted
+ * panels scroll over it, so the glass always has something to soften. Ink is for reading and for
+ * right answers; red means one thing, wrong.
  */
 
 /* ─── Palette ─── */
 
 :root {
-  --page: #000000;
-  --surface: #1c1c1e;
-  --row: #2c2c2e;
-  --ink: #f5f5f7;
-  --soft: #a8a8ae;
-  --link: #3ddc68;
-  --bar: #3ddc68;
-  --fault: #ff7b72;
-  --good: #30d158;
-  --wrong: #ff453a;
-  --thumb: #636366;
+  --page: #121212;
+  --surface: #262626;
+  --row: rgb(255 255 255 / 0.09);
+  --ink: #f6f4ef;
+  --soft: #c9c5bb;
+  --link: #ffd04a;
+  --bar: #ffd04a;
+  --fault: #ff9c82;
+  --marker: #ffc42e;
+  --on-marker: #1c1812;
+  --right: #f1eee6;
+  --wrong: #ff6a4d;
+  --thumb: rgb(255 255 255 / 0.22);
+  --glass: rgb(38 38 38 / 0.76);
+  --glass-edge: rgb(255 255 255 / 0.1);
+  --glass-shine: rgb(255 255 255 / 0.2);
+  --glass-shadow: rgb(0 0 0 / 0.5);
+  --wall-0: #121212;
+  --wall-1: #1f1f1f;
+  --wall-2: #3a2f12;
+  --wall-3: #191919;
+  --wall-4: #7d5b12;
+  --toy-paper: #ffffff;
+  --toy-line: #34322e;
+}
+
+html.dark {
+  --btn-on: #1c1812;
 }
 
 html:not(.dark) {
-  --page: #f5f5f7;
+  --page: #ffcb3d;
   --surface: #ffffff;
-  --row: #f2f2f5;
-  --ink: #1d1d1f;
-  --soft: #66666b;
-  --link: #1a7a37;
-  --bar: #1d1d1f;
-  --fault: #c9251b;
-  --good: #34b556;
-  --wrong: #ff3b30;
+  --row: rgb(35 28 16 / 0.055);
+  --ink: #1c1812;
+  --soft: #5a5243;
+  --link: #1c1812;
+  --bar: #1c1812;
+  --fault: #a81f13;
+  --marker: #ffc42e;
+  --right: #1c1812;
+  --wrong: #dc2f1f;
   --thumb: #ffffff;
+  --glass: rgb(255 255 255 / 0.8);
+  --glass-edge: rgb(255 255 255 / 0.6);
+  --glass-shine: #ffffff;
+  --glass-shadow: rgb(120 80 0 / 0.26);
+  --wall-0: #ffcb3d;
+  --wall-1: #ffd966;
+  --wall-2: #ffbd1f;
+  --wall-3: #ffd454;
+  --wall-4: #fff0c2;
 }
 
 /* ─── Semantic tokens ─── */
 
 :root {
+  --btn-on: #ffd04a;
   --ds-bg: var(--color-background);
   --ds-bg-elevated: var(--color-surface);
   --ds-section-band: color-mix(in srgb, var(--ink) 4%, transparent);
@@ -49,7 +77,7 @@ html:not(.dark) {
   --ds-border-focus: var(--color-primary);
 
   --ds-chip-bg: color-mix(in srgb, var(--color-on-surface) 8%, transparent);
-  --ds-input-bg: var(--row);
+  --ds-input-bg: color-mix(in srgb, var(--surface) 62%, transparent);
   --ds-input-bg-focus: var(--surface);
 
   --ds-nav-bg: var(--page);
@@ -81,7 +109,8 @@ html:not(.dark) {
 
   --ds-container-max: 112rem;
   --ds-gutter: clamp(1rem, 4.45vw, 5rem);
-  --ds-section-py: clamp(3rem, 5vw, 5rem);
+  --ds-section-py: clamp(4rem, 7vw, 7.5rem);
+  --ds-card-gap: clamp(1.5rem, 2.6vw, 2.75rem);
   --ds-nav-h: 4rem;
 }
 
@@ -340,7 +369,8 @@ html:not(.dark) {
  * A route change: the page cross-fades, and the figure of the project that was opened travels
  * between the two. The nav stays put.
  */
-.site-header {
+/* Named on the glass itself: on a parent, the name would cut the blur off from the page. */
+.top-bar {
   view-transition-name: site-header;
 }
 
@@ -427,7 +457,7 @@ html[data-sweep]::view-transition-new(root) {
 /* Roles, projects and case-study sections all sit on these three columns. */
 .entry {
   display: grid;
-  gap: 0.625rem 2.5rem;
+  gap: 0.75rem clamp(2.5rem, 4vw, 4.5rem);
 }
 
 @media (min-width: 1024px) {
@@ -436,15 +466,56 @@ html[data-sweep]::view-transition-new(root) {
   }
 }
 
+/* ─── Glass ─── */
+
+.wallpaper {
+  position: fixed;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100lvh;
+  background: var(--wall-0);
+  pointer-events: none;
+}
+
+.wall-1 {
+  fill: var(--wall-1);
+}
+
+.wall-2 {
+  fill: var(--wall-2);
+}
+
+.wall-3 {
+  fill: var(--wall-3);
+}
+
+.wall-4 {
+  fill: var(--wall-4);
+}
+
+/* A frosted pane: lit along its top edge, and lifted off the wallpaper. */
+.card,
+.facts,
+.top-bar {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+  box-shadow:
+    inset 0 1px 0 var(--glass-shine),
+    inset 0 0 0 1px var(--glass-edge),
+    0 18px 44px -18px var(--glass-shadow);
+}
+
 /* A rounded group. Its rows are divided by a hairline that starts at the text. */
 .card {
-  padding: clamp(1.125rem, 3vw, 3rem);
+  padding: clamp(1.375rem, 3.6vw, 4rem);
   border-radius: clamp(1.5rem, 2.2vw, 2.25rem);
-  background: var(--surface);
 }
 
 .card-rows > * {
-  padding-block: clamp(1.5rem, 2.2vw, 2.25rem);
+  padding-block: clamp(2rem, 3vw, 3.25rem);
 }
 
 .card-rows > * + * {
@@ -462,8 +533,7 @@ html[data-sweep]::view-transition-new(root) {
 /* Label on the left, value on the right. */
 .facts {
   padding: 0.25rem 1.25rem;
-  border-radius: 1.25rem;
-  background: var(--surface);
+  border-radius: 1.5rem;
 }
 
 .facts > div {
@@ -487,17 +557,81 @@ html[data-sweep]::view-transition-new(root) {
   text-align: right;
 }
 
-/* The top bar: frosted, with a hairline only where content passes under it. */
-.top-bar {
-  border-bottom: 1px solid var(--ds-border);
-  background: color-mix(in srgb, var(--page) 74%, transparent);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  backdrop-filter: saturate(180%) blur(20px);
+/* Side by side, where there is width for all four. */
+@media (min-width: 1200px) {
+  .facts-row {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+    gap: 2.5rem;
+    padding: 1.375rem clamp(1.75rem, 2.4vw, 2.5rem);
+  }
+
+  .facts-row > div {
+    display: block;
+    padding: 0;
+  }
+
+  .facts-row > div + div {
+    border: 0;
+  }
+
+  .facts-row dd {
+    text-align: left;
+  }
 }
 
-@media (prefers-reduced-transparency: reduce) {
+/* ─── 3D objects ─── */
+
+/* In the components layer, so a utility can hide one. */
+@layer components {
+  .toy {
+    display: block;
+    width: 100%;
+    border-radius: 1.5rem;
+    cursor: grab;
+    /* Sideways turns the object; up and down still scrolls the page. */
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .toy:active {
+    cursor: grabbing;
+  }
+
+  .toy > canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 300ms;
+  }
+
+  .toy[data-state='ready'] > canvas {
+    opacity: 1;
+  }
+
+  .toy[data-state='failed'] {
+    display: none;
+  }
+}
+
+/* The top bar floats as a capsule, clear of the edges. */
+.top-bar {
+  border-radius: 1.875rem;
+  padding-inline: 1.25rem 0.5rem;
+  background: color-mix(in srgb, var(--surface) 66%, transparent);
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .card,
+  .facts,
   .top-bar {
-    background: var(--page);
+    background: var(--surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
 
@@ -606,8 +740,8 @@ html[data-sweep]::view-transition-new(root) {
 }
 
 .pile-right {
-  fill: var(--good);
-  stroke: var(--good);
+  fill: var(--right);
+  stroke: var(--right);
 }
 
 .pile-wrong {
@@ -671,6 +805,72 @@ html[data-sweep]::view-transition-new(root) {
   visibility: visible;
 }
 
+/* DocFlow's result: one bar per status, all on one scale. */
+.match-bars {
+  display: grid;
+  gap: 0.875rem;
+  margin-top: 2rem;
+}
+
+.match-bars > div {
+  display: grid;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+}
+
+.match-bars dt {
+  font-weight: 600;
+}
+
+.match-bars dd {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4.5rem;
+  align-items: center;
+  gap: 1rem;
+}
+
+.match-bars b {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.match-track {
+  overflow: hidden;
+  height: 2.25rem;
+  border-radius: 0.625rem;
+  background: var(--row);
+}
+
+.match-bar {
+  display: block;
+  height: 100%;
+  border-radius: 0.625rem;
+  background: color-mix(in srgb, var(--ink) 30%, transparent);
+  /* Clipped, not scaled, so the end stays round at any length. */
+  clip-path: inset(0 calc(100% - var(--share)) 0 0 round 0.625rem);
+  transition: clip-path 520ms var(--ds-ease-move);
+}
+
+.match-clean {
+  background: var(--right);
+}
+
+.match-exception {
+  background: var(--wrong);
+}
+
+@media (min-width: 640px) {
+  .match-bars > div {
+    grid-template-columns: 12.5rem minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .match-bar {
+    transition: none;
+  }
+}
+
 /* HaulRank's loads: the board on top, the piles it is sorted into below. */
 .load-board {
   display: grid;
@@ -705,7 +905,7 @@ html[data-sweep]::view-transition-new(root) {
   place-items: center;
   border-radius: 24%;
   background: var(--ink);
-  color: var(--page);
+  color: var(--btn-on);
   font-size: 0.9375rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -718,8 +918,8 @@ html[data-sweep]::view-transition-new(root) {
 }
 
 .at-pair .load {
-  background: var(--link);
-  color: var(--surface);
+  background: var(--marker);
+  color: var(--on-marker);
 }
 
 @media (min-width: 1024px) {
@@ -811,14 +1011,15 @@ html[data-sweep]::view-transition-new(root) {
   color: var(--color-primary);
   font-size: 1.0625rem;
   font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
   text-underline-offset: 5px;
   transition: opacity 160ms;
 }
 
 @media (hover: hover) {
   .text-link:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 1.5px;
+    text-decoration-thickness: 3px;
   }
 }
 
@@ -1109,7 +1310,7 @@ body .search-dialog input.search-input:focus {
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--good) 40%, transparent);
+  background: color-mix(in srgb, var(--ink) 24%, transparent);
 }
 
 :focus-visible {
@@ -1229,7 +1430,7 @@ body .search-dialog input.search-input:focus {
 
 @media (prefers-contrast: more) {
   :root {
-    --soft: #efe6d3;
+    --soft: #f3ead7;
     --ds-border: color-mix(in srgb, var(--color-on-surface) 45%, transparent);
     --ds-border-strong: color-mix(in srgb, var(--color-on-surface) 70%, transparent);
   }
@@ -1246,7 +1447,7 @@ body .search-dialog input.search-input:focus {
   display: flex;
   flex-direction: column;
   color: var(--color-on-surface);
-  background: transparent;
+  background: var(--surface);
 }
 
 @media (min-width: 768px) {

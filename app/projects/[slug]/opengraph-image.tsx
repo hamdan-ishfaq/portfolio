@@ -36,8 +36,8 @@ export default async function Image({ params }: ImageProps) {
         flexDirection: 'column',
         justifyContent: 'space-between',
         padding: '72px 76px',
-        background: '#F5F5F7',
-        color: '#1D1D1F',
+        background: '#FFCB3D',
+        color: '#1C1812',
         fontFamily: 'system-ui, sans-serif',
       }}
     >
