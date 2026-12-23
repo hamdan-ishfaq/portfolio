@@ -127,9 +127,37 @@ export const de: Messages = {
     deleted: 'Ohne Abgleich geschlossen',
   },
   experience: {
-    openLab: 'Den SAP-Prozess in 3D durchlaufen', // TODO(review DE)
+    openLab: 'Den SAP-Prozess durchlaufen', // TODO(review DE)
     project: 'Mehr zur Absatzanalyse', // TODO(review DE)
     tools: 'Werkzeuge', // TODO(review DE)
+  },
+  // TODO(review DE)
+  sap: {
+    title: 'Einkauf und Verkauf in SAP',
+    steps: 'Schritte',
+    buy: 'Einkauf',
+    sell: 'Verkauf',
+    needs: 'Setzt voraus:',
+    and: 'und',
+    priceGroup: 'Preis auf der Rechnung',
+    agrees: 'Preis stimmt',
+    high: 'Preis zu hoch',
+    quantity: 'Menge',
+    price: 'Preis, PKR',
+    col: { po: 'Bestellt', gr: 'Ware', iv: 'Rechnung' },
+    cleared: 'Alle drei stimmen überein. Die Rechnung kann bezahlt werden.',
+    blocked:
+      'Die Rechnung verlangt 100 PKR mehr je Sack. Sie ist zur Zahlung gesperrt, bis das geklärt ist.',
+    waiting: 'Nicht bezahlt. Die Rechnung ist gesperrt, weil ihr Preis über der Bestellung liegt.',
+    transaction: 'SAP-Transaktion {code}. Beispieldaten.',
+    realTitle: 'In einem echten Unternehmen',
+    realNote:
+      'Aus 251.734 Bestellpositionen eines öffentlichen Protokolls, ausgewertet in DocFlow.',
+    realLink: 'Mehr zu DocFlow',
+    progress: '{n} von {total}',
+    back: 'Zurück',
+    next: 'Weiter',
+    done: 'Fertig',
   },
   certifications: {
     verify: 'Nachweis anzeigen',
