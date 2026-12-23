@@ -1,6 +1,8 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { DownloadSimpleIcon, ListIcon, XIcon } from '@phosphor-icons/react';
 import type { GlobalSettings } from '@/types';
@@ -14,20 +16,14 @@ type NavbarProps = {
   settings: GlobalSettings | null;
 };
 
-const SECTION_IDS = [
-  'home',
-  'experience',
-  'projects',
-  'skills',
-  'certifications',
-  'about',
-  'contact',
-];
+const SECTION_IDS = ['home', 'projects', 'experience', 'about', 'contact'];
 
 export function Navbar({ settings }: NavbarProps) {
   const { t } = useLocale();
+  const pathname = usePathname();
+  const onHome = pathname === '/';
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
+  const [activeSection, setActiveSection] = useState(onHome ? 'home' : 'about');
 
   useEffect(() => {
     const els = SECTION_IDS.map((id) => document.getElementById(id)).filter(
@@ -55,20 +51,20 @@ export function Navbar({ settings }: NavbarProps) {
     return () => document.removeEventListener('keydown', onKey);
   }, [mobileOpen]);
 
+  /** Sections scroll on the home page and navigate from anywhere else; About is its own page. */
+  const section = (id: string) => (onHome ? `#${id}` : `/#${id}`);
   const navLinks = [
-    { label: t('nav.experience'), id: 'experience' },
-    { label: t('nav.work'), id: 'projects' },
-    { label: t('nav.skills'), id: 'skills' },
-    { label: t('nav.certifications'), id: 'certifications' },
-    { label: t('nav.about'), id: 'about' },
-    { label: t('nav.contact'), id: 'contact' },
+    { label: t('nav.work'), id: 'projects', href: section('projects') },
+    { label: t('nav.experience'), id: 'experience', href: section('experience') },
+    { label: t('nav.about'), id: 'about', href: '/about' },
+    { label: t('nav.contact'), id: 'contact', href: '#contact' },
   ];
 
   const brandName = getDisplayName(settings?.display_name);
   const cvUrl = settings?.cv_file_url?.trim();
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 pt-[max(0.75rem,env(safe-area-inset-top))]">
+    <header className="site-header fixed inset-x-0 top-0 z-50 pt-[max(0.75rem,env(safe-area-inset-top))]">
       <span className="nav-fade" aria-hidden="true" />
       <span className="scroll-progress" aria-hidden="true" />
       <div className="page-container">
@@ -76,24 +72,24 @@ export function Navbar({ settings }: NavbarProps) {
           className="glass glass-bar flex h-14 items-center justify-between gap-3 rounded-full pr-2 pl-5"
           aria-label={t('a11y.mainNav')}
         >
-          <a
-            href="#home"
+          <Link
+            href={onHome ? '#home' : '/'}
             aria-label={brandName}
             className="min-w-0 truncate text-[0.9375rem] font-semibold tracking-[-0.01em] text-on-surface"
           >
-            <span className="sm:hidden">{brandName.split(/\s+/).slice(-2).join(' ')}</span>
-            <span className="hidden sm:inline">{brandName}</span>
-          </a>
+            <span className="xl:hidden">{brandName.split(/\s+/).slice(-2).join(' ')}</span>
+            <span className="hidden xl:inline">{brandName}</span>
+          </Link>
 
-          <ul className="hidden items-center text-sm xl:flex">
+          <ul className="hidden items-center text-sm md:flex">
             {navLinks.map((link) => {
               const isActive = activeSection === link.id;
               return (
                 <li key={link.id}>
-                  <a
-                    href={`#${link.id}`}
+                  <Link
+                    href={link.href}
                     aria-current={isActive ? 'true' : undefined}
-                    className={`relative block rounded-full px-3.5 py-2 font-medium transition-colors duration-200 ${
+                    className={`relative block rounded-full px-3.5 py-2 whitespace-nowrap font-medium transition-colors duration-200 ${
                       isActive ? 'text-on-surface' : 'text-on-surface-variant hover:text-on-surface'
                     }`}
                   >
@@ -106,7 +102,7 @@ export function Navbar({ settings }: NavbarProps) {
                       />
                     ) : null}
                     <span className="relative">{link.label}</span>
-                  </a>
+                  </Link>
                 </li>
               );
             })}
@@ -130,8 +126,8 @@ export function Navbar({ settings }: NavbarProps) {
                 className="btn-primary inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold"
               >
                 <DownloadSimpleIcon size={16} weight="bold" />
-                <span className="sm:hidden">{t('common.cv')}</span>
-                <span className="hidden sm:inline">{t('common.downloadCv')}</span>
+                <span className="xl:hidden">{t('common.cv')}</span>
+                <span className="hidden xl:inline">{t('common.downloadCv')}</span>
               </a>
             ) : null}
             <button
@@ -140,7 +136,7 @@ export function Navbar({ settings }: NavbarProps) {
               aria-label={mobileOpen ? t('common.closeMenu') : t('common.openMenu')}
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav"
-              className="flex size-10 items-center justify-center rounded-full text-on-surface hover:bg-[var(--ds-chip-bg)] xl:hidden"
+              className="flex size-10 items-center justify-center rounded-full text-on-surface hover:bg-[var(--ds-chip-bg)] md:hidden"
             >
               {mobileOpen ? <XIcon size={20} /> : <ListIcon size={20} />}
             </button>
@@ -150,14 +146,14 @@ export function Navbar({ settings }: NavbarProps) {
         {mobileOpen ? (
           <nav
             id="mobile-nav"
-            className="glass-solid mt-2 animate-slide-up rounded-2xl p-2 xl:hidden"
+            className="glass-solid mt-2 animate-slide-up rounded-2xl p-2 md:hidden"
             aria-label={t('a11y.mobileNav')}
           >
             <ul className="grid grid-cols-2 gap-1">
               {navLinks.map((link) => (
                 <li key={link.id}>
-                  <a
-                    href={`#${link.id}`}
+                  <Link
+                    href={link.href}
                     onClick={() => setMobileOpen(false)}
                     className={`flex min-h-12 items-center rounded-lg px-4 text-base font-medium ${
                       activeSection === link.id
@@ -166,7 +162,7 @@ export function Navbar({ settings }: NavbarProps) {
                     }`}
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

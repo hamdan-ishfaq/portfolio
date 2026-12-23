@@ -5,6 +5,7 @@ import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { readHash } from '@/lib/hash';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -15,7 +16,11 @@ gsap.registerPlugin(ScrollTrigger);
  */
 export function SmoothScroll() {
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const target = document.getElementById(readHash());
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      target?.scrollIntoView();
+      return;
+    }
 
     const root = document.documentElement;
     root.classList.remove('scroll-smooth');
@@ -34,7 +39,6 @@ export function SmoothScroll() {
 
     // Arriving from another page at /#section: finish the jump here, because the browser's own
     // smooth scroll to the hash is cut short when Lenis takes over.
-    const target = document.getElementById(window.location.hash.slice(1));
     if (target) lenis.scrollTo(target, { immediate: true, force: true });
 
     return () => {

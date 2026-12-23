@@ -9,6 +9,8 @@ type StudyVideoProps = {
   video: StudyVideoData;
   title: string;
   className?: string;
+  /** Fill the parent frame, cropping from the top, and leave the caption to the case study. */
+  fill?: boolean;
 };
 
 /**
@@ -16,7 +18,7 @@ type StudyVideoProps = {
  * viewport; it plays muted only while visible and pauses off-screen. Readers who
  * prefer reduced motion get the poster and a play button instead of autoplay.
  */
-export function StudyVideo({ video, title, className = '' }: StudyVideoProps) {
+export function StudyVideo({ video, title, className = '', fill = false }: StudyVideoProps) {
   const { t } = useLocale();
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -63,8 +65,10 @@ export function StudyVideo({ video, title, className = '' }: StudyVideoProps) {
   }
 
   return (
-    <figure className={`surface-inset group/video overflow-hidden ${className}`}>
-      <div className="relative aspect-[13/9] bg-surface-container">
+    <figure
+      className={`group/video overflow-hidden ${fill ? 'size-full' : 'surface-inset'} ${className}`}
+    >
+      <div className={`relative bg-surface-container ${fill ? 'size-full' : 'aspect-[13/9]'}`}>
         <video
           ref={ref}
           src={video.src}
@@ -76,10 +80,10 @@ export function StudyVideo({ video, title, className = '' }: StudyVideoProps) {
           aria-label={`${title}: ${video.caption}`}
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
-          onClick={toggle}
+          onClick={fill ? undefined : toggle}
           className="absolute inset-0 size-full cursor-pointer object-cover object-top"
         />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-end gap-2 bg-gradient-to-t from-black/45 to-transparent p-3 pt-12 opacity-100 transition-opacity duration-300 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/video:opacity-100 [@media(hover:hover)]:group-focus-within/video:opacity-100">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-center justify-end gap-2 bg-gradient-to-t from-black/45 to-transparent p-3 pt-12 opacity-100 transition-opacity duration-300 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/video:opacity-100 [@media(hover:hover)]:group-focus-within/video:opacity-100">
           <button
             type="button"
             onClick={toggle}
@@ -98,9 +102,11 @@ export function StudyVideo({ video, title, className = '' }: StudyVideoProps) {
           </button>
         </div>
       </div>
-      <figcaption className="type-label border-t border-[var(--ds-border)] px-5 py-3.5">
-        {video.caption}
-      </figcaption>
+      {fill ? null : (
+        <figcaption className="type-label border-t border-[var(--ds-border)] px-5 py-3.5">
+          {video.caption}
+        </figcaption>
+      )}
     </figure>
   );
 }
