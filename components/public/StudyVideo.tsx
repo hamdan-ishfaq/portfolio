@@ -63,8 +63,8 @@ export function StudyVideo({ video, title, className = '' }: StudyVideoProps) {
   }
 
   return (
-    <figure className={`instrument group/video overflow-hidden ${className}`}>
-      <div className="relative aspect-[13/9] bg-[var(--ds-panel)]">
+    <figure className={`surface-inset group/video overflow-hidden ${className}`}>
+      <div className="relative aspect-[13/9] bg-surface-container">
         <video
           ref={ref}
           src={video.src}
@@ -84,7 +84,7 @@ export function StudyVideo({ video, title, className = '' }: StudyVideoProps) {
             type="button"
             onClick={toggle}
             aria-label={playing ? t('video.pause') : t('video.play')}
-            className="pointer-events-auto flex size-9 items-center justify-center rounded-md bg-white/90 text-[oklch(0.21_0.025_255)] transition-transform duration-200 active:scale-95"
+            className="pointer-events-auto flex size-10 items-center justify-center rounded-full bg-white/90 text-[oklch(0.23_0.055_262)] transition-transform duration-200 active:scale-95"
           >
             {playing ? <PauseIcon size={16} weight="fill" /> : <PlayIcon size={16} weight="fill" />}
           </button>
@@ -92,13 +92,13 @@ export function StudyVideo({ video, title, className = '' }: StudyVideoProps) {
             type="button"
             onClick={fullscreen}
             aria-label={t('video.fullscreen')}
-            className="pointer-events-auto flex size-9 items-center justify-center rounded-md bg-white/90 text-[oklch(0.21_0.025_255)] transition-transform duration-200 active:scale-95"
+            className="pointer-events-auto flex size-10 items-center justify-center rounded-full bg-white/90 text-[oklch(0.23_0.055_262)] transition-transform duration-200 active:scale-95"
           >
             <ArrowsOutSimpleIcon size={16} weight="bold" />
           </button>
         </div>
       </div>
-      <figcaption className="type-label border-t border-[var(--ds-panel-rule)] px-5 py-3.5 text-[var(--ds-panel-ink-2)]">
+      <figcaption className="type-label border-t border-[var(--ds-border)] px-5 py-3.5">
         {video.caption}
       </figcaption>
     </figure>

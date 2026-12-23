@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from 'react';
 import {
-  AdditiveBlending,
   BufferAttribute,
   BufferGeometry,
   Color,
@@ -80,13 +79,19 @@ function buildCloud(count: number) {
   return { positions, sizes };
 }
 
-/** The field always sits on the cobalt hero band, so its colours do not follow the theme. */
+/**
+ * Shader colours are written straight to the canvas, so they are converted back to sRGB;
+ * the line material does that conversion itself and takes the plain colour.
+ */
 function readTheme() {
   const dark = document.documentElement.classList.contains('dark');
+  const ink = dark ? '#a9c4f5' : '#3a66c4';
+  const signal = dark ? '#7cc4ff' : '#1846d2';
   return {
-    ink: new Color('#e9edff'),
-    inkAlpha: dark ? 0.42 : 0.5,
-    signal: new Color('#d8ff3e'),
+    ink: new Color(ink).convertLinearToSRGB(),
+    inkAlpha: dark ? 0.5 : 0.42,
+    signal: new Color(signal).convertLinearToSRGB(),
+    wire: new Color(signal),
   };
 }
 
@@ -159,10 +164,9 @@ export default function RetrievalField({ interactive }: { interactive: boolean }
     const wireAttr = new BufferAttribute(wirePositions, 3);
     wireGeometry.setAttribute('position', wireAttr);
     const wireMaterial = new LineBasicMaterial({
-      color: theme.signal,
+      color: theme.wire,
       transparent: true,
-      opacity: 0.8,
-      blending: AdditiveBlending,
+      opacity: 0.7,
       depthWrite: false,
     });
     const wires = new LineSegments(wireGeometry, wireMaterial);
@@ -183,7 +187,7 @@ export default function RetrievalField({ interactive }: { interactive: boolean }
       material.uniforms.uInk.value = next.ink;
       material.uniforms.uSignal.value = next.signal;
       material.uniforms.uInkAlpha.value = next.inkAlpha;
-      wireMaterial.color = next.signal;
+      wireMaterial.color = next.wire;
       requestFrame();
     });
     onTheme.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });

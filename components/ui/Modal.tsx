@@ -87,9 +87,9 @@ export function Modal({ isOpen, onClose, title, children, id, size = 'md' }: Mod
   if (!isOpen || typeof document === 'undefined') return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-[100]">
+    <div className="fixed inset-0 z-[100]" data-lenis-prevent>
       <div
-        className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+        className="absolute inset-0 bg-[oklch(0.2_0.05_262/0.45)] backdrop-blur-sm"
         aria-hidden="true"
         onClick={handleBackdropClose}
       />
@@ -100,12 +100,10 @@ export function Modal({ isOpen, onClose, title, children, id, size = 'md' }: Mod
           role="dialog"
           aria-modal="true"
           aria-labelledby={`${id ?? 'modal'}-title`}
-          className={`pointer-events-auto flex flex-col ${SIZE_CLASS[size]} glass-card rounded-t-2xl sm:rounded-xl shadow-2xl`}
+          className={`pointer-events-auto flex flex-col ${SIZE_CLASS[size]} glass-solid overflow-hidden rounded-t-2xl sm:rounded-2xl animate-slide-up`}
           onClick={(e) => e.stopPropagation()}
         >
-          <div className="h-0.5 shrink-0 bg-gradient-to-r from-primary to-secondary" />
-
-          <div className="flex shrink-0 items-center justify-between px-4 sm:px-6 py-4 border-b border-white/5">
+          <div className="flex shrink-0 items-center justify-between px-4 sm:px-6 py-4 border-b border-[var(--ds-border)]">
             <h2
               id={`${id ?? 'modal'}-title`}
               className="text-base font-semibold text-on-surface pr-4"
@@ -116,7 +114,7 @@ export function Modal({ isOpen, onClose, title, children, id, size = 'md' }: Mod
               type="button"
               onClick={onClose}
               aria-label={t('a11y.closeDialog')}
-              className="shrink-0 text-on-surface-variant hover:text-on-surface transition-colors p-1 rounded-lg hover:bg-white/5"
+              className="shrink-0 text-on-surface-variant hover:text-on-surface transition-colors flex size-10 items-center justify-center rounded-full hover:bg-[var(--ds-chip-bg)]"
             >
               <svg
                 className="w-5 h-5"

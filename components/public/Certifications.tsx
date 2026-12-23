@@ -2,7 +2,6 @@
 
 import { ArrowUpRightIcon } from '@phosphor-icons/react';
 import { SectionHeader } from '@/components/public/SectionHeader';
-import { StaggerItem } from '@/components/ui/StaggerItem';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { pick, PROFILE, type CredentialItem } from '@/lib/content/profile';
 
@@ -47,7 +46,7 @@ function CredentialRow({ item }: { item: CredentialItem }) {
   );
 }
 
-/** Credentials in their tiers, each tier a short ledger under its own rule. */
+/** Credentials in their tiers, each tier a short ledger on the same pane. */
 export function Certifications() {
   const { locale } = useLocale();
   const credentials = PROFILE.credentials;
@@ -79,22 +78,23 @@ export function Certifications() {
         lead={pick(credentials.lead, locale)}
       />
 
-      <div className="space-y-14">
-        {groups.map((group, i) => (
-          <StaggerItem
-            key={group.label}
-            index={i}
-            className="grid grid-cols-1 gap-x-10 gap-y-4 lg:grid-cols-12"
-          >
-            <h3 className="type-label pt-4 lg:col-span-3">{group.label}</h3>
-            <ul className="divide-y divide-[var(--ds-border)] border-y border-[var(--ds-border)] lg:col-span-9">
+      <div
+        className="glass glass-lit divide-y divide-[var(--ds-border)] px-6 sm:px-10"
+        data-reveal="glass"
+      >
+        {groups.map((group) => (
+          <div key={group.label} className="grid grid-cols-1 gap-x-10 gap-y-2 py-7 lg:grid-cols-12">
+            <h3 className="type-card-title text-[1.125rem] lg:col-span-3 lg:pt-3.5">
+              {group.label}
+            </h3>
+            <ul className="divide-y divide-[var(--ds-border)] lg:col-span-9">
               {group.items.map((item) => (
                 <li key={item.id}>
                   <CredentialRow item={item} />
                 </li>
               ))}
             </ul>
-          </StaggerItem>
+          </div>
         ))}
       </div>
     </section>

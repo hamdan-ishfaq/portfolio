@@ -2,11 +2,12 @@
 
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { DownloadSimpleIcon, ListIcon, MoonIcon, SunIcon, XIcon } from '@phosphor-icons/react';
+import { DownloadSimpleIcon, ListIcon, XIcon } from '@phosphor-icons/react';
 import type { GlobalSettings } from '@/types';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { LanguageToggle } from '@/components/ui/LanguageToggle';
-import { persistTheme, type ThemePreference } from '@/lib/preferences';
+import { ThemeToggle } from '@/components/ui/ThemeToggle';
+import { SiteSearch } from '@/components/public/SiteSearch';
 import { getDisplayName } from '@/lib/content/profile';
 
 type NavbarProps = {
@@ -26,16 +27,7 @@ const SECTION_IDS = [
 export function Navbar({ settings }: NavbarProps) {
   const { t } = useLocale();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [isDark, setIsDark] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
-
-  useEffect(() => {
-    const syncTheme = () => setIsDark(document.documentElement.classList.contains('dark'));
-    syncTheme();
-    const observer = new MutationObserver(syncTheme);
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-    return () => observer.disconnect();
-  }, []);
 
   useEffect(() => {
     const els = SECTION_IDS.map((id) => document.getElementById(id)).filter(
@@ -63,13 +55,6 @@ export function Navbar({ settings }: NavbarProps) {
     return () => document.removeEventListener('keydown', onKey);
   }, [mobileOpen]);
 
-  function toggleTheme() {
-    const nextDark = !document.documentElement.classList.contains('dark');
-    const theme: ThemePreference = nextDark ? 'dark' : 'light';
-    persistTheme(theme);
-    setIsDark(nextDark);
-  }
-
   const navLinks = [
     { label: t('nav.experience'), id: 'experience' },
     { label: t('nav.work'), id: 'projects' },
@@ -83,131 +68,115 @@ export function Navbar({ settings }: NavbarProps) {
   const cvUrl = settings?.cv_file_url?.trim();
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-[var(--ds-border)] bg-[var(--ds-nav-bg)] backdrop-blur-md supports-[padding:max(0px)]:pt-[env(safe-area-inset-top)]">
+    <header className="fixed inset-x-0 top-0 z-50 pt-[max(0.75rem,env(safe-area-inset-top))]">
+      <span className="nav-fade" aria-hidden="true" />
       <span className="scroll-progress" aria-hidden="true" />
-      <nav
-        className="page-container flex h-16 items-center justify-between gap-4"
-        aria-label={t('a11y.mainNav')}
-      >
-        <a
-          href="#home"
-          className="group flex min-w-0 items-center gap-2.5 text-[0.9375rem] font-bold tracking-[-0.01em] text-on-surface [font-stretch:112%]"
-        >
-          <span
-            className="size-2 shrink-0 rounded-[1px] bg-primary transition-transform duration-300 ease-[var(--ds-ease-out)] group-hover:rotate-45"
-            aria-hidden="true"
-          />
-          <span className="truncate">{brandName}</span>
-        </a>
-
-        <ul className="hidden lg:flex items-center gap-0.5 text-sm">
-          {navLinks.map((link) => {
-            const isActive = activeSection === link.id;
-            return (
-              <li key={link.id} className="relative">
-                <a
-                  href={`#${link.id}`}
-                  aria-current={isActive ? 'true' : undefined}
-                  className={`relative block px-3 py-2 font-medium transition-colors duration-200 ${
-                    isActive ? 'text-on-surface' : 'text-on-surface-variant hover:text-on-surface'
-                  }`}
-                >
-                  {link.label}
-                  {isActive ? (
-                    <motion.span
-                      layoutId="nav-active"
-                      className="absolute inset-x-3 -bottom-px h-0.5 rounded-full bg-primary"
-                      transition={{ type: 'spring', stiffness: 420, damping: 36 }}
-                      aria-hidden="true"
-                    />
-                  ) : null}
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-
-        <div className="flex shrink-0 items-center gap-1.5">
-          <div className="hidden sm:block">
-            <LanguageToggle />
-          </div>
-
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={isDark ? t('common.switchToLight') : t('common.switchToDark')}
-            className="flex size-10 items-center justify-center rounded-md text-on-surface-variant transition-colors hover:bg-[var(--ds-chip-bg)] hover:text-on-surface"
-          >
-            {isDark ? <SunIcon size={18} /> : <MoonIcon size={18} />}
-          </button>
-
-          {cvUrl ? (
-            <a
-              href={cvUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              id="navbar-cv-download"
-              className="btn-primary hidden md:inline-flex h-9 items-center gap-2 rounded-md px-3.5 text-sm font-semibold"
-            >
-              <DownloadSimpleIcon size={16} weight="bold" />
-              {t('common.downloadCv')}
-            </a>
-          ) : null}
-
-          <button
-            type="button"
-            onClick={() => setMobileOpen((open) => !open)}
-            aria-label={mobileOpen ? t('common.closeMenu') : t('common.openMenu')}
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-nav"
-            className="lg:hidden flex size-10 items-center justify-center rounded-md text-on-surface hover:bg-[var(--ds-chip-bg)]"
-          >
-            {mobileOpen ? <XIcon size={20} /> : <ListIcon size={20} />}
-          </button>
-        </div>
-      </nav>
-
-      {mobileOpen ? (
+      <div className="page-container">
         <nav
-          id="mobile-nav"
-          className="lg:hidden border-t border-[var(--ds-border)] bg-background"
-          aria-label={t('a11y.mobileNav')}
+          className="glass glass-bar flex h-14 items-center justify-between gap-3 rounded-full pr-2 pl-5"
+          aria-label={t('a11y.mainNav')}
         >
-          <ul className="page-container flex flex-col py-3">
-            {navLinks.map((link) => (
-              <li key={link.id}>
-                <a
-                  href={`#${link.id}`}
-                  onClick={() => setMobileOpen(false)}
-                  className={`flex min-h-12 items-center text-base ${
-                    activeSection === link.id
-                      ? 'text-on-surface font-medium'
-                      : 'text-on-surface-variant'
-                  }`}
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
+          <a
+            href="#home"
+            aria-label={brandName}
+            className="min-w-0 truncate text-[0.9375rem] font-semibold tracking-[-0.01em] text-on-surface"
+          >
+            <span className="sm:hidden">{brandName.split(/\s+/).slice(-2).join(' ')}</span>
+            <span className="hidden sm:inline">{brandName}</span>
+          </a>
+
+          <ul className="hidden items-center text-sm xl:flex">
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.id;
+              return (
+                <li key={link.id}>
+                  <a
+                    href={`#${link.id}`}
+                    aria-current={isActive ? 'true' : undefined}
+                    className={`relative block rounded-full px-3.5 py-2 font-medium transition-colors duration-200 ${
+                      isActive ? 'text-on-surface' : 'text-on-surface-variant hover:text-on-surface'
+                    }`}
+                  >
+                    {isActive ? (
+                      <motion.span
+                        layoutId="nav-active"
+                        className="absolute inset-0 rounded-full bg-[var(--ds-accent-muted)]"
+                        transition={{ type: 'spring', stiffness: 420, damping: 36 }}
+                        aria-hidden="true"
+                      />
+                    ) : null}
+                    <span className="relative">{link.label}</span>
+                  </a>
+                </li>
+              );
+            })}
           </ul>
-          <div className="page-container flex items-center gap-3 border-t border-[var(--ds-border)] py-4">
-            <div className="sm:hidden">
+
+          <div className="flex shrink-0 items-center gap-0.5 sm:gap-1">
+            <SiteSearch settings={settings} />
+            <div className="hidden sm:block">
               <LanguageToggle />
+            </div>
+            <div className="hidden sm:block">
+              <ThemeToggle />
             </div>
             {cvUrl ? (
               <a
                 href={cvUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-primary inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-md px-4 text-sm font-medium"
+                id="navbar-cv-download"
+                aria-label={t('common.downloadCv')}
+                className="btn-primary inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold"
               >
                 <DownloadSimpleIcon size={16} weight="bold" />
-                {t('common.downloadCv')}
+                <span className="sm:hidden">{t('common.cv')}</span>
+                <span className="hidden sm:inline">{t('common.downloadCv')}</span>
               </a>
             ) : null}
+            <button
+              type="button"
+              onClick={() => setMobileOpen((open) => !open)}
+              aria-label={mobileOpen ? t('common.closeMenu') : t('common.openMenu')}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-nav"
+              className="flex size-10 items-center justify-center rounded-full text-on-surface hover:bg-[var(--ds-chip-bg)] xl:hidden"
+            >
+              {mobileOpen ? <XIcon size={20} /> : <ListIcon size={20} />}
+            </button>
           </div>
         </nav>
-      ) : null}
+
+        {mobileOpen ? (
+          <nav
+            id="mobile-nav"
+            className="glass-solid mt-2 animate-slide-up rounded-2xl p-2 xl:hidden"
+            aria-label={t('a11y.mobileNav')}
+          >
+            <ul className="grid grid-cols-2 gap-1">
+              {navLinks.map((link) => (
+                <li key={link.id}>
+                  <a
+                    href={`#${link.id}`}
+                    onClick={() => setMobileOpen(false)}
+                    className={`flex min-h-12 items-center rounded-lg px-4 text-base font-medium ${
+                      activeSection === link.id
+                        ? 'bg-[var(--ds-accent-muted)] text-on-surface'
+                        : 'text-on-surface-variant'
+                    }`}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-2 flex items-center justify-between border-t border-[var(--ds-border)] px-2 pt-2 sm:hidden">
+              <LanguageToggle />
+              <ThemeToggle />
+            </div>
+          </nav>
+        ) : null}
+      </div>
     </header>
   );
 }

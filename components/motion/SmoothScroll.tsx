@@ -24,13 +24,18 @@ export function SmoothScroll() {
       lerp: 0.1,
       wheelMultiplier: 0.95,
       autoRaf: false,
-      anchors: { offset: -64 },
+      anchors: { offset: 0 },
     });
     const tick = (time: number) => lenis.raf(time * 1000);
 
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
+
+    // Arriving from another page at /#section: finish the jump here, because the browser's own
+    // smooth scroll to the hash is cut short when Lenis takes over.
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target) lenis.scrollTo(target, { immediate: true, force: true });
 
     return () => {
       gsap.ticker.remove(tick);

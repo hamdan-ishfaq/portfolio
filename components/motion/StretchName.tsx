@@ -100,7 +100,7 @@ export function StretchName({ text, className = '' }: { text: string; className?
           className="inline-block"
           style={{ fontStretch: `${REST.stretch}%`, fontWeight: REST.weight }}
         >
-          {char === ' ' ? ' ' : char}
+          {char === ' ' ? '\u00a0' : char}
         </span>
       ))}
     </p>

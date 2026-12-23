@@ -20,11 +20,14 @@ export const designSystem = {
     page: 'page-container',
     section: 'section-block',
     divider: 'section-divider',
-    body: 'ds-body mesh-bg',
+    body: 'ds-body',
   },
 
   /** Reusable surface & interaction classes */
   surfaces: {
+    glass: 'glass',
+    glassLit: 'glass-lit',
+    solid: 'glass-solid',
     card: 'glass-card',
     panel: 'glass-panel',
     inset: 'surface-inset',

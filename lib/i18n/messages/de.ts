@@ -45,6 +45,20 @@ export const de: Messages = {
     certifications: 'Nachweise',
     contact: 'Kontakt',
   },
+  search: {
+    open: 'Website durchsuchen', // TODO(review DE)
+    label: 'Suchen',
+    placeholder: 'z. B. „Airflow“, „RAG“ oder „Power BI“', // TODO(review DE)
+    results: 'Suchergebnisse',
+    close: 'Schließen',
+    empty:
+      'Kein Treffer für „{query}“. Versuchen Sie eine Technologie, eine Firma oder ein Projekt.', // TODO(review DE)
+    group: { action: 'Aktion', section: 'Abschnitt', role: 'Station', project: 'Projekt' }, // TODO(review DE)
+  },
+  skills: {
+    hint: 'Wählen Sie eine Kompetenz, um zu sehen, wo ich sie eingesetzt habe.', // TODO(review DE)
+    usedIn: '{skill} kam zum Einsatz bei', // TODO(review DE)
+  },
   hero: {
     seeWork: 'Projekte ansehen',
     evidenceAria: 'Benchmark-Ergebnisse für JurisGuard V2', // TODO(review DE)
@@ -82,6 +96,8 @@ export const de: Messages = {
     title: 'Sie suchen Verstärkung für Data oder AI Engineering?', // TODO(review DE)
     lead: 'Schreiben Sie kurz zur Rolle, zum Team und zum Zeitplan. Ich antworte auf jede Nachricht, die kein Spam ist, meist innerhalb von 48 Stunden.', // TODO(review DE)
     direct: 'Oder direkt erreichen',
+    copyEmail: 'E-Mail-Adresse kopieren', // TODO(review DE)
+    emailCopied: 'E-Mail-Adresse kopiert', // TODO(review DE)
     name: 'Name',
     namePlaceholder: 'Ihr Name',
     email: 'E-Mail',
@@ -103,6 +119,7 @@ export const de: Messages = {
   },
   footer: {
     builtWith: 'Erstellt mit Next.js und Supabase.',
+    top: 'Nach oben', // TODO(review DE)
   },
   connect: {
     open: 'Schnellkontakt öffnen',
@@ -114,7 +131,11 @@ export const de: Messages = {
     cv: 'Lebenslauf herunterladen',
   },
   projectPage: {
-    back: 'Zur Startseite',
+    back: 'Alle Arbeiten', // TODO(review DE)
+    next: 'Nächste Fallstudie', // TODO(review DE)
+    results: 'Ergebnisse',
+    stack: 'Technologien',
+    getInTouch: 'Kontakt aufnehmen', // TODO(review DE)
     requestDemo: 'Live-Demo anfragen',
     liveDemo: 'Live-Demo',
     overview: 'Überblick',

@@ -14,7 +14,7 @@ export default function Error({ error, reset }: ErrorProps) {
   return (
     <main
       id="main-content"
-      className="min-h-screen mesh-bg flex flex-col items-center justify-center px-6 py-16 text-center"
+      className="min-h-screen flex flex-col items-center justify-center px-6 py-16 text-center"
     >
       <div className="glass-card rounded-2xl p-8 sm:p-10 max-w-md w-full space-y-6">
         <span className="material-symbols-outlined text-5xl text-error">error</span>
@@ -29,13 +29,13 @@ export default function Error({ error, reset }: ErrorProps) {
           <button
             type="button"
             onClick={() => reset()}
-            className="btn-primary px-6 py-2.5 rounded-lg font-semibold text-sm"
+            className="btn-primary px-6 py-2.5 rounded-full font-semibold text-sm"
           >
             {t('error.retry')}
           </button>
           <Link
             href="/"
-            className="btn-secondary px-6 py-2.5 rounded-lg font-semibold text-sm inline-flex items-center justify-center"
+            className="btn-secondary px-6 py-2.5 rounded-full font-semibold text-sm inline-flex items-center justify-center"
           >
             {t('error.home')}
           </Link>
