@@ -12,6 +12,8 @@ interface Toy {
   width: number;
   height: number;
   yaw: number;
+  /** The height the camera looks at; by default a little below the centre. */
+  middle?: number;
   /** Where `open` starts when it first appears, if not at rest. */
   from?: number;
   /** Spring stiffness; lower is slower. */
@@ -63,7 +65,7 @@ function buildLaptop(root: THREE.Group, paint: Paint): Toy {
       mesh,
       home: cell
         ? new THREE.Vector3((cell.column - 3) * 0.32, 0.24 + cell.row * 0.29, 0.08)
-        : new THREE.Vector3(1.62, -0.42, 1.92),
+        : new THREE.Vector3(1.62, -0.55, 1.92),
       loose: new THREE.Vector3(
         noise(i + 1) * 3.4 - 1.7,
         0.35 + noise(i + 40) * 1.7,
@@ -75,8 +77,9 @@ function buildLaptop(root: THREE.Group, paint: Paint): Toy {
     };
   });
   return {
-    width: 3.9,
-    height: 2.55,
+    width: 4.1,
+    height: 3.1,
+    middle: 0.78,
     yaw: -0.42,
     from: 1,
     tension: 16,
@@ -339,7 +342,7 @@ export function mountToy(canvas: HTMLCanvasElement, kind: ToyKind, still: boolea
   const draw = () => {
     const tan = Math.tan((camera.fov * Math.PI) / 360);
     const distance = Math.max(toy.height / 2 / tan, toy.width / 2 / (tan * camera.aspect)) + 0.9;
-    const middle = toy.height * 0.4;
+    const middle = toy.middle ?? toy.height * 0.4;
     camera.position.set(0, middle + Math.sin(pitch) * distance, Math.cos(pitch) * distance);
     camera.lookAt(0, middle, 0);
     root.rotation.y = yaw;
