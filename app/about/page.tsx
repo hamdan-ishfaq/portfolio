@@ -1,14 +1,11 @@
 import { ViewTransition } from 'react';
 import type { Metadata } from 'next';
-import { createServerSupabaseClient } from '@/lib/supabase/server';
+import { getPublicSettings } from '@/lib/content/public-data';
 import { AboutPage } from '@/components/public/AboutPage';
 import { ContactForm } from '@/components/public/ContactForm';
 import { Footer } from '@/components/public/Footer';
 import { Navbar } from '@/components/public/Navbar';
 import { PROFILE } from '@/lib/content/profile';
-import type { GlobalSettings } from '@/types';
-
-export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: 'About',
@@ -17,9 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default async function About() {
-  const supabase = await createServerSupabaseClient();
-  const { data } = await supabase.from('settings').select('*').single();
-  const settings = (data as GlobalSettings) ?? null;
+  const settings = await getPublicSettings();
 
   return (
     <>
