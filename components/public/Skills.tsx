@@ -34,7 +34,7 @@ export function Skills() {
     >
       <SectionHeader title={pick(capabilities.title, locale)} lead={t('skills.hint')} />
 
-      <ul className="divide-y divide-[var(--ds-border-strong)] border-y border-[var(--ds-border-strong)]">
+      <ul className="card card-rows">
         {capabilities.groups.map((group) => {
           const open = selected !== null && group.items.includes(selected) ? selected : null;
           const sources = open ? (evidence.get(open) ?? []) : [];
@@ -68,7 +68,7 @@ export function Skills() {
                           aria-expanded={isOpen}
                           aria-controls={`evidence-${group.id}`}
                           onClick={() => setSelected(isOpen ? null : skill)}
-                          className={`min-h-11 cursor-pointer rounded-lg first-letter:uppercase border px-4 py-1.5 text-left text-[0.9375rem] font-medium transition-colors duration-200 ${
+                          className={`min-h-11 cursor-pointer rounded-full first-letter:uppercase border px-4 py-1.5 text-left text-[0.9375rem] font-medium transition-colors duration-200 ${
                             isOpen
                               ? 'border-primary bg-primary text-on-primary'
                               : 'border-[var(--ds-border-strong)] bg-[var(--ds-input-bg)] text-on-surface hover:border-primary hover:text-primary'

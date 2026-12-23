@@ -44,7 +44,7 @@ export function Experience() {
         title={pick(PROFILE.experience.title, locale)}
         lead={pick(PROFILE.experience.lead, locale)}
       />
-      <ol className="space-y-12 sm:space-y-14">
+      <ol className="card card-rows">
         {PROFILE.experience.items.map((role) => (
           <li key={role.id} id={`role-${role.id}`} className="entry scroll-mt-28">
             <div>

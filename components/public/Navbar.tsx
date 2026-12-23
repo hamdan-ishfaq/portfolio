@@ -77,7 +77,7 @@ export function Navbar({ settings }: NavbarProps) {
   const cvUrl = settings?.cv_file_url?.trim();
 
   return (
-    <header className="site-header on-marker sticky top-0 z-50 pt-[env(safe-area-inset-top)]">
+    <header className="site-header top-bar sticky top-0 z-50 pt-[env(safe-area-inset-top)]">
       <div className="page-container">
         <nav
           className="flex h-16 items-center justify-between gap-3"
@@ -100,8 +100,8 @@ export function Navbar({ settings }: NavbarProps) {
                   <Link
                     href={link.href}
                     aria-current={isActive ? 'true' : undefined}
-                    className={`block px-3 py-2.5 font-semibold whitespace-nowrap decoration-2 underline-offset-[6px] hover:underline ${
-                      isActive ? 'underline' : ''
+                    className={`block rounded-full px-4 py-2 font-medium whitespace-nowrap transition-colors duration-200 hover:bg-[var(--ds-chip-bg)] ${
+                      isActive ? 'bg-[var(--ds-chip-bg)]' : ''
                     }`}
                   >
                     {link.label}

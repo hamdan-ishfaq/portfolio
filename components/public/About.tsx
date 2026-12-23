@@ -46,8 +46,8 @@ export function About() {
   const { about } = PROFILE;
 
   return (
-    <section className="bg-row scroll-mt-10" id="about">
-      <div className="page-container grid gap-x-16 gap-y-10 py-[var(--ds-section-py)] lg:grid-cols-2">
+    <section className="page-container scroll-mt-20" id="about">
+      <div className="card grid gap-x-16 gap-y-10 lg:grid-cols-2">
         <div>
           <h2 className="type-section">{pick(about.title, locale)}</h2>
           <p className="type-claim mt-6 max-w-[31em]">{pick(about.statement, locale)}</p>
