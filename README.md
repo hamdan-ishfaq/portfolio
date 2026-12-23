@@ -38,7 +38,7 @@ Five 3D objects can be handled, each about the text beside it: a laptop that sor
 
 ## Built with
 
-Next.js 16, React 19, TypeScript, Tailwind CSS 4, and three.js for the 3D objects and the SAP process walkthrough. Supabase stores the settings, messages and comments behind a small admin console. Hosted on Vercel.
+Next.js 16, React 19, TypeScript, Tailwind CSS 4, and three.js for the 3D objects. Supabase stores the settings, messages and comments behind a small admin console. Hosted on Vercel.
 
 ## Run it locally
 

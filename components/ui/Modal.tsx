@@ -14,8 +14,8 @@ type ModalProps = {
 };
 
 const SIZE_CLASS: Record<'md' | 'xl', string> = {
-  md: 'w-[min(100vw,32rem)] max-h-[90vh]',
-  xl: 'w-[min(100vw,76rem)] h-[92vh] sm:h-[88vh]',
+  md: 'w-[min(100vw,32rem)] max-h-[90dvh]',
+  xl: 'w-[min(100vw,76rem)] h-[94dvh] sm:h-[min(88dvh,52rem)]',
 };
 
 function getFocusable(dialog: HTMLElement): HTMLElement[] {

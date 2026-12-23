@@ -61,7 +61,7 @@ export function Hero({ settings }: { settings: GlobalSettings | null }) {
           </div>
           <figure className="-mt-4 lg:-mt-8">
             <Toy kind="laptop" className="h-64 sm:h-80 xl:h-[23rem]" />
-            <figcaption className="mx-auto w-fit rounded-full bg-[var(--glass)] px-4 py-1">
+            <figcaption className="mx-auto w-fit rounded-3xl bg-[var(--glass)] px-4 py-1 text-center text-balance">
               {t('toys.hint')}
             </figcaption>
           </figure>

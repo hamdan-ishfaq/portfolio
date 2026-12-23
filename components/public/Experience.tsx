@@ -8,8 +8,8 @@ import { useLocale } from '@/components/providers/LocaleProvider';
 import { readHash } from '@/lib/hash';
 import { pick, PROFILE } from '@/lib/content/profile';
 
-const P2PSimulator = dynamic(
-  () => import('@/components/public/P2PSimulator').then((m) => m.P2PSimulator),
+const SapWalkthrough = dynamic(
+  () => import('@/components/public/SapWalkthrough').then((m) => m.SapWalkthrough),
   { ssr: false }
 );
 
@@ -88,7 +88,7 @@ export function Experience() {
         ))}
       </ol>
 
-      {labOpen ? <P2PSimulator isOpen onClose={() => setLabOpen(false)} /> : null}
+      {labOpen ? <SapWalkthrough onClose={() => setLabOpen(false)} /> : null}
     </section>
   );
 }
