@@ -13,7 +13,7 @@ The personal site of Muhammad Hamdan Ishfaq, data and AI engineer. In English an
 
 ## The idea
 
-A recruiter should get the point in one screen and find proof in one click. The home page stays short: three projects, five roles, one paragraph. Everything else is behind them, in case studies that also state what didn't work.
+A recruiter should get the point in one screen and find proof in one click. The home page stays short: five roles, three projects, one paragraph. Everything else is behind them, in case studies that also state what didn't work.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/images/work-dark.png">

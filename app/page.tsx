@@ -19,8 +19,8 @@ export default async function Home() {
       <ViewTransition enter="page-in" exit="page-out" default="none">
         <main id="main-content" className="flex-1">
           <Hero settings={settings} />
-          <ProjectSections />
           <Experience />
+          <ProjectSections />
           <About />
           <ContactForm settings={settings} />
         </main>

@@ -46,8 +46,8 @@ function useFinePointer() {
 }
 
 /**
- * One axis: the embedding field fills the first screen, and the name, one sentence and the
- * way to the CV stand at its foot. Entrance motion is CSS-only, so the server render is
+ * One axis: the name at full width, one sentence and the way to the CV, with the embedding
+ * field running behind them. It ends early enough that the first roles are already in view. Entrance motion is CSS-only, so the server render is
  * already the final frame; on scroll the whole block recedes as the work arrives.
  */
 export function Hero({ settings }: { settings: GlobalSettings | null }) {
@@ -71,10 +71,10 @@ export function Hero({ settings }: { settings: GlobalSettings | null }) {
     <section
       id="home"
       data-stretch-area
-      className="relative isolate flex min-h-[min(100svh,64rem)] flex-col justify-end overflow-x-clip pt-[calc(var(--ds-nav-h)+38svh)] pb-10 sm:pb-14"
+      className="relative isolate overflow-x-clip pt-[calc(var(--ds-nav-h)+4rem)] pb-6 sm:pt-[calc(var(--ds-nav-h)+clamp(3.5rem,11svh,8rem))] sm:pb-10"
     >
       <div
-        className="field-mask hero-recede absolute inset-x-0 top-0 -z-10 h-[72%]"
+        className="field-mask hero-recede absolute inset-x-0 -top-[6%] -z-10 h-[118%] opacity-60 lg:left-[26%] lg:opacity-100"
         role="img"
         aria-label={t('field.aria')}
       >
@@ -90,7 +90,9 @@ export function Hero({ settings }: { settings: GlobalSettings | null }) {
           {pick(eyebrow, locale)}
         </p>
 
-        <StretchName text={displayName} className="type-name mt-5" />
+        <div className="name-fit mt-5">
+          <StretchName text={displayName} className="type-name" />
+        </div>
 
         <div
           className="hero-in mt-7 flex flex-col gap-8 sm:mt-9 lg:flex-row lg:items-end lg:justify-between"

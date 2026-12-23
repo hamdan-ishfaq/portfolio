@@ -123,8 +123,8 @@ export function SiteSearch({ settings }: { settings: GlobalSettings | null }) {
 
     const sections = (
       [
-        ['/#projects', 'nav.work'],
         ['/#experience', 'nav.experience'],
+        ['/#projects', 'nav.work'],
         ['/about', 'nav.about'],
         ['/about#skills', 'nav.skills'],
         ['/about#certifications', 'nav.certifications'],

@@ -16,7 +16,7 @@ type NavbarProps = {
   settings: GlobalSettings | null;
 };
 
-const SECTION_IDS = ['home', 'projects', 'experience', 'about', 'contact'];
+const SECTION_IDS = ['home', 'experience', 'projects', 'about', 'contact'];
 
 export function Navbar({ settings }: NavbarProps) {
   const { t } = useLocale();
@@ -54,8 +54,8 @@ export function Navbar({ settings }: NavbarProps) {
   /** Sections scroll on the home page and navigate from anywhere else; About is its own page. */
   const section = (id: string) => (onHome ? `#${id}` : `/#${id}`);
   const navLinks = [
-    { label: t('nav.work'), id: 'projects', href: section('projects') },
     { label: t('nav.experience'), id: 'experience', href: section('experience') },
+    { label: t('nav.work'), id: 'projects', href: section('projects') },
     { label: t('nav.about'), id: 'about', href: '/about' },
     { label: t('nav.contact'), id: 'contact', href: '#contact' },
   ];

@@ -75,7 +75,7 @@
   --ds-radius-xl: 1rem;
   --ds-radius-2xl: 1.5rem;
 
-  --ds-container-max: 90rem;
+  --ds-container-max: 112rem;
   --ds-gutter: clamp(1rem, 4.5vw, 5rem);
   --ds-section-py: clamp(4rem, 8vw, 7.5rem);
   --ds-nav-h: 5rem;
@@ -383,6 +383,10 @@ html:not(.dark) {
     color: var(--color-on-surface);
   }
 
+  .name-fit {
+    container-type: inline-size;
+  }
+
   .name-word {
     display: inline-block;
     white-space: nowrap;
@@ -394,7 +398,8 @@ html:not(.dark) {
 
   @media (min-width: 1024px) {
     .type-name {
-      font-size: min(6.9vw, 6.4rem);
+      /* Sized to its container, so the line ends at the margin on every screen. */
+      font-size: 7.5cqw;
       white-space: nowrap;
     }
   }
@@ -821,7 +826,7 @@ html[data-sweep]::view-transition-new(root) {
     .hero-recede {
       animation: hero-recede linear both;
       animation-timeline: scroll(root block);
-      animation-range: 12vh 85vh;
+      animation-range: 10vh 70vh;
     }
 
     .draw-in {
