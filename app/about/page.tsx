@@ -11,6 +11,29 @@ export const metadata: Metadata = {
   title: 'About',
   description: PROFILE.about.statement.en,
   alternates: { canonical: '/about' },
+  openGraph: {
+    title: 'About | Muhammad Hamdan Ishfaq',
+    description: PROFILE.about.statement.en,
+    url: '/about',
+    type: 'website',
+    locale: 'en_US',
+    alternateLocale: 'de_DE',
+    siteName: PROFILE.name,
+    images: [
+      {
+        url: '/opengraph-image',
+        width: 1200,
+        height: 630,
+        alt: 'Muhammad Hamdan Ishfaq, data and AI engineering',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'About | Muhammad Hamdan Ishfaq',
+    description: PROFILE.about.statement.en,
+    images: ['/opengraph-image'],
+  },
 };
 
 export default async function About() {

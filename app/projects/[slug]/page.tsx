@@ -99,7 +99,7 @@ function buildProjectJsonLd(project: Project, siteUrl: string) {
     ...(project.cover_image_url ? { image: project.cover_image_url } : {}),
     author: {
       '@type': 'Person',
-      name: 'Hamdan Ishfaq',
+      name: PROFILE.name,
       url: siteUrl,
     },
   };
@@ -125,7 +125,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
       <ProjectClientWrapper
         settings={settings}
