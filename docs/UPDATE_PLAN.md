@@ -131,8 +131,8 @@ export function getExperience(locale: Locale): /* TimelineEvent-shaped */ ...;
 Section: title `Experience` / `Erfahrung`; lead (new, neutral) EN "Internships across supply chain analytics, SAP operations and applied AI." / DE "Praktika in Supply-Chain-Analytik, SAP-Operations und angewandter KI." `TODO(review DE)`
 
 1. **AI Solutions Lab — AI Engineer** · Sept 2026 – present · location `null`
-   - EN: "AI-based Simulation System for Disaster Management: a simulation framework for training personnel to evacuate densely populated workplaces safely (3D simulation, digital twin, reinforcement learning, deep learning)."
-   - DE: "KI-basiertes Simulationssystem für Katastrophenmanagement: ein Simulationsframework, um Personal darin zu schulen, stark bevölkerte Arbeitsplätze sicher zu evakuieren (3D-Simulation, Digital Twin, Reinforcement Learning, Deep Learning)."
+   - EN: "Contract work on a digital twin. Details are confidential."
+   - DE: "Auftragsarbeit an einem digitalen Zwilling. Details sind vertraulich."
    - `// TODO(confirm): exact job title; keep description high level.`
 2. **MachVis — AI Infrastructure Intern** · Aug 2026 – Sep 2026 · location `null`
    - EN: "VRAM-aware task router and inference gateway across multiple GPU machines. Only Track 1 of the plan was built." `// TODO(confirm): Track 1 wording.`

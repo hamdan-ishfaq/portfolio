@@ -108,11 +108,11 @@ export const PROFILE = {
     /** The about page, after the statement. */
     paragraphs: {
       en: [
-        "I'm currently a part-time Data Engineer Intern at Victreat Health Tech, working on ETL pipelines, data cleaning and pipeline reliability. Before that I was an AI Engineer Intern at ASCEND Tower (agent workflows, reinforcement learning, digital twins), built a gateway at NUST that places machine learning jobs by free GPU memory, and worked on an edge-AI vehicle-inspection system on NVIDIA Jetson at NexPred.",
+        "I'm currently a part-time Data Engineer at Victreat Health Tech, working on ETL pipelines, data cleaning and pipeline reliability. Before that I was a contract AI Engineer at ASCEND Tower (agent workflows, reinforcement learning, digital twins), built a gateway at NUST that places machine learning jobs by free GPU memory, and worked on an edge-AI vehicle-inspection system on NVIDIA Jetson at NexPred.",
         "At Fauji Fertilizer Company I analysed ten years of urea and DAP sales to support demand planning. I'm available remotely, with flexible hours for US time zones.",
       ],
       de: [
-        'Derzeit bin ich Data Engineer Intern in Teilzeit bei Victreat Health Tech und arbeite an ETL-Pipelines, Datenbereinigung und Pipeline-Zuverlässigkeit. Davor war ich AI Engineer Intern bei ASCEND Tower (Agenten-Workflows, Reinforcement Learning, digitale Zwillinge), habe an der NUST ein Gateway gebaut, das Machine-Learning-Jobs nach freiem GPU-Speicher verteilt, und bei NexPred an einem Edge-AI-System zur Fahrzeuginspektion auf NVIDIA Jetson gearbeitet.', // TODO(review DE)
+        'Derzeit bin ich Data Engineer in Teilzeit bei Victreat Health Tech und arbeite an ETL-Pipelines, Datenbereinigung und Pipeline-Zuverlässigkeit. Davor war ich AI Engineer auf Vertragsbasis bei ASCEND Tower (Agenten-Workflows, Reinforcement Learning, digitale Zwillinge), habe an der NUST ein Gateway gebaut, das Machine-Learning-Jobs nach freiem GPU-Speicher verteilt, und bei NexPred an einem Edge-AI-System zur Fahrzeuginspektion auf NVIDIA Jetson gearbeitet.', // TODO(review DE)
         'Bei Fauji Fertilizer Company habe ich zehn Jahre Harnstoff- und DAP-Absatzdaten analysiert, um die Bedarfsplanung zu unterstützen. Ich bin remote verfügbar, mit flexiblen Zeiten für US-Zeitzonen.', // TODO(review DE)
       ],
     },
@@ -170,8 +170,8 @@ export const PROFILE = {
       {
         label: { en: 'Now', de: 'Aktuell' },
         value: {
-          en: 'Data Engineer Intern, Victreat Health Tech',
-          de: 'Data Engineer Intern, Victreat Health Tech',
+          en: 'Data Engineer, Victreat Health Tech',
+          de: 'Data Engineer, Victreat Health Tech',
         },
       },
       {
@@ -194,13 +194,13 @@ export const PROFILE = {
   experience: {
     title: { en: 'Experience', de: 'Erfahrung' },
     lead: {
-      en: 'Five internships since April 2026, alongside my degree.',
-      de: 'Fünf Praktika seit April 2026, neben dem Studium.', // TODO(review DE)
+      en: 'Five roles since April 2026, alongside my degree.',
+      de: 'Fünf Stationen seit April 2026, neben dem Studium.', // TODO(review DE)
     },
     items: [
       {
         id: 'victreat',
-        title: { en: 'Data Engineer Intern (part-time)', de: 'Data Engineer Intern (Teilzeit)' }, // TODO(review DE)
+        title: { en: 'Data Engineer (part-time)', de: 'Data Engineer (Teilzeit)' }, // TODO(review DE)
         organization: 'Victreat Health Tech',
         location: { en: 'Islamabad, Pakistan', de: 'Islamabad, Pakistan' },
         dateRange: { en: 'Dec 2026 to now', de: 'Seit Dez. 2026' },
@@ -217,7 +217,7 @@ export const PROFILE = {
       },
       {
         id: 'ascend-tower',
-        title: { en: 'AI Engineer Intern', de: 'AI Engineer Intern' },
+        title: { en: 'AI Engineer (contract)', de: 'AI Engineer (Vertrag)' },
         organization: 'ASCEND Tower',
         location: { en: 'Islamabad, Pakistan', de: 'Islamabad, Pakistan' },
         dateRange: { en: 'Sep to Dec 2026', de: 'Sep. bis Dez. 2026' },
