@@ -108,18 +108,18 @@ export const PROFILE = {
     /** The about page, after the statement. */
     paragraphs: {
       en: [
-        "I'm currently a part-time Data Engineer Intern at Victreat Health Tech, working on ETL pipelines, data cleaning and pipeline reliability. Before that I was on the founding engineering team at ASCEND Tower (agent workflows, reinforcement learning, digital twins), built a gateway at NUST that places machine learning jobs by free GPU memory, and worked on an edge-AI vehicle-inspection system on NVIDIA Jetson at NexPred.",
+        "I'm currently a part-time Data Engineer Intern at Victreat Health Tech, working on ETL pipelines, data cleaning and pipeline reliability. Before that I was an AI Engineer Intern at ASCEND Tower (agent workflows, reinforcement learning, digital twins), built a gateway at NUST that places machine learning jobs by free GPU memory, and worked on an edge-AI vehicle-inspection system on NVIDIA Jetson at NexPred.",
         "At Fauji Fertilizer Company I analysed ten years of urea and DAP sales to support demand planning. I'm available remotely, with flexible hours for US time zones.",
       ],
       de: [
-        'Derzeit bin ich Data Engineer Intern in Teilzeit bei Victreat Health Tech und arbeite an ETL-Pipelines, Datenbereinigung und Pipeline-Zuverlässigkeit. Davor war ich im Gründungs-Engineering-Team bei ASCEND Tower (Agenten-Workflows, Reinforcement Learning, digitale Zwillinge), habe an der NUST ein Gateway gebaut, das Machine-Learning-Jobs nach freiem GPU-Speicher verteilt, und bei NexPred an einem Edge-AI-System zur Fahrzeuginspektion auf NVIDIA Jetson gearbeitet.', // TODO(review DE)
+        'Derzeit bin ich Data Engineer Intern in Teilzeit bei Victreat Health Tech und arbeite an ETL-Pipelines, Datenbereinigung und Pipeline-Zuverlässigkeit. Davor war ich AI Engineer Intern bei ASCEND Tower (Agenten-Workflows, Reinforcement Learning, digitale Zwillinge), habe an der NUST ein Gateway gebaut, das Machine-Learning-Jobs nach freiem GPU-Speicher verteilt, und bei NexPred an einem Edge-AI-System zur Fahrzeuginspektion auf NVIDIA Jetson gearbeitet.', // TODO(review DE)
         'Bei Fauji Fertilizer Company habe ich zehn Jahre Harnstoff- und DAP-Absatzdaten analysiert, um die Bedarfsplanung zu unterstützen. Ich bin remote verfügbar, mit flexiblen Zeiten für US-Zeitzonen.', // TODO(review DE)
       ],
     },
     /** The home page paragraph, and the opening of the about page. */
     statement: {
-      en: 'I study data science at NUST in Islamabad and graduate in June 2027. My own projects include a legal research assistant that runs on one laptop GPU, and I publish its failed runs too.',
-      de: 'Ich studiere Data Science an der NUST in Islamabad und schließe im Juni 2027 ab. Zu meinen eigenen Projekten gehört ein Rechtsrecherche-Assistent, der auf einer Laptop-GPU läuft. Auch seine gescheiterten Läufe veröffentliche ich.', // TODO(review DE)
+      en: 'I study data science at NUST in Islamabad and graduate in May 2027. My own projects include a legal research assistant that runs on one laptop GPU, and I publish its failed runs too.',
+      de: 'Ich studiere Data Science an der NUST in Islamabad und schließe im Mai 2027 ab. Zu meinen eigenen Projekten gehört ein Rechtsrecherche-Assistent, der auf einer Laptop-GPU läuft. Auch seine gescheiterten Läufe veröffentliche ich.', // TODO(review DE)
     },
     /** Tools by area, each beside the work that used them. */
     core: [
@@ -176,7 +176,7 @@ export const PROFILE = {
       },
       {
         label: { en: 'Degree', de: 'Studium' },
-        value: { en: 'BS Data Science, NUST, June 2027', de: 'BS Data Science, NUST, Juni 2027' },
+        value: { en: 'BS Data Science, NUST, May 2027', de: 'BS Data Science, NUST, Mai 2027' },
       },
       {
         label: { en: 'Based in', de: 'Standort' },
@@ -226,8 +226,8 @@ export const PROFILE = {
         isPresent: false,
         type: 'corporate',
         summary: {
-          en: 'Built agent workflows as part of the founding engineering team on a proprietary AI engineering platform.',
-          de: 'Agenten-Workflows gebaut, im Gründungsteam der Entwicklung einer proprietären KI-Engineering-Plattform.', // TODO(review DE)
+          en: 'Built agent workflows for a proprietary AI engineering platform.',
+          de: 'Agenten-Workflows für eine proprietäre KI-Engineering-Plattform gebaut.', // TODO(review DE)
         },
         bullets: {
           en: [
@@ -263,11 +263,11 @@ export const PROFILE = {
         bullets: {
           en: [
             'Designed the router and an asynchronous FastAPI gateway that place jobs by the GPU memory free at that moment, with no fixed assignment.',
-            'Owned the architecture, backend and deployment.',
+            'Built it for three shared GPU PCs in the lab.',
           ],
           de: [
             'Router und asynchrones FastAPI-Gateway entworfen, die Jobs nach dem gerade freien GPU-Speicher verteilen, ohne feste Zuordnung.',
-            'Architektur, Backend und Deployment verantwortet.',
+            'Gebaut für drei gemeinsam genutzte GPU-PCs im Labor.',
           ],
         },
         tools: ['FastAPI', 'Redis', 'PostgreSQL', 'Celery', 'Apache Airflow'],
@@ -291,11 +291,11 @@ export const PROFILE = {
         },
         bullets: {
           en: [
-            'Built the market dashboard, and a small model that forecasts which regions and periods will peak.',
+            'Built the market dashboard, and ran a small experiment in forecasting which regions and periods will peak.',
             'Diagnosed delivery blocks and checked master data in a live SAP S/4HANA system, and compiled a 14-document knowledge base for onboarding.',
           ],
           de: [
-            'Das Markt-Dashboard gebaut, dazu ein kleines Modell, das vorhersagt, welche Regionen und Zeiträume Spitzen erreichen.',
+            'Das Markt-Dashboard gebaut, dazu ein kleines Experiment zur Vorhersage, welche Regionen und Zeiträume Spitzen erreichen.',
             'In einem produktiven SAP-S/4HANA-System Liefersperren untersucht und Stammdaten geprüft sowie eine Wissensbasis aus 14 Dokumenten für die Einarbeitung zusammengestellt.',
           ],
         },
@@ -702,8 +702,8 @@ export const PROFILE = {
           de: 'Praktikumsarbeit bei FFC. Die Unternehmensdaten sind vertraulich, deshalb stehen hier keine Zahlen.', // TODO(review DE)
         },
         full: {
-          en: '## The question\n\nWhen and where does demand for urea and DAP peak, so that regional warehouses hold the right stock?\n\n## The method\n\nI looked at ten years of company sales by period, region and company. First came the seasonality of each fertilizer and how market shares moved. Then I built a small model that forecasts which regions and periods will peak.\n\n## What I delivered\n\nRecommendations for stocking the regional warehouses, and a market dashboard. I prototyped it in Plotly Dash and delivered it in Power BI.',
-          de: '## Die Frage\n\nWann und wo erreicht die Nachfrage nach Harnstoff und DAP ihre Spitzen, damit regionale Lager richtig bestückt sind?\n\n## Die Methode\n\nIch habe zehn Jahre Unternehmensabsatz nach Zeitraum, Region und Gesellschaft untersucht: zuerst die Saisonalität jedes Düngemittels und die Bewegung der Marktanteile. Danach habe ich ein kleines Modell gebaut, das vorhersagt, welche Regionen und Zeiträume Spitzen erreichen.\n\n## Was ich geliefert habe\n\nEmpfehlungen für die Bestückung der regionalen Lager und ein Markt-Dashboard, als Prototyp in Plotly Dash und als fertige Version in Power BI.', // TODO(review DE)
+          en: '## The question\n\nWhen and where does demand for urea and DAP peak, so that regional warehouses hold the right stock?\n\n## The method\n\nI looked at ten years of company sales by period, region and company. First came the seasonality of each fertilizer and how market shares moved. Then I ran a small experiment in forecasting which regions and periods will peak.\n\n## What I delivered\n\nRecommendations for stocking the regional warehouses, and a market dashboard. I prototyped it in Plotly Dash and delivered it in Power BI.',
+          de: '## Die Frage\n\nWann und wo erreicht die Nachfrage nach Harnstoff und DAP ihre Spitzen, damit regionale Lager richtig bestückt sind?\n\n## Die Methode\n\nIch habe zehn Jahre Unternehmensabsatz nach Zeitraum, Region und Gesellschaft untersucht: zuerst die Saisonalität jedes Düngemittels und die Bewegung der Marktanteile. Danach habe ich in einem kleinen Experiment versucht vorherzusagen, welche Regionen und Zeiträume Spitzen erreichen.\n\n## Was ich geliefert habe\n\nEmpfehlungen für die Bestückung der regionalen Lager und ein Markt-Dashboard, als Prototyp in Plotly Dash und als fertige Version in Power BI.', // TODO(review DE)
         },
         tech: [tech('Python', 'language'), tech('Plotly Dash', 'tool'), tech('Power BI', 'tool')],
         githubRepo: null,
