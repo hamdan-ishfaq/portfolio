@@ -9,6 +9,7 @@ import { useLocale } from '@/components/providers/LocaleProvider';
 import { LanguageToggle } from '@/components/ui/LanguageToggle';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { SiteSearch } from '@/components/public/SiteSearch';
+import { useGlide } from '@/lib/hooks/use-glide';
 import { getDisplayName } from '@/lib/content/profile';
 
 type NavbarProps = {
@@ -26,6 +27,8 @@ export function Navbar({ settings }: NavbarProps) {
   const [activeSection, setActiveSection] = useState(
     onHome ? 'home' : pathname === '/about' ? 'about' : 'projects'
   );
+
+  const pill = useGlide<HTMLUListElement>('[aria-current]');
 
   useEffect(() => {
     const els = SECTION_IDS.map((id) => document.getElementById(id)).filter(
@@ -93,7 +96,7 @@ export function Navbar({ settings }: NavbarProps) {
               <span className="hidden xl:inline">{brandName}</span>
             </Link>
 
-            <ul className="hidden items-center gap-1 md:flex">
+            <ul ref={pill} className="glide hidden items-center gap-1 md:flex">
               {navLinks.map((link) => {
                 const isActive = activeSection === link.id;
                 return (
@@ -102,7 +105,7 @@ export function Navbar({ settings }: NavbarProps) {
                       href={link.href}
                       aria-current={isActive ? 'true' : undefined}
                       className={`block rounded-full px-4 py-2 font-medium whitespace-nowrap transition-colors duration-200 hover:bg-[var(--ds-chip-bg)] ${
-                        isActive ? 'bg-[var(--ds-chip-bg)]' : ''
+                        isActive ? 'glide-rest bg-[var(--ds-chip-bg)]' : ''
                       }`}
                     >
                       {link.label}
@@ -141,7 +144,7 @@ export function Navbar({ settings }: NavbarProps) {
                 aria-label={mobileOpen ? t('common.closeMenu') : t('common.openMenu')}
                 aria-expanded={mobileOpen}
                 aria-controls="mobile-nav"
-                className="flex size-11 items-center justify-center rounded-lg text-on-surface hover:bg-[var(--ds-chip-bg)] md:hidden"
+                className="press flex size-11 items-center justify-center rounded-lg text-on-surface hover:bg-[var(--ds-chip-bg)] md:hidden"
               >
                 {mobileOpen ? <XIcon size={20} /> : <ListIcon size={20} />}
               </button>
@@ -151,7 +154,7 @@ export function Navbar({ settings }: NavbarProps) {
           {mobileOpen ? (
             <nav
               id="mobile-nav"
-              className="border-t border-[var(--ds-border)] py-2 md:hidden"
+              className="menu-grow border-t border-[var(--ds-border)] py-2 md:hidden"
               aria-label={t('a11y.mobileNav')}
             >
               <ul className="grid grid-cols-2 gap-1">

@@ -1989,3 +1989,187 @@ body .search-dialog input.search-input:focus {
   width: 100%;
   padding: 0.75rem 1rem 0.75rem 2.5rem;
 }
+
+/* ─── Feedback and movement ─── */
+
+/* One pill that travels to the chosen item. Until it is placed, the item paints its own. */
+@property --pill-l {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --pill-r {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+.glide {
+  position: relative;
+  isolation: isolate;
+}
+
+.glide::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--ds-chip-bg);
+  clip-path: inset(0 var(--pill-r) 0 var(--pill-l) round var(--pill-round, 999px));
+  opacity: 0;
+  content: '';
+  pointer-events: none;
+}
+
+/* The toggle's pill sits inside its 2px padding. */
+.glide[class*='--pill-round']::before {
+  inset-block: 0.125rem;
+}
+
+.glide[data-on]::before {
+  opacity: 1;
+}
+
+/* Two classes, so this wins over the item's own background utility. */
+.glide[data-ready] .glide-rest:not(:hover) {
+  background-color: transparent;
+}
+
+.press {
+  transition:
+    transform 140ms var(--ds-ease-out),
+    background-color 160ms;
+}
+
+.icon-swap,
+.send-labels {
+  display: grid;
+  place-items: center;
+}
+
+.icon-swap > *,
+.send-labels > * {
+  grid-area: 1 / 1;
+}
+
+.icon-swap > [data-on='false'],
+.send-labels > [data-on='false'] {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.send-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.send-button[aria-disabled] {
+  cursor: progress;
+}
+
+.send-labels {
+  position: relative;
+}
+
+.send-fill {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--btn-on, var(--page)) 26%, transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+.study-thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 14rem;
+  margin-top: 0.75rem;
+  overflow: hidden;
+  border-radius: var(--ds-radius-lg);
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--ds-border);
+}
+
+.study-thumb > div {
+  position: relative;
+  aspect-ratio: 16 / 10;
+}
+
+.study-thumb img {
+  object-fit: cover;
+  object-position: left top;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .glide[data-ready] {
+    transition:
+      --pill-l 260ms var(--ds-ease-move),
+      --pill-r 260ms var(--ds-ease-move);
+  }
+
+  .glide[data-dir='right'] {
+    transition-delay: 70ms, 0ms;
+  }
+
+  .glide[data-dir='left'] {
+    transition-delay: 0ms, 70ms;
+  }
+
+  .press:active {
+    transform: scale(0.94);
+  }
+
+  .menu-grow {
+    transform-origin: top right;
+    animation: grow-in 180ms var(--ds-ease-out);
+  }
+
+  .search-dialog[data-grow][open] {
+    animation: grow-in 200ms var(--ds-ease-out);
+  }
+
+  .icon-swap > *,
+  .send-labels > * {
+    transition:
+      opacity 180ms,
+      filter 180ms,
+      transform 180ms var(--ds-ease-out),
+      visibility 180ms;
+  }
+
+  .icon-swap > [data-on='false'],
+  .send-labels > [data-on='false'] {
+    filter: blur(2px);
+    transform: scale(0.8);
+  }
+
+  /* The wait has no known length, so the fill slows as it goes and only finishes on success. */
+  .send-button[data-phase='sending'] .send-fill {
+    transform: scaleX(0.9);
+    transition: transform 5s cubic-bezier(0.1, 0.7, 0.2, 1);
+  }
+
+  .send-button[data-phase='sent'] .send-fill {
+    transform: scaleX(1);
+    transition: transform 200ms var(--ds-ease-out);
+  }
+
+  .study-thumb img {
+    transition: transform 240ms var(--ds-ease-out);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .entry:hover .study-thumb img {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes grow-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
