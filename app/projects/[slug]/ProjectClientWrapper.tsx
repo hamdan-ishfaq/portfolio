@@ -132,7 +132,7 @@ export function ProjectClientWrapper({
 
           {study?.cover ? (
             <div className="page-container mt-10 sm:mt-12">
-              <StudyShot cover={study.cover} />
+              <StudyShot slug={study.slug} cover={study.cover} />
             </div>
           ) : null}
 

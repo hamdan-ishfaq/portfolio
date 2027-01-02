@@ -24,7 +24,7 @@ const FIELD = 'w-full px-4 py-3 text-base text-on-surface aria-[invalid=true]:bo
 
 export function ContactForm({ settings }: { settings: GlobalSettings | null }) {
   const { t } = useLocale();
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [phase, setPhase] = useState<'idle' | 'sending' | 'sent'>('idle');
   const [copied, setCopied] = useState(false);
   const [outcome, setOutcome] = useState<{ ok: boolean; text: string } | null>(null);
   const toast = useToast();
@@ -49,8 +49,10 @@ export function ContactForm({ settings }: { settings: GlobalSettings | null }) {
   });
 
   const onSubmit = async (data: ContactFormValues) => {
-    setIsSubmitting(true);
+    if (phase === 'sending') return;
+    setPhase('sending');
     setOutcome(null);
+    let sent = false;
     const failed = { ok: false, text: t('contact.failed', { email: settings?.email ?? '' }) };
     try {
       const res = await submitContactForm(data);
@@ -65,6 +67,7 @@ export function ContactForm({ settings }: { settings: GlobalSettings | null }) {
         } catch (emailErr) {
           console.warn('[contact] Email notification failed:', emailErr);
         }
+        sent = true;
         setOutcome({ ok: true, text: t('contact.success') });
         reset();
       } else if (res.error === 'rate_limited') {
@@ -75,7 +78,8 @@ export function ContactForm({ settings }: { settings: GlobalSettings | null }) {
     } catch {
       setOutcome(failed);
     } finally {
-      setIsSubmitting(false);
+      setPhase(sent ? 'sent' : 'idle');
+      if (sent) setTimeout(() => setPhase('idle'), 2000);
     }
   };
 
@@ -114,9 +118,12 @@ export function ContactForm({ settings }: { settings: GlobalSettings | null }) {
                 type="button"
                 onClick={copyEmail}
                 aria-label={copied ? t('contact.emailCopied') : t('contact.copyEmail')}
-                className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-lg hover:bg-[var(--ds-chip-bg)]"
+                className="press inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-lg hover:bg-[var(--ds-chip-bg)]"
               >
-                {copied ? <CheckIcon size={20} weight="bold" /> : <CopyIcon size={20} />}
+                <span className="icon-swap" aria-hidden="true">
+                  <CopyIcon size={20} data-on={!copied} />
+                  <CheckIcon size={20} weight="bold" data-on={copied} />
+                </span>
               </button>
             </div>
           ) : null}
@@ -218,10 +225,20 @@ export function ContactForm({ settings }: { settings: GlobalSettings | null }) {
             type="submit"
             variant="primary"
             size="lg"
-            disabled={isSubmitting}
-            className="w-full sm:w-auto"
+            busy={phase === 'sending'}
+            phase={phase}
+            className="send-button w-full sm:w-auto"
           >
-            {isSubmitting ? t('common.sending') : t('contact.send')}
+            <span className="send-fill" aria-hidden="true" />
+            {/* The labels share one cell, so the button keeps its width. */}
+            <span className="send-labels">
+              <span data-on={phase === 'idle'}>{t('contact.send')}</span>
+              <span data-on={phase === 'sending'}>{t('common.sending')}</span>
+              <span data-on={phase === 'sent'}>
+                <CheckIcon size={22} weight="bold" aria-hidden="true" />
+                <span className="sr-only">{t('contact.send')}</span>
+              </span>
+            </span>
           </Button>
           <p role="status" className="min-h-[1.5em] font-semibold text-pretty">
             {outcome?.text}

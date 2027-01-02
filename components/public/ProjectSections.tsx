@@ -1,5 +1,8 @@
 'use client';
 
+import Image from 'next/image';
+import Link from 'next/link';
+import { ViewTransition } from 'react';
 import { ProjectLink } from '@/components/public/ProjectLink';
 import { StudyFigure } from '@/components/public/StudyFigure';
 import { Toy } from '@/components/ui/Toy';
@@ -42,6 +45,23 @@ function StudyLinks({ study, full = false }: { study: ResolvedCaseStudy; full?: 
         </li>
       ))}
     </ul>
+  );
+}
+
+/**
+ * A small picture of the project. Opening the case study carries it to the large one there.
+ * The link repeats "Read the case study", so keyboards and screen readers skip it.
+ */
+function StudyThumb({ slug, cover }: { slug: string; cover: ResolvedCaseStudy['cover'] }) {
+  if (!cover) return null;
+  return (
+    <Link href={`/projects/${slug}`} tabIndex={-1} aria-hidden="true" className="study-thumb">
+      <ViewTransition name={`study-shot-${slug}`} share="morph" default="none">
+        <div>
+          <Image src={cover.src} alt="" fill sizes="(min-width: 1024px) 15rem, 14rem" />
+        </div>
+      </ViewTransition>
+    </Link>
   );
 }
 
@@ -90,7 +110,10 @@ export function ProjectSections() {
         <ul className="card card-rows mt-8">
           {rest.map((study) => (
             <li key={study.id} id={`project-${study.slug}`} className="entry scroll-mt-28">
-              <h4 className="type-row">{study.title}</h4>
+              <div>
+                <h4 className="type-row">{study.title}</h4>
+                <StudyThumb slug={study.slug} cover={study.cover} />
+              </div>
               <p className="text-[1.1875rem] leading-[1.4] text-pretty">{study.line}</p>
               <div className="lg:-mt-2">
                 <StudyLinks study={study} />

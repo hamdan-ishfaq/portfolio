@@ -63,11 +63,19 @@ export function SiteSearch({ settings }: { settings: GlobalSettings | null }) {
   const cvUrl = settings?.cv_file_url?.trim();
   const linkedin = settings?.linkedin?.trim();
 
-  function open() {
-    if (dialog.current?.open) return;
+  /** A pointer press grows the panel out of its button. A keyboard shortcut opens it at once. */
+  function open(from?: HTMLElement) {
+    const panel = dialog.current;
+    if (!panel || panel.open) return;
     setQuery('');
     setActive(0);
-    dialog.current?.showModal();
+    delete panel.dataset.grow;
+    panel.showModal();
+    if (!from) return;
+    const button = from.getBoundingClientRect();
+    const box = panel.getBoundingClientRect();
+    panel.style.transformOrigin = `${button.left + button.width / 2 - box.left}px ${button.top + button.height / 2 - box.top}px`;
+    panel.dataset.grow = '';
   }
 
   useEffect(() => {
@@ -172,10 +180,10 @@ export function SiteSearch({ settings }: { settings: GlobalSettings | null }) {
     <>
       <button
         type="button"
-        onClick={open}
+        onClick={(event) => open(event.detail > 0 ? event.currentTarget : undefined)}
         aria-label={t('search.open')}
         aria-keyshortcuts="Control+K Meta+K"
-        className="flex h-11 items-center gap-2 rounded-lg px-3 text-[0.9375rem] text-on-surface transition-colors hover:bg-[var(--ds-chip-bg)] hover:text-on-surface"
+        className="press flex h-11 items-center gap-2 rounded-lg px-3 text-[0.9375rem] text-on-surface hover:bg-[var(--ds-chip-bg)]"
       >
         <MagnifyingGlassIcon size={18} />
         <span className="hidden lg:inline">{t('search.label')}</span>

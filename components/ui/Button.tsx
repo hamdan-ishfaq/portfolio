@@ -28,6 +28,9 @@ type ButtonProps = {
   type?: 'button' | 'submit' | 'reset';
   onClick?: () => void;
   id?: string;
+  /** Work in progress: presses are to be ignored, but the button keeps keyboard focus. */
+  busy?: boolean;
+  phase?: string;
 };
 
 export function Button({
@@ -39,12 +42,16 @@ export function Button({
   type = 'button',
   onClick,
   id,
+  busy,
+  phase,
 }: ButtonProps) {
   return (
     <button
       id={id}
       type={type}
       disabled={disabled}
+      aria-disabled={busy || undefined}
+      data-phase={phase}
       onClick={onClick}
       className={`inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-ring ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
     >
