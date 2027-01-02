@@ -213,6 +213,7 @@ export const en = {
     proof: 'Sources',
     stack: 'Built with',
     recording: 'Recording',
+    codeOnGithub: 'Code on GitHub',
     getInTouch: 'Email me',
     requestDemo: 'Ask for a walkthrough',
     writeUp: 'Overview',

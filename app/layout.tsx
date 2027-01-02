@@ -23,11 +23,11 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: 'Muhammad Hamdan Ishfaq | Data and AI engineering',
+    default: 'Muhammad Hamdan Ishfaq | Data and AI Engineer',
     template: '%s | Muhammad Hamdan Ishfaq',
   },
   description:
-    'Data engineer intern and final-year data science student at NUST. Builds data pipelines and local AI systems, and shows how each one was tested.',
+    'Data and AI Engineer in Islamabad. Builds data pipelines and AI agents in Python and TypeScript, and shows how each one was tested.',
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
   openGraph: {
     type: 'website',
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     description:
-      'Data engineer intern and final-year data science student at NUST. Builds data pipelines and local AI systems, and shows how each one was tested.',
+      'Data and AI Engineer in Islamabad. Builds data pipelines and AI agents in Python and TypeScript, and shows how each one was tested.',
   },
   robots: {
     index: true,

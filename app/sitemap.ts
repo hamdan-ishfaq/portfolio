@@ -1,49 +1,39 @@
 import type { MetadataRoute } from 'next';
 import { adminSupabase } from '@/lib/supabase/admin';
-import { PROFILE } from '@/lib/content/profile';
+import { CONTENT_UPDATED, getStaticCaseStudy, PROFILE } from '@/lib/content/profile';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
+  const contentDate = new Date(CONTENT_UPDATED);
 
   const { data: projects } = await adminSupabase
     .from('projects')
     .select('slug, updated_at')
     .eq('published', true);
 
-  const entries = new Map<string, MetadataRoute.Sitemap[number]>();
+  const entries: MetadataRoute.Sitemap = [];
 
+  // Records that exist only in the CMS. The rest are written in `profile.ts`, which wins.
   for (const project of projects ?? []) {
-    entries.set(project.slug, {
+    if (getStaticCaseStudy(project.slug)) continue;
+    entries.push({
       url: `${baseUrl}/projects/${project.slug}`,
-      lastModified: project.updated_at ? new Date(project.updated_at) : new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8,
+      ...(project.updated_at ? { lastModified: new Date(project.updated_at) } : {}),
     });
   }
 
   for (const item of PROFILE.caseStudies.items) {
-    if (!item.published || entries.has(item.slug)) continue;
-    entries.set(item.slug, {
+    if (!item.published) continue;
+    entries.push({
       url: `${baseUrl}/projects/${item.slug}`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8,
+      lastModified: contentDate,
+      ...(item.coverImage ? { images: [`${baseUrl}${item.coverImage.src}`] } : {}),
     });
   }
 
   return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/about`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    ...entries.values(),
+    { url: baseUrl, lastModified: contentDate },
+    { url: `${baseUrl}/about`, lastModified: contentDate },
+    ...entries,
   ];
 }

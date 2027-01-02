@@ -8,11 +8,11 @@ import { Navbar } from '@/components/public/Navbar';
 import { PROFILE } from '@/lib/content/profile';
 
 export const metadata: Metadata = {
-  title: 'About',
+  title: 'About: experience and skills',
   description: PROFILE.about.statement.en,
   alternates: { canonical: '/about' },
   openGraph: {
-    title: 'About | Muhammad Hamdan Ishfaq',
+    title: 'About: experience and skills | Muhammad Hamdan Ishfaq',
     description: PROFILE.about.statement.en,
     url: '/about',
     type: 'website',
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'About | Muhammad Hamdan Ishfaq',
+    title: 'About: experience and skills | Muhammad Hamdan Ishfaq',
     description: PROFILE.about.statement.en,
     images: ['/opengraph-image'],
   },

@@ -26,11 +26,18 @@ function buildPersonJsonLd() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Person',
+    '@id': `${siteUrl}/#person`,
     name: PROFILE.name,
     url: siteUrl,
     description: PROFILE.about.statement.en,
-    jobTitle: PROFILE.experience.items[0].title.en,
-    knowsAbout: PROFILE.capabilities.groups.map((group) => group.title.en),
+    jobTitle: 'Data and AI Engineer',
+    knowsAbout: [
+      'Python',
+      'TypeScript',
+      'AI agents',
+      'Data pipelines',
+      ...PROFILE.capabilities.groups.map((group) => group.title.en),
+    ],
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Islamabad',
