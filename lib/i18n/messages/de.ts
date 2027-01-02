@@ -223,6 +223,7 @@ export const de: Messages = {
     proof: 'Quellen', // TODO(review DE)
     stack: 'Gebaut mit', // TODO(review DE)
     recording: 'Aufnahme', // TODO(review DE)
+    codeOnGithub: 'Code auf GitHub', // TODO(review DE)
     getInTouch: 'E-Mail schreiben', // TODO(review DE)
     requestDemo: 'Vorführung anfragen', // TODO(review DE)
     writeUp: 'Überblick', // TODO(review DE)

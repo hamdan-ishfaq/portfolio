@@ -58,6 +58,15 @@ export type CredentialItem = {
   icon: string;
 };
 
+export type CoverImage = {
+  /** Path under /public. A JPEG share copy with the same name sits in /public/projects/og/. */
+  src: string;
+  width: number;
+  height: number;
+  alt: L10n;
+  caption: L10n;
+};
+
 export type CaseStudyData = {
   id: string;
   slug: string;
@@ -79,8 +88,8 @@ export type CaseStudyData = {
   tech: TechStackItem[];
   githubRepo: string | null;
   liveDemoUrl: string | null;
-  /** Path under /public, e.g. a real screenshot of the running project. */
-  coverImage: string | null;
+  /** The picture under the header: a screenshot of the project, or a diagram of how it works. */
+  coverImage: CoverImage | null;
   /** A real screen recording under /public, with a still from it as the poster. */
   video?: { src: string; poster: string; caption: L10n };
   tier: 0 | 1 | 2 | 3;
@@ -95,12 +104,15 @@ export type CaseStudyData = {
 
 const tech = (tag: string, category: TechCategory): TechStackItem => ({ tag, category });
 
+/** When the text or images here last changed. The sitemap reports it; update it with the content. */
+export const CONTENT_UPDATED = '2027-01-02';
+
 export const PROFILE = {
   name: 'Muhammad Hamdan Ishfaq',
   hero: {
     statement: {
-      en: "I build data pipelines and local AI systems. I'm finishing a data science degree and looking for remote data or AI engineering roles.",
-      de: 'Ich baue Datenpipelines und lokale KI-Systeme. Ich schließe gerade mein Data-Science-Studium ab und suche Remote-Stellen im Data oder AI Engineering.', // TODO(review DE)
+      en: "I build data pipelines and local AI systems. BS Data Science, NUST. I'm looking for remote data or AI engineering roles.",
+      de: 'Ich baue Datenpipelines und lokale KI-Systeme. BS Data Science, NUST. Ich suche Remote-Stellen im Data oder AI Engineering.', // TODO(review DE)
     },
   },
   about: {
@@ -118,8 +130,8 @@ export const PROFILE = {
     },
     /** The home page paragraph, and the opening of the about page. */
     statement: {
-      en: 'I study data science at NUST in Islamabad and graduate in May 2027. My own projects include a legal research assistant that runs on one laptop GPU, and I publish its failed runs too.',
-      de: 'Ich studiere Data Science an der NUST in Islamabad und schließe im Mai 2027 ab. Zu meinen eigenen Projekten gehört ein Rechtsrecherche-Assistent, der auf einer Laptop-GPU läuft. Auch seine gescheiterten Läufe veröffentliche ich.', // TODO(review DE)
+      en: 'BS Data Science, NUST, Islamabad. My own projects include a legal research assistant that runs on one laptop GPU, and I publish its failed runs too.',
+      de: 'BS Data Science, NUST, Islamabad. Zu meinen eigenen Projekten gehört ein Rechtsrecherche-Assistent, der auf einer Laptop-GPU läuft. Auch seine gescheiterten Läufe veröffentliche ich.', // TODO(review DE)
     },
     /** Tools by area, each beside the work that used them. */
     core: [
@@ -176,7 +188,7 @@ export const PROFILE = {
       },
       {
         label: { en: 'Degree', de: 'Studium' },
-        value: { en: 'BS Data Science, NUST, May 2027', de: 'BS Data Science, NUST, Mai 2027' },
+        value: { en: 'BS Data Science, NUST', de: 'BS Data Science, NUST' },
       },
       {
         label: { en: 'Based in', de: 'Standort' },
@@ -545,7 +557,19 @@ export const PROFILE = {
         ],
         githubRepo: 'https://github.com/hamdan-ishfaq/docflow',
         liveDemoUrl: 'https://docflow-jade-theta.vercel.app/',
-        coverImage: null,
+        coverImage: {
+          src: '/projects/docflow.webp',
+          width: 1600,
+          height: 1075,
+          alt: {
+            en: 'DocFlow screen listing the logged events for one blocked invoice, from order to payment, with the proof marked',
+            de: 'DocFlow-Ansicht mit den protokollierten Ereignissen einer gesperrten Rechnung, von der Bestellung bis zur Zahlung, mit markiertem Beleg', // TODO(review DE)
+          },
+          caption: {
+            en: 'One blocked invoice from the public log, event by event.',
+            de: 'Eine gesperrte Rechnung aus dem öffentlichen Protokoll, Ereignis für Ereignis.', // TODO(review DE)
+          },
+        },
         tier: 0,
         order: 1,
         featured: true,
@@ -623,7 +647,19 @@ export const PROFILE = {
         ],
         githubRepo: null,
         liveDemoUrl: null,
-        coverImage: null,
+        coverImage: {
+          src: '/projects/wanderland.webp',
+          width: 1280,
+          height: 900,
+          alt: {
+            en: 'Three Wanderland phone screens: the trip planner, a day-by-day plan for Istanbul and a destination guide',
+            de: 'Drei Wanderland-Bildschirme: Reiseplaner, Tagesplan für Istanbul und Reiseführer zum Ziel', // TODO(review DE)
+          },
+          caption: {
+            en: 'The planner, an itinerary and a destination guide on the phone.',
+            de: 'Planer, Reiseplan und Zielführer auf dem Telefon.', // TODO(review DE)
+          },
+        },
         tier: 1,
         order: 7,
         featured: true,
@@ -678,7 +714,19 @@ export const PROFILE = {
         ],
         githubRepo: 'https://github.com/hamdan-ishfaq/HAULRANK',
         liveDemoUrl: 'https://haulrank.vercel.app/',
-        coverImage: null,
+        coverImage: {
+          src: '/projects/haulrank.webp',
+          width: 1440,
+          height: 808,
+          alt: {
+            en: 'HaulRank screen with loads ranked for one truck and a comparison of the top two',
+            de: 'HaulRank-Ansicht mit einer Rangliste der Frachten für einen Lkw und einem Vergleich der besten zwei', // TODO(review DE)
+          },
+          caption: {
+            en: 'Ranked loads in the demo, with sample data.',
+            de: 'Rangliste der Frachten in der Demo, mit Beispieldaten.', // TODO(review DE)
+          },
+        },
         tier: 0,
         order: 2,
         featured: true,
@@ -711,7 +759,19 @@ export const PROFILE = {
         tech: [tech('Python', 'language'), tech('Plotly Dash', 'tool'), tech('Power BI', 'tool')],
         githubRepo: null,
         liveDemoUrl: null,
-        coverImage: null,
+        coverImage: {
+          src: '/projects/ffc-diagram.webp',
+          width: 1600,
+          height: 1200,
+          alt: {
+            en: 'Diagram: ten years of fertilizer sales, then seasonality and market shares, a forecasting experiment, and last stocking recommendations and a dashboard',
+            de: 'Schema: zehn Jahre Düngemittelabsatz, dann Saisonalität und Marktanteile, ein Prognoseexperiment und am Ende Lagerempfehlungen und ein Dashboard', // TODO(review DE)
+          },
+          caption: {
+            en: 'Diagram of how it works, not a screenshot. The company data is confidential.',
+            de: 'Schema der Funktionsweise, kein Screenshot. Die Firmendaten sind vertraulich.', // TODO(review DE)
+          },
+        },
         tier: 1,
         order: 6,
         featured: true,
@@ -766,7 +826,19 @@ export const PROFILE = {
         ],
         githubRepo: 'https://github.com/hamdan-ishfaq/HERMES',
         liveDemoUrl: null,
-        coverImage: null,
+        coverImage: {
+          src: '/projects/hermes-diagram.webp',
+          width: 1600,
+          height: 1200,
+          alt: {
+            en: 'Diagram: PDFs, web pages and videos are searched by meaning and keyword, reranked and checked; a weak result means HERMES says the documents do not contain the answer',
+            de: 'Schema: PDFs, Webseiten und Videos werden nach Bedeutung und Stichwort durchsucht, neu geordnet und geprüft; ist das Ergebnis schwach, sagt HERMES, dass die Dokumente die Antwort nicht enthalten', // TODO(review DE)
+          },
+          caption: {
+            en: 'Diagram of how it works, not a screenshot.',
+            de: 'Schema der Funktionsweise, kein Screenshot.', // TODO(review DE)
+          },
+        },
         tier: 1,
         order: 4,
         featured: true,
@@ -807,7 +879,19 @@ export const PROFILE = {
         ],
         githubRepo: 'https://github.com/hamdan-ishfaq/NEXUS',
         liveDemoUrl: null,
-        coverImage: null,
+        coverImage: {
+          src: '/projects/nexus.webp',
+          width: 1280,
+          height: 910,
+          alt: {
+            en: 'NEXUS review screen with a customer message, the drafted reply, the passages used and the buttons to approve or reject',
+            de: 'NEXUS-Prüfansicht mit Kundennachricht, Antwortentwurf, verwendeten Passagen und Knöpfen zum Freigeben oder Ablehnen', // TODO(review DE)
+          },
+          caption: {
+            en: 'A drafted reply waiting for a person, with invented sample data.',
+            de: 'Ein Antwortentwurf wartet auf einen Menschen, mit erfundenen Beispieldaten.', // TODO(review DE)
+          },
+        },
         tier: 1,
         order: 3,
         featured: true,
@@ -862,7 +946,19 @@ export const PROFILE = {
         ],
         githubRepo: 'https://github.com/hamdan-ishfaq/juris-slm',
         liveDemoUrl: null,
-        coverImage: null,
+        coverImage: {
+          src: '/projects/jurisguard.webp',
+          width: 1280,
+          height: 728,
+          alt: {
+            en: 'JurisGuard screen with a question about a sample contract, the answer and the passages it came from',
+            de: 'JurisGuard-Ansicht mit einer Frage zu einem Beispielvertrag, der Antwort und den Passagen, aus denen sie stammt', // TODO(review DE)
+          },
+          caption: {
+            en: 'A question on a sample contract, answered with its sources.',
+            de: 'Eine Frage zu einem Beispielvertrag, beantwortet mit Quellen.', // TODO(review DE)
+          },
+        },
         video: {
           src: '/projects/jurisguard/demo.mp4#t=4',
           poster: '/projects/jurisguard/poster.jpg',
@@ -909,7 +1005,19 @@ export const PROFILE = {
         ],
         githubRepo: null,
         liveDemoUrl: null,
-        coverImage: null,
+        coverImage: {
+          src: '/projects/talash-diagram.webp',
+          width: 1600,
+          height: 1200,
+          alt: {
+            en: 'Diagram: uploaded CVs go to a Redis queue, Celery workers parse them, a hosted model extracts details and Postgres stores them',
+            de: 'Schema: hochgeladene Lebensläufe gehen in eine Redis-Warteschlange, Celery-Worker lesen sie, ein gehostetes Modell extrahiert Angaben und Postgres speichert sie', // TODO(review DE)
+          },
+          caption: {
+            en: 'Diagram of how it works, not a screenshot.',
+            de: 'Schema der Funktionsweise, kein Screenshot.', // TODO(review DE)
+          },
+        },
         tier: 1,
         order: 8,
         featured: true,
@@ -942,7 +1050,19 @@ export const PROFILE = {
         tech: [tech('GraphRAG', 'tool'), tech('Python', 'language'), tech('SQLite', 'database')],
         githubRepo: null,
         liveDemoUrl: null,
-        coverImage: null,
+        coverImage: {
+          src: '/projects/final-year-project-diagram.webp',
+          width: 1600,
+          height: 1200,
+          alt: {
+            en: 'Diagram: judgments linked to laws and cited judgments, searched by keyword and meaning, then the links are followed to relevant provisions',
+            de: 'Schema: Urteile, mit Vorschriften und zitierten Urteilen verknüpft, werden nach Stichwort und Bedeutung durchsucht, dann folgt die Suche den Verbindungen zu passenden Vorschriften', // TODO(review DE)
+          },
+          caption: {
+            en: 'Diagram of how it works, not a screenshot.',
+            de: 'Schema der Funktionsweise, kein Screenshot.', // TODO(review DE)
+          },
+        },
         tier: 1,
         order: 3,
         featured: true,
@@ -967,6 +1087,7 @@ export type ResolvedCaseStudy = Project & {
   proof: { label: string; href: string }[];
   figure?: CaseStudyData['figure'];
   video?: StudyVideo;
+  cover?: { src: string; width: number; height: number; alt: string; caption: string };
 };
 
 export function pick(value: L10n, locale: Locale): string {
@@ -980,7 +1101,7 @@ export function resolveCaseStudy(study: CaseStudyData, locale: Locale): Resolved
     slug: study.slug,
     short_description: study.short[locale],
     full_description: study.full[locale],
-    cover_image_url: study.coverImage,
+    cover_image_url: study.coverImage?.src ?? null,
     tech_stack: study.tech,
     github_repo: study.githubRepo,
     loom_video_id_demo: null,
@@ -1002,6 +1123,15 @@ export function resolveCaseStudy(study: CaseStudyData, locale: Locale): Resolved
     proof: (study.proof ?? []).map(({ label, href }) => ({ label: label[locale], href })),
     ...(study.pitch ? { pitch: study.pitch[locale] } : {}),
     ...(study.figure ? { figure: study.figure } : {}),
+    ...(study.coverImage
+      ? {
+          cover: {
+            ...study.coverImage,
+            alt: study.coverImage.alt[locale],
+            caption: study.coverImage.caption[locale],
+          },
+        }
+      : {}),
     ...(study.video ? { video: { ...study.video, caption: study.video.caption[locale] } } : {}),
   };
 }

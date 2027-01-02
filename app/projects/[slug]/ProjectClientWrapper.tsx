@@ -12,6 +12,7 @@ import { Navbar } from '@/components/public/Navbar';
 import { ProjectLink } from '@/components/public/ProjectLink';
 import { StudyFigure } from '@/components/public/StudyFigure';
 import { StudyMedia } from '@/components/public/StudyMedia';
+import { StudyShot } from '@/components/public/StudyShot';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { ensureExternalUrl } from '@/lib/format-url';
 import { parseLoomVideoId } from '@/lib/loom';
@@ -69,7 +70,9 @@ export function ProjectClientWrapper({
 
   const links = [
     project.live_demo_url ? { label: t('projects.liveDemo'), href: project.live_demo_url } : null,
-    project.github_repo ? { label: t('projects.code'), href: project.github_repo } : null,
+    project.github_repo
+      ? { label: t('projectPage.codeOnGithub'), href: project.github_repo }
+      : null,
     project.linkedin_url ? { label: t('common.linkedin'), href: project.linkedin_url } : null,
   ].filter((link): link is NonNullable<typeof link> => link !== null);
 
@@ -127,8 +130,14 @@ export function ProjectClientWrapper({
             </div>
           </header>
 
-          {study?.figure ? (
+          {study?.cover ? (
             <div className="page-container mt-10 sm:mt-12">
+              <StudyShot cover={study.cover} />
+            </div>
+          ) : null}
+
+          {study?.figure ? (
+            <div className={`page-container ${study.cover ? 'mt-5' : 'mt-10 sm:mt-12'}`}>
               <div className="card">
                 <StudyFigure slug={study.slug} figure={study.figure} />
                 {study.proof.length > 0 ? (
@@ -159,7 +168,7 @@ export function ProjectClientWrapper({
                 </Section>
               ))}
 
-              {loomVideoId || study?.video || project.cover_image_url ? (
+              {loomVideoId || study?.video || (!study && project.cover_image_url) ? (
                 <section className="entry">
                   <h2 className="type-card-title">{t('projectPage.recording')}</h2>
                   <div className="min-w-0 lg:col-span-2">

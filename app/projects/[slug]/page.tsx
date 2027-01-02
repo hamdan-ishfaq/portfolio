@@ -52,56 +52,80 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const siteUrl = getSiteUrl();
   const pageUrl = `${siteUrl}/projects/${slug}`;
+  const tags = (resolved.tech_stack ?? []).map((tech) => tech.tag);
+  const title = tags.length ? `${resolved.title} (${tags.slice(0, 3).join(', ')})` : resolved.title;
+  const description = tags.length
+    ? `${resolved.short_description} ${locale === 'de' ? 'Mit' : 'Built with'} ${tags.slice(0, 5).join(', ')}.`
+    : resolved.short_description;
+  const cover = getStaticCaseStudy(slug)?.coverImage;
+  const image = {
+    url: cover ? `${siteUrl}${shareImagePath(cover.src)}` : `${siteUrl}/opengraph-image`,
+    width: 1200,
+    height: 630,
+    alt: cover ? cover.alt[locale] : resolved.title,
+  };
 
   return {
-    title: resolved.title,
-    description: resolved.short_description,
-    alternates: {
-      canonical: pageUrl,
-      languages: {
-        'en-US': pageUrl,
-        'de-DE': pageUrl,
-      },
-    },
+    title,
+    description,
+    alternates: { canonical: pageUrl },
     openGraph: {
-      title: resolved.title,
-      description: resolved.short_description,
+      title,
+      description,
       url: pageUrl,
       type: 'article',
-      images: [
-        {
-          url: `${pageUrl}/opengraph-image`,
-          width: 1200,
-          height: 630,
-          alt: resolved.title,
-        },
-        ...(resolved.cover_image_url ? [{ url: resolved.cover_image_url }] : []),
-      ],
+      siteName: PROFILE.name,
+      images: [image],
     },
     twitter: {
       card: 'summary_large_image',
-      title: resolved.title,
-      description: resolved.short_description,
+      title,
+      description,
+      images: [image.url],
     },
   };
 }
 
+/** LinkedIn and others do not reliably read WebP, so each cover has a JPEG share copy. */
+function shareImagePath(src: string) {
+  return src.replace('/projects/', '/projects/og/').replace(/\.webp$/, '.jpg');
+}
+
 function buildProjectJsonLd(project: Project, siteUrl: string) {
+  const url = `${siteUrl}/projects/${project.slug}`;
+  const tech = project.tech_stack ?? [];
+  const languages = tech.filter((item) => item.category === 'language').map((item) => item.tag);
+  const image = project.cover_image_url
+    ? new URL(project.cover_image_url, siteUrl).toString()
+    : null;
+
   return {
     '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: project.title,
-    description: project.short_description,
-    url: `${siteUrl}/projects/${project.slug}`,
-    applicationCategory: 'BusinessApplication',
-    operatingSystem: 'Web',
-    ...(project.github_repo ? { codeRepository: project.github_repo } : {}),
-    ...(project.cover_image_url ? { image: project.cover_image_url } : {}),
-    author: {
-      '@type': 'Person',
-      name: PROFILE.name,
-      url: siteUrl,
-    },
+    '@graph': [
+      {
+        '@type': project.github_repo ? 'SoftwareSourceCode' : 'CreativeWork',
+        name: project.title,
+        description: project.short_description,
+        url,
+        keywords: tech.map((item) => item.tag).join(', '),
+        ...(project.github_repo ? { codeRepository: project.github_repo } : {}),
+        ...(project.github_repo && languages.length ? { programmingLanguage: languages } : {}),
+        ...(image ? { image } : {}),
+        author: {
+          '@type': 'Person',
+          '@id': `${siteUrl}/#person`,
+          name: PROFILE.name,
+          url: siteUrl,
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: PROFILE.name, item: siteUrl },
+          { '@type': 'ListItem', position: 2, name: project.title, item: url },
+        ],
+      },
+    ],
   };
 }
 
